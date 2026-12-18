@@ -23,7 +23,7 @@ export const EMAILJS_PUBLIC_KEY = 'X6AgiUWnj6pe7fYLf';
 export const EMAILJS_SERVICE_ID = 'portfolio_contact';
 export const EMAILJS_TEMPLATE_ID = 'template_ebyt5cb';
 
-export const EXIT_REDIRECT_URL = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
+export const EXIT_REDIRECT_URL = 'https://watchbutdonotlearn.github.io/';
 
 export const SUPPORTED_LANGUAGES = ['en', 'pt', 'es'] as const;
 
