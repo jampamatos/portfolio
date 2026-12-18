@@ -1,0 +1,162 @@
+import { test, expect } from './site.mjs';
+
+const window = (page, key) => page.locator(`[data-window-key="${key}"]`);
+const icon = (page, name) => page.locator(`#icon-${name}`);
+const main = page => page.locator('.main-window');
+
+async function drag(page, locator, dx, dy) {
+    const box = await locator.boundingBox();
+    const x = box.x + box.width / 2;
+    const y = box.y + box.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + dx, y + dy, { steps: 5 });
+    await page.mouse.up();
+}
+
+async function moveMainToRight(page) {
+    await drag(page, main(page).locator('.title-bar .title'), 950, 450);
+}
+
+async function switchLanguage(page, lang) {
+    const box = await main(page).boundingBox();
+    await page.mouse.click(box.x + box.width - 14, box.y + 55);
+    await main(page).locator('.localization-button').click();
+    await page.locator(`#localization-popup [data-lang="${lang}"]`).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+}
+
+test.use({ viewport: { width: 1440, height: 900 } });
+
+test('desktop windows move, resize on eight edges, minimize, maximize and restore', async ({ page, site }) => {
+    await site.boot();
+    const program = main(page);
+    const initial = await program.boundingBox();
+    await drag(page, program.locator('.title-bar .title'), 48, -34);
+    const moved = await program.boundingBox();
+    expect(moved.x).toBeCloseTo(initial.x + 48, 0);
+    expect(moved.y).toBeCloseTo(initial.y - 34, 0);
+    for (const [edge, x, y] of [
+        ['top-left', -12, -12], ['top-right', 12, -12], ['bottom-left', -12, 12], ['bottom-right', 12, 12],
+        ['left', -12, 0], ['right', 12, 0], ['top', 0, -12], ['bottom', 0, 12],
+    ]) {
+        const before = await program.boundingBox();
+        await drag(page, program.locator(`.resize-handle.${edge}`), x, y);
+        const after = await program.boundingBox();
+        if (x) expect(after.width).toBeGreaterThan(before.width + 7);
+        if (y) expect(after.height).toBeGreaterThan(before.height + 7);
+    }
+    const before = await program.boundingBox();
+    await program.locator('.minimize').click();
+    await expect(program).toHaveClass(/\bminimized\b/);
+    await program.locator('.minimize').click();
+    expect(await program.boundingBox()).toEqual(before);
+    await program.locator('.maximize').click();
+    expect((await program.boundingBox()).width).toBe(1440);
+    await program.locator('.maximize').click();
+    expect(await program.boundingBox()).toEqual(before);
+
+    await moveMainToRight(page);
+    await icon(page, 'about').click();
+    const about = window(page, 'about');
+    await expect(about.locator('a[download]')).toHaveAttribute('href', 'resume.pdf');
+    await page.mouse.click(1400, 650);
+    await icon(page, 'about').click();
+    await expect(about).toHaveCount(1);
+    await about.locator('.close').click();
+    await expect(about).toHaveCount(0);
+});
+
+test('catalog details and titles update with windows open in three languages', async ({ page, site }) => {
+    await site.boot();
+    await moveMainToRight(page);
+    await icon(page, 'projects').click();
+    await expect(page.locator('.project-grid [data-project-id]')).toHaveCount(10);
+    await page.locator('[data-project-id="jampaPortfolio"]').click();
+    const details = window(page, 'project:jampaPortfolio');
+    await expect(details.locator('.title')).toContainText('This site!');
+    await expect(details.locator('.project-link a')).toHaveCount(2);
+    await switchLanguage(page, 'pt');
+    await expect(window(page, 'projects').locator('.title')).toHaveText('Projetos');
+    await expect(details.locator('.title')).toContainText('Este site!');
+    await switchLanguage(page, 'es');
+    await expect(window(page, 'projects').locator('.title')).toHaveText('Proyectos');
+    await expect(details.locator('.title')).toContainText('Este sitio!');
+    await switchLanguage(page, 'en');
+    await expect(details.locator('.title')).toContainText('This site!');
+});
+
+test('contact validates, preserves input on an error and resets after a mocked success', async ({ page, site }) => {
+    await site.boot();
+    await moveMainToRight(page);
+    await icon(page, 'contact').click();
+    const contact = window(page, 'contact');
+    const name = contact.locator('[name=name]');
+    const email = contact.locator('[name=email]');
+    const message = contact.locator('[name=message]');
+    const submit = contact.locator('button[type=submit]');
+    const status = contact.locator('#status-message');
+    await name.fill('Example');
+    await email.fill('example@example.invalid');
+    await submit.click();
+    expect(await page.evaluate(() => globalThis.emailMock.attempts)).toBe(0);
+    await message.fill('A mocked request');
+    await switchLanguage(page, 'pt');
+    await expect(message).toHaveValue('A mocked request');
+    await page.evaluate(() => { globalThis.emailMock.fail = true; });
+    await submit.click();
+    await expect(status).not.toBeEmpty();
+    await expect.poll(() => page.evaluate(() => globalThis.emailMock.attempts)).toBe(1);
+    await expect(message).toHaveValue('A mocked request');
+    await expect(status).toContainText('Não foi possível enviar a mensagem');
+    await page.evaluate(() => { globalThis.emailMock.fail = false; });
+    await submit.click();
+    await expect(message).toHaveValue('');
+    expect(await page.evaluate(() => globalThis.emailMock.attempts)).toBe(2);
+});
+
+test('exit cancels and confirmation reaches only the intercepted destination', async ({ page, site }) => {
+    await site.boot();
+    await main(page).locator('.close').click();
+    await expect(page.locator('#exit-popup')).toBeVisible();
+    await page.locator('#exit-no').click();
+    await expect(page.locator('#exit-popup')).toBeHidden();
+    expect(site.options.exits).toBe(0);
+    await main(page).locator('.close').click();
+    await page.locator('#exit-yes').click();
+    await expect.poll(() => site.options.exits).toBe(1);
+    expect(new URL(page.url()).hostname).toBe('127.0.0.1');
+});
+
+for (const [layout, viewport, compact] of [
+    ['desktop', { width: 1440, height: 900 }, false],
+    ['tablet', { width: 820, height: 768 }, true],
+    ['mobile', { width: 390, height: 844 }, true],
+]) {
+    test.describe(layout, () => {
+        test.use({ viewport, hasTouch: compact });
+        test(`captures the shell and three apps after its splash`, async ({ page, site }, testInfo) => {
+            await site.boot();
+            const shot = name => page.screenshot({ path: testInfo.outputPath(`${layout}-${name}.png`) });
+            await shot('shell');
+            await icon(page, 'about').click();
+            await window(page, 'about').locator('img').evaluate(image => image.decode());
+            await shot('about');
+            await window(page, 'about').locator('.close').click();
+            await icon(page, 'projects').click();
+            await expect(page.locator('.grid-item')).toHaveCount(10);
+            await page.locator('.grid-item img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
+            await shot('projects');
+            await page.locator('[data-project-id="jampaPortfolio"]').click();
+            await window(page, 'project:jampaPortfolio').locator('img').evaluate(image => image.decode());
+            await shot('detail');
+            if (compact) await expect(window(page, 'projects')).toHaveCount(0);
+            await window(page, 'project:jampaPortfolio').locator('.close').click();
+            await expect(page.locator('.grid-item')).toHaveCount(10);
+            await window(page, 'projects').locator('.close').click();
+            await icon(page, 'contact').click();
+            await window(page, 'contact').locator('.social-links img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
+            await shot('contact');
+        });
+    });
+}

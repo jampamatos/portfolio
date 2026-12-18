@@ -13,7 +13,8 @@
     },
     "popupLocalization": {
       "title": "Seleccionar idioma",
-      "chooseLanguage": "Elige tu idioma:"
+      "chooseLanguage": "Elige tu idioma:",
+      "unavailable": "El idioma seleccionado no está disponible."
     },
     "aboutMeWindow": {
         "abotMeHeader": "Acerca de mí 🕹️💻🐾",
@@ -37,7 +38,33 @@
         "namePlaceholder": "Nombre",
         "emailPlaceholder": "Correo electrónico",
         "messagePlaceholder": "Mensaje",
-        "sendButton": "Enviar"
+        "sendButton": "Enviar",
+        "sending": "Enviando…",
+        "success": "¡Mensaje enviado!",
+        "error": "No se pudo enviar el mensaje. Inténtalo más tarde.",
+        "unavailable": "El formulario no está disponible. Usa el enlace de correo o inténtalo más tarde."
+    },
+    "windowControls": {
+        "language": "Cambiar idioma",
+        "minimize": "Minimizar",
+        "maximize": "Maximizar",
+        "close": "Cerrar"
+    },
+    "projectWindow": {
+        "loading": "Cargando proyectos…",
+        "error": "No se pudieron cargar los proyectos. Inténtalo más tarde.",
+        "empty": "No hay proyectos disponibles.",
+        "github": "Ver en GitHub",
+        "live": "Abrir proyecto"
+    },
+    "splashWindow": {
+        "initial": "Cargando el complicadísimo portafolio de Jampa…",
+        "initializing": "Iniciando Jampindows 98…",
+        "starting": "Iniciando una interfaz modernísima…",
+        "icons": "Cargando iconos y accesos directos…",
+        "connecting": "Conectando a internet…",
+        "nostalgia": "Sincronizando los niveles de nostalgia…",
+        "ready": "¡Todo listo para explorar!"
     },
     "projects": {
         "dndCards": {

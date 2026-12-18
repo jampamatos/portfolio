@@ -1,0 +1,50 @@
+/* About Me window specifics */
+.about-me-content {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 15px;
+}
+
+.text-and-image {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    flex: 1.5;
+}
+
+.text-content {
+    flex: 2.5;
+    font-size: 16px;
+    line-height: 1.5;
+    text-align: justify;
+}
+
+.text-content p {
+    margin: 0 0 10px;
+}
+
+.text-content a {
+    color: var(--color-accent);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.image-content {
+    align-self: center;
+    width: 100%;
+    max-width: 450px;
+    margin-bottom: 20px;
+}
+
+.image-content img {
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    border: 2px solid var(--color-text);
+    filter: contrast(1.2) brightness(0.9);
+    margin-bottom: 20px;
+    max-height: 300px;
+    object-fit: cover;
+}

@@ -1,25 +1,24 @@
 {
   "name": "win311-portfolio",
   "version": "1.0.0",
-  "main": "dist/index.js",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "http-server ./ -p 3000",
-    "dev": "ts-node src/index.ts",
-    "build": "tsc"
+    "build": "tsc",
+    "start": "node scripts/serve.mjs",
+    "dev": "npm run build && npm run start",
+    "typecheck": "tsc --noEmit",
+    "check:generated": "node scripts/check-generated.mjs",
+    "test": "npm run build && node --test tests/unit/*.test.mjs",
+    "test:e2e": "npm run build && playwright test"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
   "devDependencies": {
-    "@types/node": "^22.10.1",
-    "http-server": "^14.1.1",
-    "ts-node": "^10.9.2",
-    "typescript": "^5.7.2"
-  },
-  "dependencies": {
-    "@emailjs/browser": "^4.4.1"
-  },
-  "packageManager": "pnpm@9.15.9+sha512.68046141893c66fad01c079231128e9afb89ef87e2691d69e4d40eee228988295fd4682181bae55b58418c3a253bde65a505ec7c5f9403ece5cc3cd37dcf2531"
+    "@playwright/test": "1.66.1",
+    "sirv": "3.0.2",
+    "typescript": "5.7.2"
+  }
 }

@@ -1,88 +1,72 @@
-declare const emailjs: {
-    init: (publicKey: string) => void;
-    sendForm: (serviceId: string, templateId: string, form: HTMLFormElement) => Promise<unknown>;
+import { queryWithin } from './dom.js';
+import { EmailUnavailableError } from './email.js';
+import type { Translate } from './localization.js';
+import type { AppDefinition } from './menus.js';
+import { getTemplateElement } from './templates.js';
+import type { WindowManager } from './windows.js';
+
+const defaultStatus = {
+    sending: 'Sending…',
+    success: 'Message sent successfully!',
+    error: 'Failed to send message. Try again later.',
+    unavailable: 'The form is unavailable. Use the email link or try again later.',
 };
 
-import {
-    EMAILJS_PUBLIC_KEY,
-    EMAILJS_SERVICE_ID,
-    EMAILJS_TEMPLATE_ID,
-    TITLE_KEYS,
-    WINDOW_KEYS,
-} from './constants.js';
-import { maybeQueryWithin } from './dom.js';
-import { applyCurrentLocalization, getCurrentText } from './localization.js';
-import { bindWindowMenu } from './menus.js';
-import { getTemplateElement } from './templates.js';
-import { createWindow } from './windows.js';
+type Status = keyof typeof defaultStatus;
 
-let emailInitialized = false;
+export function createContactFeature(
+    windows: WindowManager,
+    t: Translate,
+    app: AppDefinition,
+    send: (form: HTMLFormElement) => Promise<void>,
+) {
+    let sending = false;
 
-function ensureEmailInitialized(): void {
-    if (!emailInitialized) {
-        emailjs.init(EMAILJS_PUBLIC_KEY);
-        emailInitialized = true;
-    }
-}
-
-function setupContactForm(windowElement: HTMLElement): void {
-    if (windowElement.dataset.contactFormBound === 'true') {
-        return;
+    function setStatus(element: HTMLElement, status: Status): void {
+        const key = `contactWindow.${status}`;
+        element.dataset.i18n = key;
+        element.textContent = t(key) ?? defaultStatus[status];
     }
 
-    const form = maybeQueryWithin<HTMLFormElement>(windowElement, '#contact-form');
-    const statusMessage = maybeQueryWithin<HTMLElement>(windowElement, '#status-message');
+    function buildContact(): HTMLElement {
+        const content = getTemplateElement<HTMLElement>(app.template, '.contact-content');
+        const form = queryWithin<HTMLFormElement>(content, '#contact-form');
+        const button = queryWithin<HTMLButtonElement>(form, '[type=submit]');
+        const status = queryWithin<HTMLElement>(content, '#status-message');
+        button.disabled = sending;
+        if (sending) setStatus(status, 'sending');
 
-    if (!form) {
-        return;
-    }
+        form.addEventListener('submit', async event => {
+            event.preventDefault();
+            if (sending) return;
+            sending = true;
+            button.disabled = true;
+            setStatus(status, 'sending');
 
-    ensureEmailInitialized();
-    windowElement.dataset.contactFormBound = 'true';
-
-    form.addEventListener('submit', async (event) => {
-        event.preventDefault();
-
-        if (statusMessage) {
-            statusMessage.textContent = 'Sending...';
-        }
-
-        try {
-            await emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form);
-
-            if (statusMessage) {
-                statusMessage.textContent = 'Message sent successfully!';
+            let result: Status;
+            try {
+                await send(form);
+                form.reset();
+                result = 'success';
+            } catch (error) {
+                result = error instanceof EmailUnavailableError ? 'unavailable' : 'error';
+            } finally {
+                sending = false;
+                button.disabled = false;
             }
 
-            form.reset();
-        } catch (error) {
-            if (statusMessage) {
-                statusMessage.textContent = 'Failed to send message. Try again later.';
+            setStatus(status, result);
+            const active = windows.get(app.id);
+            if (active && !active.contains(form)) {
+                queryWithin<HTMLButtonElement>(active, '#contact-form [type=submit]').disabled = false;
+                setStatus(queryWithin(active, '#status-message'), result);
             }
-
-            console.error('EmailJS error:', error);
-        }
-    });
-}
-
-export function openContactWindow(): void {
-    const content = getTemplateElement<HTMLElement>('contact-template', '.contact-content');
-    applyCurrentLocalization(content);
-
-    const windowElement = createWindow({
-        key: WINDOW_KEYS.contact,
-        title: getCurrentText(TITLE_KEYS.contact, 'Contact'),
-        titleKey: TITLE_KEYS.contact,
-        content,
-        initialWidth: 460,
-        initialHeight: 550,
-    });
-
-    if (!windowElement) {
-        return;
+        });
+        return content;
     }
 
-    bindWindowMenu(windowElement);
-    applyCurrentLocalization(windowElement);
-    setupContactForm(windowElement);
+    return () => windows.open({
+        key: app.id, title: t(app.titleKey) ?? app.fallback, titleKey: app.titleKey,
+        content: buildContact, width: 460, height: 550,
+    });
 }

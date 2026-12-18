@@ -1,0 +1,22 @@
+# Jampindows architecture
+
+## Application and publishing
+
+GitHub Pages serves the static application from the repository root. Keep the current `CNAME`, relative asset URLs and generated ES modules in `src/js/`. The local and Docker server uses sirv and serves only the portfolio's public paths. The validation workflow has read-only repository permissions and runs independently of Pages publishing.
+
+`src/ts/main.ts` wires the shell, localization, window manager, app actions and static content. Splash, translations and catalog loading have independent lifecycles. The HTML keeps the window templates inline with the shell so features can open without fetching markup.
+
+- `app/windows.ts` owns the registry, lifecycle, focus and stacking. `app/window-manager/` holds geometry, window states and pointer interactions. The compact layout starts at 1024 px in both CSS and TypeScript. When the viewport crosses into that layout, the most recent managed window is retained.
+- `app/menus.ts` defines stable app IDs, titles and templates. Icons and generated menus dispatch through the same actions. Each feature supplies its own content.
+- `app/project-catalog.ts` validates data and builds localized projects. `app/project-view.ts` renders cards and details, and `app/projects.ts` coordinates the windows. A project can be added through its catalog and locale entries.
+- `app/localization.ts` validates local JSON, resolves the requested locale and uses English fallback for missing strings. Standard copy renders as text. Rich About copy is limited to emphasis and the existing résumé link.
+- `app/contact.ts` owns the form state and calls `app/email.ts`, which wraps the existing browser SDK. The form disables repeated sends, keeps the input on failure and provides the existing mail link if the SDK is unavailable.
+- `src/css/styles.css` imports CSS in explicit order. Shell, window chrome, dialogs, features and breakpoints have separate stylesheets.
+
+## Compatibility and checks
+
+Preserve the original three apps, ten projects and their order, existing links and images, PT-BR/EN/ES, the splash and the exit confirmation. Test the desktop drag, resize, focus and restore flows and the single-secondary-window mobile flow. Keep tests for missing resources, invalid data, keyboard navigation, safe contact submission and the confirmation URL intercepted in the browser.
+
+`npm ci` is the lockfile-based installation path. The old pnpm declaration did not have a matching lockfile. Node's test runner covers calculations and data without another library. Playwright provides browser automation and screenshots. sirv replaces the prior local-only HTTP server and its flagged dependency tree. Those packages are development dependencies. The public site still uses plain HTML, CSS and built TypeScript modules.
+
+Ignore local cache and test outputs. Build before reviewing the generated output with `npm run check:generated`. Keep the browser screenshots as evidence of layout and behavior when changing CSS or window code.

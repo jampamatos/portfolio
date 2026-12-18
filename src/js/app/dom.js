@@ -15,13 +15,3 @@ export function queryWithin(root, selector) {
     }
     return element;
 }
-export function maybeQueryWithin(root, selector) {
-    return root.querySelector(selector);
-}
-export function replaceNodeContent(container, content) {
-    if (typeof content === 'string') {
-        container.innerHTML = content;
-        return;
-    }
-    container.replaceChildren(content);
-}

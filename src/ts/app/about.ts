@@ -1,26 +1,12 @@
-import { TITLE_KEYS, WINDOW_KEYS } from './constants.js';
-import { applyCurrentLocalization, getCurrentText } from './localization.js';
-import { bindWindowMenu } from './menus.js';
+import type { Translate } from './localization.js';
+import type { AppDefinition } from './menus.js';
 import { getTemplateElement } from './templates.js';
-import { createWindow } from './windows.js';
+import type { WindowManager } from './windows.js';
 
-export function openAboutWindow(): void {
-    const content = getTemplateElement<HTMLElement>('about-me-template', '.about-me-content');
-    applyCurrentLocalization(content);
-
-    const windowElement = createWindow({
-        key: WINDOW_KEYS.about,
-        title: getCurrentText(TITLE_KEYS.about, 'About Me'),
-        titleKey: TITLE_KEYS.about,
-        content,
-        initialWidth: 1100,
-        initialHeight: 600,
+export function openAboutWindow(windows: WindowManager, app: AppDefinition, t: Translate): void {
+    windows.open({
+        key: app.id, title: t(app.titleKey) ?? app.fallback, titleKey: app.titleKey,
+        content: () => getTemplateElement(app.template, '.about-me-content'),
+        width: 1100, height: 600,
     });
-
-    if (!windowElement) {
-        return;
-    }
-
-    bindWindowMenu(windowElement);
-    applyCurrentLocalization(windowElement);
 }

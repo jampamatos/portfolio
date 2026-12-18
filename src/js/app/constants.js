@@ -22,12 +22,12 @@ export const EMAILJS_TEMPLATE_ID = 'template_ebyt5cb';
 export const EXIT_REDIRECT_URL = 'https://watchbutdonotlearn.github.io/';
 export const SUPPORTED_LANGUAGES = ['en', 'pt', 'es'];
 export const SPLASH_MESSAGES = [
-    'Initializing Jampindows 98 Environment...',
-    'Starting Very Modern UI...',
-    'Loading Icons and Shortcuts...',
-    'Connecting to the Webs...',
-    'Syncing Nostalgia Levels...',
-    'Ready to Explore!',
+    ['initializing', 'Initializing Jampindows 98 Environment...'],
+    ['starting', 'Starting Very Modern UI...'],
+    ['icons', 'Loading Icons and Shortcuts...'],
+    ['connecting', 'Connecting to the Webs...'],
+    ['nostalgia', 'Syncing Nostalgia Levels...'],
+    ['ready', 'Ready to Explore!'],
 ];
 export const SPLASH_MESSAGE_INTERVAL_MS = 1000;
 export const SPLASH_HIDE_DELAY_MS = 6000;

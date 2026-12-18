@@ -1,0 +1,64 @@
+/* Exit popup window */
+#exit-popup {
+    width: auto;
+    height: auto;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: var(--border-size) solid var(--color-text);
+    background-color: var(--color-secondary);
+    box-shadow: 2px 2px var(--color-shadow), -2px -2px var(--color-text-inverse);
+    z-index: 9999;
+}
+
+#exit-popup .content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.dialog-message {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.dialog-icon {
+    width: 32px;
+    height: 32px;
+}
+
+.dialog-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+/* Localization popup window */
+#localization-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: auto;
+    height: auto;
+    z-index: 9999;
+}
+
+.language-popup-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+.language-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}

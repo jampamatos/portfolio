@@ -13,7 +13,8 @@
     },
     "popupLocalization": {
       "title": "Select Language",
-      "chooseLanguage": "Choose your language:"
+      "chooseLanguage": "Choose your language:",
+      "unavailable": "The requested language is unavailable."
     },
     "aboutMeWindow": {
         "abotMeHeader": "About Me 🕹️💻🐾",
@@ -37,7 +38,33 @@
         "namePlaceholder": "Name",
         "emailPlaceholder": "Email",
         "messagePlaceholder": "Message",
-        "sendButton": "Send"
+        "sendButton": "Send",
+        "sending": "Sending…",
+        "success": "Message sent successfully!",
+        "error": "Failed to send message. Try again later.",
+        "unavailable": "The form is unavailable. Use the email link or try again later."
+    },
+    "windowControls": {
+        "language": "Change Language",
+        "minimize": "Minimize",
+        "maximize": "Maximize",
+        "close": "Close"
+    },
+    "projectWindow": {
+        "loading": "Loading projects…",
+        "error": "Projects could not be loaded. Try again later.",
+        "empty": "No projects available.",
+        "github": "Check it on GitHub",
+        "live": "Check it Live"
+    },
+    "splashWindow": {
+        "initial": "Loading Jampa Matos' Very Complex Portfolio...",
+        "initializing": "Initializing Jampindows 98 Environment...",
+        "starting": "Starting Very Modern UI...",
+        "icons": "Loading Icons and Shortcuts...",
+        "connecting": "Connecting to the Webs...",
+        "nostalgia": "Syncing Nostalgia Levels...",
+        "ready": "Ready to Explore!"
     },
     "projects": {
         "dndCards": {
