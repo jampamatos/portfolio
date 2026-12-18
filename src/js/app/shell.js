@@ -27,6 +27,7 @@ export function setupShell(root, windows, selectLanguage) {
         windows.bringToFront(dialog, false);
         initialFocus.focus({ preventScroll: true });
     }
+    window.addEventListener('hashchange', closeDialog);
     windows.setupMain(() => show(exit, exitButton, exitCancel));
     languageButton.addEventListener('click', () => {
         languageStatus.hidden = true;

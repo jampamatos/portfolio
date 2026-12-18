@@ -7,7 +7,7 @@ import { clampPosition, fitWindow, initialOffset, maximizedBounds, nextOffset } 
 export function updateWindowTitle(element, title) {
     queryWithin(element, '.title').textContent = title;
 }
-export function createWindowManager(root, renderMenu, localize) {
+export function createWindowManager(root, renderMenu, localize, onUserClose) {
     const records = new Map();
     const compact = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`);
     let offset = initialOffset();
@@ -84,6 +84,11 @@ export function createWindowManager(root, renderMenu, localize) {
             target.focus({ preventScroll: true });
         }
     }
+    function showDesktop() {
+        for (const key of records.keys())
+            close(key);
+        bringToFront(main);
+    }
     function topManagedKey() {
         if (activeKey && records.has(activeKey))
             return activeKey;
@@ -121,7 +126,7 @@ export function createWindowManager(root, renderMenu, localize) {
         writeBounds(element, normal);
         const record = attach(element, options.key, normal, () => {
             close(options.key, true);
-            options.onClose?.();
+            onUserClose(options.key);
         }, options.titleKey);
         records.set(options.key, record);
         root.append(element);
@@ -196,7 +201,7 @@ export function createWindowManager(root, renderMenu, localize) {
         }
     }
     return {
-        setupMain, open, bringToFront, syncTitles,
+        setupMain, open, close, bringToFront, showDesktop, topManagedKey, syncTitles,
         get: (key) => records.get(key)?.element,
         isCompact: () => compact.matches,
     };

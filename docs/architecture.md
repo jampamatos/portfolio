@@ -8,6 +8,7 @@ GitHub Pages serves the static application from the repository root. Keep the cu
 
 - `app/windows.ts` owns the registry, lifecycle, focus and stacking. `app/window-manager/` holds geometry, window states and pointer interactions. The compact layout starts at 1024 px in both CSS and TypeScript. When the viewport crosses into that layout, the most recent managed window is retained.
 - `app/menus.ts` defines stable app IDs, titles and templates. Icons and generated menus dispatch through the same actions. Each feature supplies its own content.
+- The hash router opens shared app and project links and preserves the deployment path and query. Opening from the desktop, menus or project cards adds a history entry. Closing the linked window updates that entry to the remaining active app or desktop. In the compact layout, closing a project detail returns to the project grid.
 - `app/project-catalog.ts` validates data and builds localized projects. `app/project-view.ts` renders cards and details, and `app/projects.ts` coordinates the windows. A project can be added through its catalog and locale entries.
 - `app/localization.ts` validates local JSON, resolves the requested locale and uses English fallback for missing strings. Standard copy renders as text. Rich About copy is limited to emphasis and the existing résumé link.
 - `app/contact.ts` owns the form state and calls `app/email.ts`, which wraps the existing browser SDK. The form disables repeated sends, keeps the input on failure and provides the existing mail link if the SDK is unavailable.

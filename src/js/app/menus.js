@@ -4,13 +4,16 @@ export const apps = {
     projects: { id: WINDOW_KEYS.projects, titleKey: TITLE_KEYS.projects, fallback: 'Projects', template: 'projects-template' },
     contact: { id: WINDOW_KEYS.contact, titleKey: TITLE_KEYS.contact, fallback: 'Contact', template: 'contact-template' },
 };
-export function createNavigation(root, actions, t) {
+export function isAppId(value) {
+    return Object.prototype.hasOwnProperty.call(apps, value);
+}
+export function createNavigation(root, activate, t) {
     root.addEventListener('click', event => {
         const action = event.target instanceof Element
             ? event.target.closest('[data-window-action]')?.dataset.windowAction
             : undefined;
-        if (action && Object.prototype.hasOwnProperty.call(actions, action))
-            actions[action]();
+        if (action && isAppId(action))
+            activate(action);
     });
     function renderMenu(list) {
         for (const app of Object.values(apps)) {

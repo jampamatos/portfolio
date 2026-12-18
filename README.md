@@ -15,6 +15,10 @@ Open [localhost on port 3000](http://127.0.0.1:3000/). The dev command compiles 
 
 For the optional Docker setup, run `docker compose -f docker/docker-compose.yaml up --build` and open the same address.
 
+## Share a window
+
+Open the window or project and copy the URL from your browser. The portfolio supports `#about`, `#projects`, `#contact` and `#projects/<id>`. An unknown link lands on the desktop.
+
 ## Validate changes
 
 ```sh

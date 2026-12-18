@@ -17,7 +17,6 @@ interface WindowOptions {
     menu?: boolean;
     minMax?: boolean;
     className?: string;
-    onClose?: () => void;
 }
 
 interface WindowRecord {
@@ -38,6 +37,7 @@ export function createWindowManager(
     root: HTMLElement,
     renderMenu: (list: HTMLElement) => void,
     localize: (element: HTMLElement) => void,
+    onUserClose: (key: string) => void,
 ) {
     const records = new Map<string, WindowRecord>();
     const compact = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`);
@@ -114,6 +114,11 @@ export function createWindowManager(
         }
     }
 
+    function showDesktop(): void {
+        for (const key of records.keys()) close(key);
+        bringToFront(main);
+    }
+
     function topManagedKey(): string | undefined {
         if (activeKey && records.has(activeKey)) return activeKey;
         return [...records.entries()].sort((a, b) =>
@@ -150,7 +155,7 @@ export function createWindowManager(
         writeBounds(element, normal);
         const record = attach(element, options.key, normal, () => {
             close(options.key, true);
-            options.onClose?.();
+            onUserClose(options.key);
         }, options.titleKey);
         records.set(options.key, record);
         root.append(element);
@@ -221,7 +226,7 @@ export function createWindowManager(
     }
 
     return {
-        setupMain, open, bringToFront, syncTitles,
+        setupMain, open, close, bringToFront, showDesktop, topManagedKey, syncTitles,
         get: (key: string) => records.get(key)?.element,
         isCompact: () => compact.matches,
     };

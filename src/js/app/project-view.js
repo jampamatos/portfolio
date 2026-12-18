@@ -33,7 +33,7 @@ function buildProjectCard(project, onOpen) {
     button.type = 'button';
     button.className = 'project-card-button';
     button.textContent = project.title;
-    button.addEventListener('click', () => onOpen(project));
+    button.addEventListener('click', () => onOpen(project.id));
     title.append(button);
     const summary = document.createElement('p');
     summary.textContent = project.summary;

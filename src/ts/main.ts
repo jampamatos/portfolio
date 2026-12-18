@@ -6,20 +6,29 @@ import { createLocalization, detectUserLanguage } from './app/localization.js';
 import type { Language } from './app/localization.js';
 import { apps, createNavigation } from './app/menus.js';
 import { createProjectsFeature } from './app/projects.js';
+import { createRoutes } from './app/routes.js';
 import { setupShell } from './app/shell.js';
 import { startSplashScreen } from './app/splash.js';
 import { createWindowManager } from './app/windows.js';
 
 const root = getById('program-manager');
 const locale = createLocalization();
-const navigation = createNavigation(root, {
-    about: () => openAboutWindow(windows, apps.about, locale.t),
-    projects: () => projects.open(),
-    contact: () => openContact(),
-}, locale.t);
-const windows = createWindowManager(root, navigation.renderMenu, locale.apply);
-const projects = createProjectsFeature(windows, locale.t, apps.projects);
+const navigation = createNavigation(root, app => routes.navigate({ app }), locale.t);
+const windows = createWindowManager(root, navigation.renderMenu, locale.apply, key => routes.windowClosed(key));
+const projects = createProjectsFeature(windows, locale.t, apps.projects, projectId => {
+    routes.navigate({ app: 'projects', projectId });
+});
 const openContact = createContactFeature(windows, locale.t, apps.contact, createEmailService());
+const appActions = {
+    about: () => openAboutWindow(windows, apps.about, locale.t),
+    projects: projects.open,
+    contact: openContact,
+};
+const routes = createRoutes(windows, {
+    openApp: app => appActions[app](),
+    loadCatalog: projects.load,
+    openProject: projects.openDetails,
+});
 
 async function setLanguage(language: Language): Promise<boolean | undefined> {
     const applied = await locale.select(language);
@@ -35,3 +44,4 @@ setupShell(root, windows, setLanguage);
 startSplashScreen(locale.t);
 void setLanguage(detectUserLanguage(navigator.language));
 void projects.load();
+routes.start();

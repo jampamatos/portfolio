@@ -14,14 +14,18 @@ export const apps = {
     contact: { id: WINDOW_KEYS.contact, titleKey: TITLE_KEYS.contact, fallback: 'Contact', template: 'contact-template' },
 } satisfies Record<string, AppDefinition>;
 
-type AppId = keyof typeof apps;
+export type AppId = keyof typeof apps;
 
-export function createNavigation(root: HTMLElement, actions: Record<AppId, () => void>, t: Translate) {
+export function isAppId(value: string): value is AppId {
+    return Object.prototype.hasOwnProperty.call(apps, value);
+}
+
+export function createNavigation(root: HTMLElement, activate: (app: AppId) => void, t: Translate) {
     root.addEventListener('click', event => {
         const action = event.target instanceof Element
             ? event.target.closest<HTMLElement>('[data-window-action]')?.dataset.windowAction
             : undefined;
-        if (action && Object.prototype.hasOwnProperty.call(actions, action)) actions[action as AppId]();
+        if (action && isAppId(action)) activate(action);
     });
 
     function renderMenu(list: HTMLElement): void {

@@ -92,7 +92,7 @@ test('SDK unavailable keeps the entered fields on the page without submitting to
     site.options.sdkAvailable = false;
     await site.boot();
     let navigations = 0;
-    page.on('framenavigated', () => { navigations++; });
+    page.on('request', request => { if (request.isNavigationRequest()) navigations++; });
     await page.locator('#icon-contact').click();
     const form = page.locator('#contact-form');
     await form.locator('[name=name]').fill('Example');

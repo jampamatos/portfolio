@@ -24,7 +24,7 @@ export function renderProjectDetails(element: HTMLElement, project: Project, t: 
     if (project.live) links.append(badge(t('projectWindow.live') ?? 'Check it Live', project.live, 'live-badge'));
 }
 
-function buildProjectCard(project: Project, onOpen: (project: Project) => void): HTMLElement {
+function buildProjectCard(project: Project, onOpen: (id: string) => void): HTMLElement {
     const card = document.createElement('article');
     card.className = 'grid-item';
     card.dataset.projectId = project.id;
@@ -36,7 +36,7 @@ function buildProjectCard(project: Project, onOpen: (project: Project) => void):
     button.type = 'button';
     button.className = 'project-card-button';
     button.textContent = project.title;
-    button.addEventListener('click', () => onOpen(project));
+    button.addEventListener('click', () => onOpen(project.id));
     title.append(button);
     const summary = document.createElement('p');
     summary.textContent = project.summary;
@@ -44,7 +44,7 @@ function buildProjectCard(project: Project, onOpen: (project: Project) => void):
     return card;
 }
 
-export function renderProjectGrid(element: HTMLElement, projects: Project[], message: string, onOpen: (project: Project) => void): void {
+export function renderProjectGrid(element: HTMLElement, projects: Project[], message: string, onOpen: (id: string) => void): void {
     const status = queryWithin<HTMLElement>(element, '.project-status');
     status.textContent = message;
     status.hidden = !message;

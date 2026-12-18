@@ -19,22 +19,25 @@ export const test = base.extend({
         const localOrigin = new URL(baseURL).origin;
         const pageErrors = [];
         page.on('pageerror', error => pageErrors.push(error.name));
-        const options = { catalog: undefined, locales: {}, sdkAvailable: true, exits: 0, unexpectedExternal: 0 };
+        const options = { catalog: undefined, prefix: '', locales: {}, sdkAvailable: true, exits: 0, unexpectedExternal: 0 };
         await context.route('**/*', async route => {
             const url = new URL(route.request().url());
             if (url.href === new URL(EXIT_REDIRECT_URL).href) {
                 options.exits++;
                 await route.fulfill({ status: 204 });
             } else if (url.origin === localOrigin) {
-                const language = url.pathname.match(/\/src\/locales\/(en|pt|es)\.json$/)?.[1];
-                const replacement = language ? options.locales[language] :
-                    url.pathname === '/src/data/projects.json' ? options.catalog : undefined;
+                const path = options.prefix && url.pathname.startsWith(options.prefix)
+                    ? '/' + url.pathname.slice(options.prefix.length) : url.pathname;
+                const language = path.match(/\/src\/locales\/(en|pt|es)\.json$/)?.[1];
+                const replacement = await (language ? options.locales[language]
+                    : path === '/src/data/projects.json' ? options.catalog : undefined);
                 if (replacement === null) {
                     await route.fulfill({ status: 404, body: 'Simulated missing resource' });
                 } else if (replacement !== undefined) {
                     await route.fulfill({ json: replacement });
                 } else {
-                    await route.continue();
+                    url.pathname = path;
+                    await route.continue({ url: url.href });
                 }
             } else if (url.hostname === 'cdn.emailjs.com') {
                 await route.fulfill({
@@ -51,9 +54,12 @@ export const test = base.extend({
         });
         await use({
             options,
-            async boot() {
+            async boot(path = '/') {
                 await page.clock.install();
-                await page.goto('/');
+                const resources = ['/src/data/projects.json', '/src/locales/en.json']
+                    .map(path => page.waitForResponse(response => new URL(response.url()).pathname.endsWith(path)));
+                await page.goto(path);
+                await Promise.all((await Promise.all(resources)).map(response => response.finished()));
                 await expect(page.locator('.main-window')).toHaveAttribute('tabindex', '-1');
                 await expect(page.locator('#splash-screen')).toBeVisible();
                 await page.clock.runFor(7100);
