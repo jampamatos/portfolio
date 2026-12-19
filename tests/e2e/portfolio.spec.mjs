@@ -171,10 +171,9 @@ test('contact validates, preserves input on an error and resets after a mocked s
     await expect(message).toHaveValue('A mocked request');
     site.options.emailFailure = true;
     await submit.click();
-    await expect(status).not.toBeEmpty();
-    await expect.poll(() => page.evaluate(() => globalThis.emailMock.attempts)).toBe(1);
-    await expect(message).toHaveValue('A mocked request');
     await expect(status).toContainText('Não foi possível enviar a mensagem');
+    expect(await page.evaluate(() => globalThis.emailMock.attempts)).toBe(1);
+    await expect(message).toHaveValue('A mocked request');
     await page.evaluate(() => { globalThis.emailMock.fail = false; });
     await submit.click();
     await expect(message).toHaveValue('');
