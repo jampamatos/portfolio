@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { test, expect } from './site.mjs';
 
 const window = (page, key) => page.locator(`[data-window-key="${key}"]`);
@@ -79,6 +80,7 @@ test('catalog details and titles update with windows open in three languages', a
     const details = window(page, 'project:jampaPortfolio');
     await expect(details.locator('.title')).toContainText('This site!');
     await expect(details.locator('.project-link a')).toHaveCount(2);
+    await expect(details.locator('.project-facts')).toContainText('Published');
     await switchLanguage(page, 'pt');
     await expect(window(page, 'projects').locator('.title')).toHaveText('Projetos');
     await expect(about.getByRole('heading', { name: 'Olá, eu sou o Jampa!' })).toHaveCount(1);
@@ -91,6 +93,55 @@ test('catalog details and titles update with windows open in three languages', a
     await expect(details.locator('.title')).toContainText('Este sitio!');
     await switchLanguage(page, 'en');
     await expect(details.locator('.title')).toContainText('This site!');
+});
+
+test('D&D Cards shows a localized project brief and links to the app and source', async ({ page, site }, testInfo) => {
+    await site.boot();
+    await moveMainToRight(page);
+    await icon(page, 'projects').click();
+    await expect(page.locator('.project-grid [data-project-id]')).toHaveCount(10);
+    await window(page, 'projects').getByRole('button', { name: 'D&D Cards' }).click();
+
+    const pilot = window(page, 'project:dndCards');
+    await expect(page).toHaveURL(/#projects\/dndCards$/);
+    await expect(pilot.locator('.project-lead')).toContainText('Find D&D 5e spells and abilities');
+    await expect(pilot.getByRole('heading', { name: 'How it works' })).toBeVisible();
+    await expect(pilot.locator('.project-facts')).toContainText('In development');
+    await expect(pilot.getByRole('link', { name: 'Check it Live' })).toHaveAttribute('href', 'https://jampamatos.github.io/dnd-cards/');
+    await expect(pilot.getByRole('link', { name: 'Check it on GitHub' })).toHaveAttribute('href', 'https://github.com/jampamatos/dnd-cards');
+    await switchLanguage(page, 'pt');
+    await expect(pilot.getByRole('heading', { name: 'Como funciona' })).toBeVisible();
+    await expect(pilot.locator('.project-facts')).toContainText('Ferramenta de RPG');
+    await expect(pilot.locator('.project-facts')).toContainText('Em desenvolvimento');
+    await pilot.locator('.project-image').evaluate(image => image.decode());
+    await pilot.screenshot({ path: testInfo.outputPath('dnd-cards-pt.png') });
+    await switchLanguage(page, 'es');
+    await expect(pilot.getByRole('heading', { name: 'Cómo funciona' })).toBeVisible();
+    await expect(pilot.locator('.project-facts')).toContainText('En desarrollo');
+});
+
+test('every catalog project opens in the standard details view', async ({ page, site }) => {
+    const catalog = JSON.parse(readFileSync(new URL('../../src/data/projects.json', import.meta.url), 'utf8'));
+    await site.boot('/#projects');
+    const grid = window(page, 'projects');
+    await expect(grid.locator('.grid-item')).toHaveCount(10);
+
+    for (const project of catalog) {
+        await grid.locator('[data-project-id="' + project.id + '"] button').click();
+        const details = window(page, 'project:' + project.id);
+        await expect(page).toHaveURL(url => url.hash === '#projects/' + project.id);
+        await expect(details.locator('.project-lead')).toBeVisible();
+        await expect(details.getByRole('heading', { name: 'How it works' })).toBeVisible();
+        await expect(details.locator('.project-facts')).toContainText(project.technologies.join(', '));
+        await expect(details.getByText('Status', { exact: true })).toHaveCount(project.status ? 1 : 0);
+        await expect(details.getByRole('link', { name: 'Check it on GitHub' })).toHaveAttribute('href', project.github);
+        const live = details.getByRole('link', { name: 'Check it Live' });
+        if (project.live) await expect(live).toHaveAttribute('href', project.live);
+        else await expect(live).toHaveCount(0);
+
+        await details.locator('.close').click();
+        await expect(page).toHaveURL(/#projects$/);
+    }
 });
 
 test('contact validates, preserves input on an error and resets after a mocked success', async ({ page, site }) => {

@@ -1,10 +1,9 @@
 import { queryWithin } from './dom.js';
-function badge(label, url, variant) {
+function projectLink(label, url) {
     const link = document.createElement('a');
     link.href = url;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    link.classList.add('badge', variant);
     link.textContent = label;
     return link;
 }
@@ -14,12 +13,37 @@ export function renderProjectDetails(element, project, t) {
     image.alt = project.title;
     queryWithin(element, '.project-title').textContent = project.title;
     queryWithin(element, '.project-description').textContent = project.details;
+    const facts = [
+        [t('projectWindow.category') ?? 'Category', project.category && t('projectWindow.categories.' + project.category)],
+        [t('projectWindow.status') ?? 'Status', project.status && t('projectWindow.statuses.' + project.status)],
+        [t('projectWindow.technologies') ?? 'Technologies', project.technologies?.join(', ')],
+    ];
+    const factList = queryWithin(element, '.project-facts');
+    factList.replaceChildren(...facts.flatMap(([label, value]) => {
+        if (!label || !value)
+            return [];
+        const row = document.createElement('div');
+        const term = document.createElement('dt');
+        const description = document.createElement('dd');
+        term.textContent = label;
+        description.textContent = value;
+        row.append(term, description);
+        return [row];
+    }));
+    factList.hidden = !factList.childElementCount;
+    const lead = queryWithin(element, '.project-lead');
+    lead.textContent = project.summary;
+    lead.hidden = !project.summary;
+    queryWithin(element, '.project-overview').hidden = !project.details;
     const links = queryWithin(element, '.project-link');
     links.replaceChildren();
+    if (project.live) {
+        const live = projectLink(t('projectWindow.live') ?? 'Check it Live', project.live);
+        live.className = 'live-badge';
+        links.append(live);
+    }
     if (project.github)
-        links.append(badge(t('projectWindow.github') ?? 'Check it on GitHub', project.github, 'github-badge'));
-    if (project.live)
-        links.append(badge(t('projectWindow.live') ?? 'Check it Live', project.live, 'live-badge'));
+        links.append(projectLink(t('projectWindow.github') ?? 'Check it on GitHub', project.github));
 }
 function buildProjectCard(project, onOpen) {
     const card = document.createElement('article');

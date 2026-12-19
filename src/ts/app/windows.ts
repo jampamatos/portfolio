@@ -11,7 +11,7 @@ interface WindowOptions {
     key: string;
     title: string;
     titleKey?: string;
-    content: () => Node;
+    content: (signal: AbortSignal) => Node;
     width: number;
     height: number;
     menu?: boolean;
@@ -139,7 +139,6 @@ export function createWindowManager(
         element.dataset.windowKey = options.key;
         if (options.className) element.classList.add(options.className);
         updateWindowTitle(element, options.title);
-        queryWithin(element, '.content').replaceChildren(options.content());
 
         const menu = queryWithin<HTMLElement>(element, '.menu-bar');
         if (options.menu === false) menu.remove();
@@ -157,6 +156,7 @@ export function createWindowManager(
             close(options.key, true);
             onUserClose(options.key);
         }, options.titleKey);
+        queryWithin(element, '.content').replaceChildren(options.content(record.lifetime.signal));
         records.set(options.key, record);
         root.append(element);
         localize(element);

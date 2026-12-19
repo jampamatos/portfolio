@@ -1,4 +1,5 @@
 import { WINDOW_KEYS } from './constants.js';
+import { queryWithin } from './dom.js';
 import { buildProjects, fetchProjectCatalog } from './project-catalog.js';
 import { renderProjectDetails, renderProjectGrid } from './project-view.js';
 import { getTemplateElement } from './templates.js';
@@ -37,7 +38,7 @@ export function createProjectsFeature(windows, t, app, selectProject) {
             const detail = windows.get(detailsKey(project.id));
             if (detail) {
                 updateWindowTitle(detail, project.title);
-                renderProjectDetails(detail, project, t);
+                renderProjectDetails(queryWithin(detail, '.project-details-content'), project, t);
             }
         }
     }

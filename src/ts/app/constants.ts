@@ -11,6 +11,7 @@ export const WINDOW_KEYS = {
     career: 'career',
     contact: 'contact',
     projects: 'projects',
+    terminal: 'terminal',
     projectDetailsPrefix: 'project',
     webPagePrefix: 'web',
 } as const;

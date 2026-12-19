@@ -138,6 +138,34 @@
 .about-icon--reading { --about-icon-column: 2; }
 .about-icon--dogs { --about-icon-column: 3; }
 
+.about-footer {
+    margin-block-start: 12px;
+    color: var(--about-muted);
+    font-size: .8em;
+}
+
+.about-terminal-trigger {
+    border: 0;
+    padding: 2px;
+    background: transparent;
+    color: var(--color-accent);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.about-terminal-icon {
+    display: inline-block;
+    margin-inline-end: 3px;
+    padding: 0 2px;
+    border: 1px solid var(--color-shadow);
+    background: #10190f;
+    color: #b3f599;
+    font: 10px/1.2 Consolas, 'Courier New', monospace;
+    text-decoration: none;
+    vertical-align: 1px;
+}
+
 @container about (max-width: 550px) {
     .about-intro,
     .about-interests ul {

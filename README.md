@@ -33,7 +33,7 @@ The unit suite uses Node's built-in test runner. The browser suite starts its ow
 
 ## Edit content
 
-- Add a project image in `src/assets/projects/`. Register the project's stable `id`, `order`, image path and optional `github` and `live` URLs in `src/data/projects.json`.
+- Add a project image in `src/assets/projects/` and register its stable `id`, `order`, image path and available links in `src/data/projects.json`. Each project uses the same detail view. Add `category`, `technologies` and a verified `status` when available. Localize category and status names under `projectWindow`.
 - Add the matching `projects.<id>.title`, `summary` and `details` entries in `src/locales/en.json`, `pt.json` and `es.json`. Keep the existing project IDs and relative order.
 - Edit the career timeline, language levels, and skill evidence in `src/data/career.json` and their copy under `careerWindow` in each locale. Keep the timeline in reverse chronological order and use existing project or milestone IDs for evidence. Certificate documents appear when the timeline has a certificate with a document link.
 - Edit UI copy in the same locale files. Where the HTML contains English fallback copy, update it alongside the English locale. The About template supports emphasis and the existing résumé link.

@@ -195,7 +195,34 @@
                     </li>
                 </ul>
             </section>
+            <footer class="about-footer">
+                <span data-i18n="aboutMeWindow.terminalFooter">Built with TypeScript. Inspired by the 90s. Secretly hoping to run on</span>
+                <button type="button" class="about-terminal-trigger" title="For curious Linux users." data-i18n-title="aboutMeWindow.terminalHint">
+                    <span class="about-terminal-icon" aria-hidden="true">&gt;_</span>Ubuntu
+                </button>.
+            </footer>
         </article>
+    </template>
+
+    <template id="terminal-template">
+        <div class="terminal-screen" lang="en">
+            <pre class="terminal-transcript"></pre>
+            <form class="terminal-confirmation" hidden>
+                <label>
+                    <span class="terminal-question">Would you like to invite Jampa for an interview? [Y/Absolutely yes]</span>
+                    <span class="terminal-answer">
+                        <input type="text" aria-label="Interview reply. Type Y or A." autocomplete="off" autocapitalize="off" spellcheck="false" />
+                        <span class="terminal-cursor" aria-hidden="true"></span>
+                    </span>
+                </label>
+                <p class="terminal-retry" role="status"></p>
+            </form>
+            <div class="terminal-result" hidden>
+                <p role="status">Excellent choice.</p>
+                <p>No root privileges required.<br />Let's talk!</p>
+                <a href="https://www.linkedin.com/in/jampamatos/" target="_blank" rel="noopener noreferrer">Contact package maintainer</a>
+            </div>
+        </div>
     </template>
 
     <template id="web-page-template">
@@ -345,8 +372,15 @@
     <template id="project-details-template">
         <div class="project-details-content">
             <img alt="" class="project-image" />
-            <h3 class="project-title">Project Title</h3>
-            <p class="project-description">Detailed description of the project goes here.</p>
+            <header class="project-intro">
+                <h3 class="project-title">Project Title</h3>
+                <p class="project-lead" hidden></p>
+            </header>
+            <div class="project-overview" hidden>
+                <h4 class="project-workflow-title" data-i18n="projectWindow.workflow">How it works</h4>
+                <p class="project-description">Detailed description of the project goes here.</p>
+            </div>
+            <dl class="project-facts" hidden></dl>
             <div class="project-link"></div>
         </div>
     </template>

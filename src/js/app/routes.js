@@ -10,8 +10,8 @@ function parseHash(hash) {
         return { app };
     if (app === 'projects' && projectIdPattern.test(detail))
         return { app, projectId: detail };
-    if (app === 'about' && isWebPageId(detail))
-        return { app, webPage: detail };
+    if (app === 'about' && (detail === 'terminal' || isWebPageId(detail)))
+        return { app, aboutDetail: detail };
     return undefined;
 }
 function hashFor(route) {
@@ -19,15 +19,16 @@ function hashFor(route) {
         return '';
     if ('projectId' in route)
         return `#projects/${route.projectId}`;
-    if ('webPage' in route)
-        return `#about/${route.webPage}`;
+    if ('aboutDetail' in route)
+        return `#about/${route.aboutDetail}`;
     return `#${route.app}`;
 }
 function keyFor(route) {
     if ('projectId' in route)
         return `${WINDOW_KEYS.projectDetailsPrefix}:${route.projectId}`;
-    if ('webPage' in route)
-        return `${WINDOW_KEYS.webPagePrefix}:${route.webPage}`;
+    if ('aboutDetail' in route) {
+        return route.aboutDetail === 'terminal' ? WINDOW_KEYS.terminal : `${WINDOW_KEYS.webPagePrefix}:${route.aboutDetail}`;
+    }
     return route.app;
 }
 function routeFor(key) {
@@ -35,13 +36,15 @@ function routeFor(key) {
         return undefined;
     if (isAppId(key))
         return { app: key };
+    if (key === WINDOW_KEYS.terminal)
+        return { app: 'about', aboutDetail: 'terminal' };
     const prefix = `${WINDOW_KEYS.projectDetailsPrefix}:`;
     if (key.startsWith(prefix))
         return { app: 'projects', projectId: key.slice(prefix.length) };
     const webPrefix = WINDOW_KEYS.webPagePrefix + ':';
     const webPage = key.startsWith(webPrefix) ? key.slice(webPrefix.length) : undefined;
     if (isWebPageId(webPage))
-        return { app: 'about', webPage };
+        return { app: 'about', aboutDetail: webPage };
     return undefined;
 }
 export function createRoutes(windows, actions) {
@@ -80,7 +83,7 @@ export function createRoutes(windows, actions) {
                 return;
             }
         }
-        if (fromLocation && shown && ('projectId' in shown || 'webPage' in shown) && keyFor(shown) !== keyFor(route)) {
+        if (fromLocation && shown && ('projectId' in shown || 'aboutDetail' in shown) && keyFor(shown) !== keyFor(route)) {
             windows.close(keyFor(shown));
         }
         if ('projectId' in route) {
@@ -89,8 +92,8 @@ export function createRoutes(windows, actions) {
                 return;
             }
         }
-        else if ('webPage' in route) {
-            actions.openWebPage(route.webPage);
+        else if ('aboutDetail' in route) {
+            actions.openAboutDetail(route.aboutDetail);
         }
         else {
             actions.openApp(route.app);
@@ -108,7 +111,7 @@ export function createRoutes(windows, actions) {
         let next = routeFor(windows.topManagedKey());
         if ('projectId' in route && (windows.isCompact() || windows.get('projects')))
             next = { app: 'projects' };
-        if ('webPage' in route)
+        if ('aboutDetail' in route)
             next = { app: 'about' };
         writeHash(next, true);
         void show(next, false);

@@ -40,6 +40,8 @@
             "description": "Sempre com alguma leitura em andamento. Eu vou desde filosofia até política. De Dom Quixote até Guia do Mochileiro das Galáxias.",
             "current": "Atualmente, lendo Dostoiévski. Camarada maluco esse Raskólnikov, hein?"
         },
+        "terminalFooter": "Feito com TypeScript. Inspirado nos anos 90. Torcendo em segredo pra rodar no",
+        "terminalHint": "Para usuários curiosos de Linux.",
         "dogs": {
             "title": "Mike e Luna",
             "beforeLink": "Divido a casa com Mike, um Border Collie, e Luna, uma Dálmata. Nenhum dos dois sabe programar, mas, na falta de um",
@@ -75,7 +77,28 @@
         "error": "Não foi possível carregar os projetos. Tente novamente mais tarde.",
         "empty": "Nenhum projeto disponível.",
         "github": "Ver no GitHub",
-        "live": "Abrir projeto"
+        "live": "Abrir projeto",
+        "workflow": "Como funciona",
+        "category": "Categoria",
+        "status": "Status",
+        "technologies": "Tecnologias",
+        "categories": {
+            "rpgTool": "Ferramenta de RPG",
+            "productValidation": "Validação de produto",
+            "webPortfolio": "Portfólio web",
+            "game": "Jogo",
+            "computerVision": "Visão computacional",
+            "invoiceAutomation": "Automação de planilhas",
+            "webApi": "API web",
+            "dataEngineering": "Engenharia de dados"
+        },
+        "statuses": {
+            "inDevelopment": "Em desenvolvimento",
+            "published": "Publicado",
+            "incomplete": "Incompleto",
+            "study": "Projeto de estudo",
+            "codingChallenge": "Desafio técnico"
+        }
     },
     "splashWindow": {
         "initial": "Carregando o portfólio complicadíssimo do Jampa…",
@@ -165,53 +188,53 @@
     "projects": {
         "dndCards": {
             "title": "D&D Cards",
-            "summary": "Uma aplicação React bilíngue que cataloga magias e características do D&D 5e.",
-            "details": "Uma aplicação React bilíngue que cataloga magias e características do D&D 5e. O usuário pesquisa por nível, classe ou tags, monta pacotes persistidos em IndexedDB e gera páginas prontas para impressão com controle de densidade, colunas e verso espelhado. Funciona offline como PWA e mantém preferências de idioma e tema."
+            "summary": "Encontre magias e habilidades de D&D 5e, monte seus baralhos e gere cartas prontas para imprimir. O catálogo funciona offline após o primeiro acesso.",
+            "details": "Busque em português ou inglês e filtre por classe, nível ou tag. Salve sua seleção no navegador, escolha o tamanho do papel e a quantidade de cartas por folha e adicione versos espelhados para imprimir frente e verso."
         },
         "chaveXlsLp": {
             "title": "Landing Page do ChaveXls",
-            "summary": "Uma landing page para o futuro micro SaaS ChaveXLS.",
-            "details": "Uma landing page para o futuro micro SaaS ChaveXLS, que apresenta duas variantes carregadas de forma preguiçosa e servidas 50/50 aleatoriamente ao visitante, preservando o teste A/B. Ambas mostram a promessa de converter XML de NF-e em planilhas fiscais verificáveis, com hero, fluxo, segurança LGPD e CTA de beta. O consentimento de analytics aciona GA4 só após opt-in e mantém eventos em fila. A nutrição de leads já conta com automações em pipelines Make registradas nas notas operacionais."
+            "summary": "Uma landing page para validar o interesse em transformar XML de NF-e em planilhas fiscais.",
+            "details": "A página apresenta duas versões para comparar a proposta e reúne inscrições para o beta. A demo gera um XLSX de exemplo no navegador."
         },
         "jampaPortfolio": {
             "title": "Portfólio de Jampa Matos (Este site!)",
-            "summary": "Um site pessoal e portfólio inspirado no Windows 98.",
-            "details": "Este portfólio é um projeto web exclusivo, projetado para se assemelhar a um ambiente clássico do Windows 98. Ele inclui um Gerenciador de Programas e ícones interativos da área de trabalho que abrem janelas arrastáveis e redimensionáveis. Os usuários podem explorar projetos, ler sobre o desenvolvedor e enviar mensagens por meio de um formulário de contato incorporado. O site é totalmente responsivo, adaptando-se a telas de dispositivos móveis com um único sistema de janela ativa. Mais pequenas coisas por vir!"
+            "summary": "Explore meus projetos e minha trajetória em um desktop retrô inspirado nos computadores dos anos 90.",
+            "details": "Ícones e menus abrem janelas com endereços compartilháveis. No desktop, dá para mover e redimensionar as janelas. No celular, o Jampindows exibe uma janela por vez."
         },
         "waveOfTheFist": {
-            "title": "Wave of the Fist (Incompleto)",
-            "summary": "Um jogo de beat 'em up de 16 bits com suporte multijogador para 1 a 4 jogadores.",
-            "details": "Este projeto se concentra na criação de um jogo de beat 'em up de inspiração retrô no Unity. Os recursos incluem modos cooperativo e versus, dificuldade progressiva e perigos de fase."
+            "title": "Wave of the Fist",
+            "summary": "Um protótipo de beat ’em up 2D inspirado nos jogos de 16 bits.",
+            "details": "O protótipo explora movimentação e animação de personagens no Unity. A proposta do jogo prevê partidas cooperativas e competitivas para até quatro pessoas."
         },
         "catsVsDogs": {
             "title": "Aprendizado de transferência de gatos vs. cães",
-            "summary": "Um projeto de aprendizado profundo que classifica imagens de gatos e cães usando aprendizado de transferência.",
-            "details": "Este projeto implementa aprendizado de transferência para classificar imagens de gatos e cães. Ele demonstra habilidades em TensorFlow e aprendizado profundo, aproveitando modelos pré-treinados para treinamento eficiente e alta precisão."
+            "summary": "Um estudo de visão computacional que ensina um modelo a distinguir fotos de gatos e cães.",
+            "details": "As fotos passam por limpeza, redimensionamento e normalização. Um MobileNetV2 pré-treinado serve de base para treinar o classificador nas duas categorias."
         },
         "flaskInvoice": {
             "title": "Flask XML Invoice Parser",
-            "summary": "Um aplicativo Flask para calcular custos e preços de venda com base em dados de faturas XML.",
-            "details": "Este aplicativo analisa faturas XML, calcula custos e determina preços de venda. Ele foi implantado no Heroku e usa Python para lógica de backend."
+            "summary": "Passe dos itens de uma nota fiscal em XML para uma tabela de custos e preços de venda.",
+            "details": "O aplicativo extrai os itens da nota e calcula os preços com os parâmetros informados, como frete, markup e acréscimos. Dá para ajustar os valores e recalcular sem enviar o XML de novo."
         },
         "rubyNotification": {
             "title": "Sistema de notificação Ruby on Rails",
-            "summary": "Um sistema de notificação desenvolvido como parte de um desafio de codificação.",
-            "details": "Este projeto demonstra habilidades de backend usando Ruby on Rails, implementando um sistema de notificação eficiente e escalável."
+            "summary": "Uma API para registrar e consultar alertas de eventos com autenticação.",
+            "details": "A API oferece cadastro e login com Devise Token Auth. O usuário autenticado pode criar um alerta com tipo, origem e descrição e consultar os alertas registrados."
         },
         "dataEngineeringPortfolio": {
             "title": "Portfólio de engenharia de dados",
-            "summary": "Uma coleção de projetos de engenharia de dados que mostram habilidades em Python e PySpark.",
-            "details": "Este portfólio inclui projetos como análise de dados de aluguel de bicicletas, insights de pesquisa do Stack Overflow, processamento automatizado de pipeline e análise de fluxo de cliques da Wikipedia usando PySpark."
+            "summary": "Uma coleção de exercícios de engenharia de dados com análises e automação de pipelines.",
+            "details": "Os exercícios combinam dados de clima e aluguel de bicicletas, analisam respostas da pesquisa do Stack Overflow, automatizam atualizações de dados de assinantes e exploram cliques da Wikipédia com PySpark."
         },
         "jampong": {
             "title": "JamPong!",
-            "summary": "Um jogo divertido inspirado em Pong desenvolvido em LöVE2D.",
-            "details": "Este projeto explora design e animação de jogos procedurais em LöVE2D, com base nos fundamentos do Pong clássico com melhorias."
+            "summary": "Um jogo de raquetes para duas pessoas no mesmo teclado, feito durante o curso de desenvolvimento de jogos do CS50.",
+            "details": "Cada pessoa controla uma raquete. O jogo trata saques, colisões e pontos, atualiza o placar e toca efeitos sonoros durante a partida."
         },
         "fiftyBird": {
             "title": "Fifty Bird",
-            "summary": "Um jogo inspirado em Flappy Bird com foco em geração procedural.",
-            "details": "Desenvolvido em LöVE2D, este jogo destaca a geração procedural e animação de sprites, exibindo mecânicas clássicas de estilo arcade."
+            "summary": "Um jogo de arcade do curso de desenvolvimento de jogos do CS50 em que você guia um pássaro entre obstáculos.",
+            "details": "Os pares de canos aparecem ao longo da partida com alturas variáveis. Cada passagem vale um ponto, e o jogo mostra a pontuação quando o pássaro bate em um obstáculo."
         }
     }
 }

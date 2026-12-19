@@ -142,7 +142,10 @@ test.describe('mobile Career', () => {
         await page.screenshot({ path: testInfo.outputPath('career-mobile.png') });
         await career(page).getByRole('link', { name: 'D&D Cards' }).tap();
         await expect(page).toHaveURL(/#projects\/dndCards$/);
-        await expect(page.locator('[data-window-key="project:dndCards"]')).toBeVisible();
+        const pilot = page.locator('[data-window-key="project:dndCards"]');
+        await expect(pilot).toBeVisible();
+        await expect(pilot.locator('.project-facts')).toBeVisible();
+        expect(await pilot.locator('.content').evaluate(content => content.scrollWidth <= content.clientWidth)).toBe(true);
         await expect(page.locator('[data-managed-window]')).toHaveCount(1);
         await page.goBack();
         await expect(career(page)).toBeVisible();

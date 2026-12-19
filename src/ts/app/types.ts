@@ -4,6 +4,9 @@ export interface ProjectCatalogEntry {
     image: string;
     github?: string;
     live?: string;
+    category?: string;
+    status?: string;
+    technologies?: string[];
 }
 
 export interface Project extends ProjectCatalogEntry {

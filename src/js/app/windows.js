@@ -110,7 +110,6 @@ export function createWindowManager(root, renderMenu, localize, onUserClose) {
         if (options.className)
             element.classList.add(options.className);
         updateWindowTitle(element, options.title);
-        queryWithin(element, '.content').replaceChildren(options.content());
         const menu = queryWithin(element, '.menu-bar');
         if (options.menu === false)
             menu.remove();
@@ -128,6 +127,7 @@ export function createWindowManager(root, renderMenu, localize, onUserClose) {
             close(options.key, true);
             onUserClose(options.key);
         }, options.titleKey);
+        queryWithin(element, '.content').replaceChildren(options.content(record.lifetime.signal));
         records.set(options.key, record);
         root.append(element);
         localize(element);

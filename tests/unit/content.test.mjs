@@ -40,6 +40,8 @@ test('the original projects all have images, English, Portuguese and Spanish con
     assert.equal(new Set(catalog.map(entry => entry.order)).size, projectIds.length);
     for (const item of catalog) {
         assert.ok(existsSync(new URL(item.image, root)), item.image);
+        assert.ok(item.category, item.id);
+        assert.ok(item.technologies?.length, item.id);
     }
 
     const expected = keysOf(json('src/locales/en.json'));
@@ -52,7 +54,9 @@ test('the original projects all have images, English, Portuguese and Spanish con
         for (const key of markupKeys) {
             assert.ok(getNestedValue(dictionary, key), `${locale} ${key}`);
         }
-        for (const id of projectIds) {
+        for (const { id, category, status } of catalog) {
+            if (category) assert.ok(getNestedValue(dictionary, `projectWindow.categories.${category}`));
+            if (status) assert.ok(getNestedValue(dictionary, `projectWindow.statuses.${status}`));
             for (const field of ['title', 'summary', 'details']) {
                 assert.ok(getNestedValue(dictionary, `projects.${id}.${field}`)?.trim(), `${locale} ${id} ${field}`);
             }
@@ -88,6 +92,11 @@ test('translation fallback uses English for unsupported languages or missing key
 
 test('catalog validation preserves records and rejects duplicate or unusable entries', () => {
     assert.equal(validateProjectCatalog(catalogFixture).length, 2);
+    const [pilot] = validateProjectCatalog(json('src/data/projects.json'));
+    assert.equal(pilot.category, 'rpgTool');
+    assert.equal(pilot.status, 'inDevelopment');
+    assert.ok(pilot.technologies.includes('React'));
+    assert.throws(() => validateProjectCatalog([{ ...pilot, technologies: ['  '] }]), /Invalid project technologies/);
     assert.throws(() => validateProjectCatalog([catalogFixture[0], catalogFixture[0]]), /Invalid project entry/);
     assert.throws(() => validateProjectCatalog([{ id: 'bad', image: 'missing.png' }]), /Invalid project entry/);
 });

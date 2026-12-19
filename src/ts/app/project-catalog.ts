@@ -10,19 +10,33 @@ function optionalLink(value: unknown): string | undefined {
     return value;
 }
 
+function optionalId(value: unknown): string | undefined {
+    if (value === undefined) return undefined;
+    if (typeof value !== 'string' || !/^[\w-]+$/.test(value)) throw new Error('Invalid project metadata ID.');
+    return value;
+}
+
 export function validateProjectCatalog(value: unknown): ProjectCatalogEntry[] {
     if (!Array.isArray(value)) throw new Error('Invalid project catalog.');
     const ids = new Set<string>();
     return value.map((entry: unknown) => {
         if (!isRecord(entry)) throw new Error('Invalid project entry.');
-        const { id, order, image, github, live } = entry;
+        const { id, order, image, github, live, category, status, technologies } = entry;
         if (typeof id !== 'string' || !/^[\w-]+$/.test(id) || ids.has(id)
             || typeof image !== 'string' || !/^src\/assets\/(?:[\w-]+\/)*[\w-]+\.[\w-]+$/.test(image)
             || (order !== undefined && (typeof order !== 'number' || !Number.isSafeInteger(order) || order < 0))) {
             throw new Error('Invalid project entry.');
         }
+        if (technologies !== undefined && (!Array.isArray(technologies)
+            || !technologies.every(technology => typeof technology === 'string' && technology.trim()))) {
+            throw new Error('Invalid project technologies.');
+        }
         ids.add(id);
-        return { id, order, image, github: optionalLink(github), live: optionalLink(live) };
+        return {
+            id, order, image, github: optionalLink(github), live: optionalLink(live),
+            category: optionalId(category), status: optionalId(status),
+            technologies: technologies?.map(technology => technology.trim()),
+        };
     });
 }
 
