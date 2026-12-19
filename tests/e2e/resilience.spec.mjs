@@ -48,9 +48,12 @@ test.describe('browser language and resources', () => {
         await expect(page.locator('#icon-projects')).toHaveText('Projects');
         await page.locator('#icon-about').click();
         const window = managed(page, 'about');
-        await expect(window.locator('.text-content p').first().locator('strong')).toHaveText('Nome');
-        await expect(window.locator('.text-content p').first()).toHaveText('Nome <em>texto</em>');
-        await expect(window.locator('a[download]')).toHaveAttribute('href', /resume\.pdf$/);
+        const introduction = window.locator('[data-i18n="aboutMeWindow.firstParagraph"]');
+        await expect(introduction.locator('strong')).toHaveText('Nome');
+        await expect(introduction).toHaveText('Nome <em>texto</em>');
+        const link = window.getByRole('link', { name: 'rubber duck' });
+        await expect(link).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Rubber_duck_debugging');
+        await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
     });
 });
 

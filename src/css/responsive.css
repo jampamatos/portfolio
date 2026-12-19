@@ -54,7 +54,7 @@
     }
 }
 
-/* Phones and Tablets: fixing "About Me" image and content */
+/* Phones and tablets hide desktop window controls. */
 @media (max-width: 1024px) {
     .window.main-window .minimize,
     .window.main-window .maximize,
@@ -66,30 +66,5 @@
 
     .title-bar {
         cursor: default;
-    }
-
-    .about-me-content {
-        flex-direction: column;
-    }
-
-    .text-and-image {
-        flex-direction: column;
-    }
-
-    .text-content {
-        font-size: 16px;
-        order: 3;
-    }
-
-    .image-content {
-        order: 2;
-        align-self: center;
-        width: 80%;
-        margin: 10px 0;
-    }
-
-    .image-content img {
-        max-width: 300px;
-        max-height: 300px;
     }
 }

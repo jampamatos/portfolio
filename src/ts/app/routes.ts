@@ -1,35 +1,44 @@
 import { WINDOW_KEYS } from './constants.js';
 import { isAppId } from './menus.js';
 import type { AppId } from './menus.js';
+import { isWebPageId } from './web-page.js';
+import type { WebPageId } from './web-page.js';
 import type { WindowManager } from './windows.js';
 
 type AppRoute = { app: AppId };
 type ProjectRoute = { app: 'projects'; projectId: string };
-type Route = AppRoute | ProjectRoute;
+type WebPageRoute = { app: 'about'; webPage: WebPageId };
+type Route = AppRoute | ProjectRoute | WebPageRoute;
 
 interface RouteActions {
     openApp: (app: AppId) => void;
     loadCatalog: () => Promise<boolean>;
     openProject: (id: string) => boolean;
+    openWebPage: (id: WebPageId) => void;
 }
 
 const projectIdPattern = /^[\w-]+$/;
 
 function parseHash(hash: string): Route | undefined {
-    const [app, projectId, ...rest] = hash.slice(1).split('/');
+    const [app, detail, ...rest] = hash.slice(1).split('/');
     if (rest.length || !isAppId(app)) return undefined;
-    if (projectId === undefined) return { app };
-    if (app === 'projects' && projectIdPattern.test(projectId)) return { app, projectId };
+    if (detail === undefined) return { app };
+    if (app === 'projects' && projectIdPattern.test(detail)) return { app, projectId: detail };
+    if (app === 'about' && isWebPageId(detail)) return { app, webPage: detail };
     return undefined;
 }
 
 function hashFor(route?: Route): string {
     if (!route) return '';
-    return 'projectId' in route ? `#projects/${route.projectId}` : `#${route.app}`;
+    if ('projectId' in route) return `#projects/${route.projectId}`;
+    if ('webPage' in route) return `#about/${route.webPage}`;
+    return `#${route.app}`;
 }
 
 function keyFor(route: Route): string {
-    return 'projectId' in route ? `${WINDOW_KEYS.projectDetailsPrefix}:${route.projectId}` : route.app;
+    if ('projectId' in route) return `${WINDOW_KEYS.projectDetailsPrefix}:${route.projectId}`;
+    if ('webPage' in route) return `${WINDOW_KEYS.webPagePrefix}:${route.webPage}`;
+    return route.app;
 }
 
 function routeFor(key: string | undefined): Route | undefined {
@@ -37,6 +46,9 @@ function routeFor(key: string | undefined): Route | undefined {
     if (isAppId(key)) return { app: key };
     const prefix = `${WINDOW_KEYS.projectDetailsPrefix}:`;
     if (key.startsWith(prefix)) return { app: 'projects', projectId: key.slice(prefix.length) };
+    const webPrefix = WINDOW_KEYS.webPagePrefix + ':';
+    const webPage = key.startsWith(webPrefix) ? key.slice(webPrefix.length) : undefined;
+    if (isWebPageId(webPage)) return { app: 'about', webPage };
     return undefined;
 }
 
@@ -77,7 +89,7 @@ export function createRoutes(windows: WindowManager, actions: RouteActions) {
             }
         }
 
-        if (fromLocation && shown && 'projectId' in shown && keyFor(shown) !== keyFor(route)) {
+        if (fromLocation && shown && ('projectId' in shown || 'webPage' in shown) && keyFor(shown) !== keyFor(route)) {
             windows.close(keyFor(shown));
         }
 
@@ -86,6 +98,8 @@ export function createRoutes(windows: WindowManager, actions: RouteActions) {
                 desktop();
                 return;
             }
+        } else if ('webPage' in route) {
+            actions.openWebPage(route.webPage);
         } else {
             actions.openApp(route.app);
         }
@@ -101,9 +115,9 @@ export function createRoutes(windows: WindowManager, actions: RouteActions) {
         const route = parseHash(window.location.hash);
         if (!route || keyFor(route) !== key) return;
 
-        const next = 'projectId' in route && (windows.isCompact() || windows.get('projects'))
-            ? { app: 'projects' } as const
-            : routeFor(windows.topManagedKey());
+        let next = routeFor(windows.topManagedKey());
+        if ('projectId' in route && (windows.isCompact() || windows.get('projects'))) next = { app: 'projects' };
+        if ('webPage' in route) next = { app: 'about' };
         writeHash(next, true);
         void show(next, false);
     }

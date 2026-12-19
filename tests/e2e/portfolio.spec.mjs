@@ -59,7 +59,8 @@ test('desktop windows move, resize on eight edges, minimize, maximize and restor
     await moveMainToRight(page);
     await icon(page, 'about').click();
     const about = window(page, 'about');
-    await expect(about.locator('a[download]')).toHaveAttribute('href', 'resume.pdf');
+    await expect(about.getByRole('heading', { name: "Hi, I'm Jampa!" })).toBeVisible();
+    await expect(about.locator('a[download]')).toHaveCount(0);
     await page.mouse.click(1400, 650);
     await icon(page, 'about').click();
     await expect(about).toHaveCount(1);
@@ -70,6 +71,8 @@ test('desktop windows move, resize on eight edges, minimize, maximize and restor
 test('catalog details and titles update with windows open in three languages', async ({ page, site }) => {
     await site.boot();
     await moveMainToRight(page);
+    await icon(page, 'about').click();
+    const about = window(page, 'about');
     await icon(page, 'projects').click();
     await expect(page.locator('.project-grid [data-project-id]')).toHaveCount(10);
     await page.locator('[data-project-id="jampaPortfolio"]').click();
@@ -78,9 +81,13 @@ test('catalog details and titles update with windows open in three languages', a
     await expect(details.locator('.project-link a')).toHaveCount(2);
     await switchLanguage(page, 'pt');
     await expect(window(page, 'projects').locator('.title')).toHaveText('Projetos');
+    await expect(about.getByRole('heading', { name: 'Olá, eu sou o Jampa!' })).toHaveCount(1);
+    await expect(about.getByAltText('Retrato do Jampa')).toHaveCount(1);
+    await expect(about.locator('.about-site')).toContainText('Outras ainda simplesmente porque eu quis.');
     await expect(details.locator('.title')).toContainText('Este site!');
     await switchLanguage(page, 'es');
     await expect(window(page, 'projects').locator('.title')).toHaveText('Proyectos');
+    await expect(about.getByRole('link', { name: 'patito de goma' })).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Rubber_duck_debugging');
     await expect(details.locator('.title')).toContainText('Este sitio!');
     await switchLanguage(page, 'en');
     await expect(details.locator('.title')).toContainText('This site!');
@@ -140,7 +147,10 @@ for (const [layout, viewport, compact] of [
             const shot = name => page.screenshot({ path: testInfo.outputPath(`${layout}-${name}.png`) });
             await shot('shell');
             await icon(page, 'about').click();
-            await window(page, 'about').locator('img').evaluate(image => image.decode());
+            const about = window(page, 'about');
+            await about.locator('img').evaluate(image => image.decode());
+            await expect(about.locator('.about-interests li')).toHaveCount(4);
+            expect(await about.locator('.content').evaluate(content => content.scrollWidth <= content.clientWidth)).toBe(true);
             await shot('about');
             await window(page, 'about').locator('.close').click();
             await icon(page, 'projects').click();

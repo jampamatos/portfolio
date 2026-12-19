@@ -12,6 +12,7 @@ export const WINDOW_KEYS = {
     contact: 'contact',
     projects: 'projects',
     projectDetailsPrefix: 'project',
+    webPagePrefix: 'web',
 } as const;
 
 export const TITLE_KEYS = {

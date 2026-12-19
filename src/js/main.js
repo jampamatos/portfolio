@@ -9,6 +9,7 @@ import { createProjectsFeature } from './app/projects.js';
 import { createRoutes } from './app/routes.js';
 import { setupShell } from './app/shell.js';
 import { startSplashScreen } from './app/splash.js';
+import { openWebPage } from './app/web-page.js';
 import { createWindowManager } from './app/windows.js';
 const root = getById('program-manager');
 const locale = createLocalization();
@@ -20,7 +21,7 @@ const projects = createProjectsFeature(windows, locale.t, apps.projects, project
 const career = createCareerFeature(windows, locale.t, apps.career);
 const openContact = createContactFeature(windows, locale.t, apps.contact, createEmailService());
 const appActions = {
-    about: () => openAboutWindow(windows, apps.about, locale.t),
+    about: () => openAboutWindow(windows, apps.about, locale.t, webPage => routes.navigate({ app: 'about', webPage })),
     career: career.open,
     projects: projects.open,
     contact: openContact,
@@ -29,6 +30,7 @@ const routes = createRoutes(windows, {
     openApp: app => appActions[app](),
     loadCatalog: projects.load,
     openProject: projects.openDetails,
+    openWebPage: id => openWebPage(windows, id, locale.t),
 });
 async function setLanguage(language) {
     const applied = await locale.select(language);

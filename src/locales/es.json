@@ -18,20 +18,39 @@
       "unavailable": "El idioma seleccionado no está disponible."
     },
     "aboutMeWindow": {
-        "abotMeHeader": "Acerca de mí 🕹️💻🐾",
-        "firstParagraph": "¡Hola! Soy <strong>João Paulo Coutinho de Matos</strong>, o simplemente <strong>Jampa</strong>, para abreviar. Soy un entusiasta de la tecnología, un jugador y un solucionador de problemas de Cataguases, Brasil. Ya sea que esté construyendo sistemas backend, creando canales de datos o diseñando juegos, me encanta explorar desafíos creativos y técnicos que me permitan seguir aprendiendo y creciendo.",
-        "skillsAndTools": "Habilidades y herramientas 🔧",
-        "backend": "<strong>Desarrollo de backend:</strong> Ruby on Rails, Flask",
-        "dataEngineering": "<strong>Ingeniería de datos:</strong> Python, SQL, Pandas, PySpark",
-        "gameDevelopment": "<strong>Desarrollo de juegos:</strong> Unity, LöVE2D",
-        "frontEnd": "<strong>Diversión con el frontend:</strong> HTML, CSS, JavaScript",
-        "bonus": "<strong>Bonus:</strong> ¡Estoy aprendiendo React, TypeScript y profundizando en IA y ML!",
-        "funFact": "Datos curiosos sobre mí 🎮🐕🍕",
-        "li1": "He creado juegos como <strong>Flappy Bird</strong> y <strong>JamPong!</strong>, y sueño con crear experiencias multijugador inolvidables.",
-        "li2": "Vivo con dos perros enormes y adorables: <strong>Mike el Border Collie</strong> y <strong>Luna la Dálmata</strong>, ¡que hacen que la vida sea interesante!",
-        "li3": "Hablo portugués con fluidez, tengo un nivel avanzado de inglés y sé un poco de español, ¡así que no dudes en comunicarte conmigo en cualquiera de estos medios!",
-        "li4": "Cuando no estoy programando, puedes encontrarme disfrutando de juegos retro, experimentando con nuevas tecnologías, o a perfeccionar mis habilidades culinarias.",
-        "resume": "Puedes <a href='resume.pdf' download>descargar mi currículum</a> aquí (en inglés) para obtener más detalles ."
+        "greeting": "¡Hola, soy Jampa!",
+        "location": "Cataguases, Minas Gerais, Brasil",
+        "photoAlt": "Retrato de Jampa",
+        "firstParagraph": "¡Hola! Me llamo <strong>João Paulo Coutinho de Matos</strong>, pero ni mi madre me llama así. Casi todos me llaman Jampa. Soy de Cataguases, una ciudad del interior de Minas Gerais, Brasil.",
+        "secondParagraph": "Estudié Biología, pero ahora trabajo en atención al cliente. En mi tiempo libre me gusta crear cosas. En parte por eso empecé a programar, un poco por curiosidad, y me quedé.",
+        "siteTitle": "Sobre este sitio",
+        "siteDescription": "Algunas de las cosas que hago resuelven problemas reales. Otras existen porque me parecieron geniales. Y otras, simplemente porque me dio la gana.",
+        "interestsTitle": "Cuando no estoy trabajando, también hago cosas",
+        "roleplaying": {
+            "title": "Juegos de rol y creación de mundos",
+            "description": "Últimamente dedico buena parte de mi tiempo libre a crear un mundo de D&D, con su historia, sus pueblos y hasta la geografía del planeta. Puede que también desarrolle un sistema de juego propio para ese mundo. Ya veremos."
+        },
+        "videogames": {
+            "title": "Videojuegos",
+            "description": "Juego y pruebo a crear mis propios juegos. Últimamente juego más de lo que creo.",
+            "gameNotes": "Sí, me gusta Baldur’s Gate III. No, todavía no he jugado a GTA VI."
+        },
+        "reading": {
+            "title": "Literatura",
+            "description": "Siempre tengo alguna lectura entre manos. Leo de todo, desde filosofía hasta política. Del Quijote a la Guía del autoestopista galáctico.",
+            "current": "Ahora estoy leyendo a Dostoievski. Menudo personaje, ese Raskólnikov, ¿eh?"
+        },
+        "dogs": {
+            "title": "Mike y Luna",
+            "beforeLink": "Comparto casa con Mike, un border collie, y Luna, una dálmata. Ninguno sabe programar, pero a falta de un",
+            "link": "patito de goma",
+            "afterLink": ", los dos ya entienden un poco de depuración."
+        }
+    },
+    "webWindow": {
+        "wikipedia": "Wikipedia",
+        "address": "Dirección",
+        "openTab": "Abrir en una pestaña nueva"
     },
     "contactWindow": {
         "label": "Contáctame 📧",

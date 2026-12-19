@@ -58,7 +58,7 @@ function applyLocalization(root, t) {
         else
             element.textContent = text;
     });
-    for (const [suffix, name] of [['placeholder', 'placeholder'], ['label', 'aria-label'], ['title', 'title']]) {
+    for (const [suffix, name] of [['placeholder', 'placeholder'], ['label', 'aria-label'], ['title', 'title'], ['alt', 'alt']]) {
         root.querySelectorAll(`[data-i18n-${suffix}]`).forEach(element => {
             const text = t(element.getAttribute(`data-i18n-${suffix}`) ?? '');
             if (text !== undefined)

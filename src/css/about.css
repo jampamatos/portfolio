@@ -1,50 +1,157 @@
-/* About Me window specifics */
 .about-me-content {
-    display: flex;
-    gap: 20px;
-    align-items: flex-start;
-    padding: 15px;
+    --about-sheet: #f2f2f2;
+    --about-muted: #3f4346;
+    max-width: 870px;
+    margin-inline: auto;
+    padding: 8px 8px 14px;
+    container: about / inline-size;
+    font-size: 15px;
+    line-height: 1.55;
+    text-align: start;
 }
 
-.text-and-image {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    flex: 1.5;
+.about-intro {
+    display: grid;
+    grid-template-columns: minmax(155px, .4fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
 }
 
-.text-content {
-    flex: 2.5;
-    font-size: 16px;
-    line-height: 1.5;
-    text-align: justify;
+.about-portrait {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    min-width: 0;
 }
 
-.text-content p {
-    margin: 0 0 10px;
-}
-
-.text-content a {
-    color: var(--color-accent);
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.image-content {
-    align-self: center;
+.about-portrait img {
+    display: block;
     width: 100%;
-    max-width: 450px;
-    margin-bottom: 20px;
-}
-
-.image-content img {
-    width: 100%;
-    max-width: 350px;
     height: auto;
-    border: 2px solid var(--color-text);
-    filter: contrast(1.2) brightness(0.9);
-    margin-bottom: 20px;
-    max-height: 300px;
+    aspect-ratio: 1;
+    box-sizing: border-box;
     object-fit: cover;
+    object-position: center 44%;
+    border: 2px inset var(--color-secondary);
+    background: var(--about-sheet);
+}
+
+.about-portrait figcaption,
+.about-interests {
+    border: 1px solid var(--color-shadow);
+    background: var(--about-sheet);
+    box-shadow: inset 1px 1px var(--color-text-inverse);
+}
+
+.about-portrait figcaption {
+    display: grid;
+    gap: 2px;
+    padding: 8px 10px;
+}
+
+.about-portrait figcaption strong,
+.about-bio h2,
+.about-bio h3,
+.about-interests h3 {
+    color: var(--color-accent);
+}
+
+.about-portrait figcaption span {
+    color: var(--about-muted);
+    font-size: .9em;
+}
+
+.about-bio h2 {
+    margin: 0 0 8px;
+    font-size: clamp(1.28rem, 4cqi, 1.6rem);
+    line-height: 1.25;
+}
+
+.about-me-content h3 {
+    margin: 0 0 7px;
+    font-size: 1em;
+}
+
+.about-me-content p {
+    margin: 0;
+}
+
+.about-bio > p + p {
+    margin-block-start: 10px;
+}
+
+.about-site {
+    margin-block-start: 13px;
+    padding-block-start: 12px;
+    border-block-start: 1px solid var(--color-shadow);
+    box-shadow: inset 0 1px var(--color-text-inverse);
+}
+
+.about-interests {
+    margin-block-start: 14px;
+    padding: 11px 12px 13px;
+}
+
+.about-interests ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.about-interests li {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr);
+    align-items: start;
+    gap: 8px;
+}
+
+.about-interests h4 {
+    margin: 0 0 2px;
+    font-size: 1em;
+}
+
+.about-interests p {
+    color: var(--about-muted);
+    font-size: .94em;
+}
+
+.about-interests p + p {
+    margin-block-start: 7px;
+}
+
+.about-interests a {
+    color: var(--color-accent);
+}
+
+.about-icon {
+    width: 16px;
+    height: 16px;
+    margin-block-start: 3px;
+    background: url("../assets/about-icons.png") calc(-16px * var(--about-icon-column, 0)) 0 no-repeat;
+    image-rendering: pixelated;
+}
+
+.about-icon--videogames { --about-icon-column: 1; }
+.about-icon--reading { --about-icon-column: 2; }
+.about-icon--dogs { --about-icon-column: 3; }
+
+@container about (max-width: 550px) {
+    .about-intro,
+    .about-interests ul {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .about-portrait {
+        grid-template-columns: minmax(0, 108px) minmax(0, 1fr);
+        align-items: center;
+    }
+}
+
+@container about (max-width: 280px) {
+    .about-portrait {
+        grid-template-columns: minmax(0, 76px) minmax(0, 1fr);
+    }
 }

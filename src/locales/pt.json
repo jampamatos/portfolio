@@ -18,20 +18,39 @@
       "unavailable": "O idioma selecionado está indisponível."
     },
     "aboutMeWindow": {
-        "abotMeHeader": "Sobre mim 🕹️💻🐾",
-        "firstParagraph": "Olá! Sou <strong>João Paulo Coutinho de Matos</strong> – ou apenas <strong>Jampa</strong>, para abreviar. Sou um entusiasta de tecnologia, jogador e solucionador de problemas de Cataguases, Brasil. Seja construindo sistemas de backend, criando pipelines de dados ou projetando jogos, adoro explorar desafios criativos e técnicos que me fazem continuar aprendendo e crescendo.",
-        "skillsAndTools": "Habilidades e ferramentas 🔧",
-        "backend": "<strong>Desenvolvimento de backend:</strong> Ruby on Rails, Flask",
-        "dataEngineering": "<strong>Engenharia de dados:</strong> Python, SQL, Pandas, PySpark",
-        "gameDevelopment": "<strong>Desenvolvimento de jogos:</strong> Unity, LöVE2D",
-        "frontEnd": "<strong>Diversão de Frontend:</strong> HTML, CSS, JavaScript",
-        "bonus": "<strong>Bônus:</strong> Estou aprendendo React, TypeScript e me aprofundando em IA e ML!",
-        "funFact": "Fatos divertidos sobre mim 🎮🐕🍕",
-        "li1": "Eu criei jogos como <strong>Flappy Bird</strong> e <strong>JamPong!</strong>, e sonho em criar experiências multijogador inesquecíveis.",
-        "li2": "Eu moro com dois cachorros enormes e adoráveis ​​-- <strong>Mike, o Border Collie</strong>, e <strong>Luna, a Dálmata</strong> -- que mantêm a vida interessante!",
-        "li3": "Sou fluente em português, avançado em inglês e sei um pouco de espanhol - então sinta-se à vontade para entrar em contato em qualquer um deles!",
-        "li4": "Quando não estou codificando, você pode me encontrar curtindo jogos retrô, mexendo com novas tecnologias ou aperfeiçoando minhas habilidades culinárias.",
-        "resume": "Você pode <a href='resume.pdf' download>baixar meu currículo</a> aqui (em inglês) para mais detalhes!"
+        "greeting": "Olá, eu sou o Jampa!",
+        "location": "Cataguases, Minas Gerais, Brasil",
+        "photoAlt": "Retrato do Jampa",
+        "firstParagraph": "Oi! Meu nome é <strong>João Paulo Coutinho de Matos</strong>, mas nem minha mãe me chama assim. Quase todo mundo me chama de Jampa. Sou de Cataguases, no interior de Minas Gerais.",
+        "secondParagraph": "Minha formação é em Biologia, mas atualmente trabalho com atendimento ao cliente. Nas horas vagas, gosto de criar coisas. Até por isso a programação entrou na minha vida, meio que por curiosidade, e acabou ficando.",
+        "siteTitle": "Sobre este site",
+        "siteDescription": "Algumas das coisas que desenvolvo resolvem problemas reais. Outras existem porque eu achei maneiro. Outras ainda simplesmente porque eu quis.",
+        "interestsTitle": "Quando não estou trabalhando, eu ainda assim faço coisas:",
+        "roleplaying": {
+            "title": "RPG e worldbuilding",
+            "description": "Ultimamente, tenho dedicado boa parte do meu tempo livre à criação de um mundo de D&D, incluindo sua história, seus povos e até a geografia do planeta. É possível que eu também desenvolva um sistema próprio pra esse mundo. Vamos ver."
+        },
+        "videogames": {
+            "title": "Videogames",
+            "description": "Jogando e experimentando criar meus próprios jogos. Ultimamente mais jogando do que criando.",
+            "gameNotes": "Sim, eu gosto de Baldur's Gate III. Não, eu ainda não joguei GTA VI."
+        },
+        "reading": {
+            "title": "Literatura",
+            "description": "Sempre com alguma leitura em andamento. Eu vou desde filosofia até política. De Dom Quixote até Guia do Mochileiro das Galáxias.",
+            "current": "Atualmente, lendo Dostoiévski. Camarada maluco esse Raskólnikov, hein?"
+        },
+        "dogs": {
+            "title": "Mike e Luna",
+            "beforeLink": "Divido a casa com Mike, um Border Collie, e Luna, uma Dálmata. Nenhum dos dois sabe programar, mas, na falta de um",
+            "link": "rubber duck",
+            "afterLink": ", eles também já entendem um pouco de debugging."
+        }
+    },
+    "webWindow": {
+        "wikipedia": "Wikipédia",
+        "address": "Endereço",
+        "openTab": "Abrir em nova aba"
     },
     "contactWindow": {
         "label": "Entre em contato comigo 📧",

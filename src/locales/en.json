@@ -18,20 +18,39 @@
       "unavailable": "The requested language is unavailable."
     },
     "aboutMeWindow": {
-        "abotMeHeader": "About Me 🕹️💻🐾",
-        "firstParagraph": "Hi there! I'm <strong>João Paulo Coutinho de Matos</strong> – or just <strong>Jampa</strong>, for short. I’m a tech enthusiast, gamer, and problem-solver from Cataguases, Brazil. Whether I’m building backend systems, crafting data pipelines, or designing games, I love exploring creative and technical challenges that keep me learning and growing.",
-        "skillsAndTools": "Skills & Tools 🔧",
-        "backend": "<strong>Backend Development:</strong> Ruby on Rails, Flask",
-        "dataEngineering": "<strong>Data Engineering:</strong> Python, SQL, Pandas, PySpark",
-        "gameDevelopment": "<strong>Game Development:</strong> Unity, LöVE2D",
-        "frontEnd": "<strong>Frontend Fun:</strong> HTML, CSS, JavaScript",
-        "bonus": "<strong>Bonus:</strong> I’m learning React, TypeScript and deep diving into AI & ML!",
-        "funFact": "Fun Facts About Me 🎮🐕🍕",
-        "li1": "I’ve built games like <strong>Flappy Bird</strong> and <strong>JamPong!</strong>, and I dream of creating unforgettable multiplayer experiences.",
-        "li2": "I live with two huge, lovable dogs -- <strong>Mike the Border Collie</strong>, and <strong>Luna the Dalmatian</strong> -- who keep life interesting!",
-        "li3": "I’m fluent in Portuguese, advanced in English, and know a little Spanish – so feel free to reach out in any of these!",
-        "li4": "When I’m not coding, you can catch me enjoying retro games, tinkering with new tech, or perfecting my cooking skills.",
-        "resume": "You can <a href='resume.pdf' download>download my résumé</a> here for more details!"
+        "greeting": "Hi, I'm Jampa!",
+        "location": "Cataguases, Minas Gerais, Brazil",
+        "photoAlt": "Portrait of Jampa",
+        "firstParagraph": "Hi! My name is <strong>João Paulo Coutinho de Matos</strong>, but even my mom doesn't call me that. Almost everyone calls me Jampa. I'm from Cataguases, a small town in Minas Gerais, Brazil.",
+        "secondParagraph": "I studied biology, and these days I work in customer support. In my spare time, I like making things. That's partly how I got into programming. I was curious, and it stuck.",
+        "siteTitle": "About this site",
+        "siteDescription": "Some of the things I make solve real problems. Some exist because I thought they were cool. And some just because I felt like it.",
+        "interestsTitle": "When I’m not working, I still do stuff",
+        "roleplaying": {
+            "title": "RPGs and worldbuilding",
+            "description": "Lately, I’ve spent a lot of my free time building a D&D world, including its history, its peoples, and even the geography of the planet. I might end up making my own system for it, too. We’ll see."
+        },
+        "videogames": {
+            "title": "Video games",
+            "description": "Playing games and trying my hand at making my own. Lately, more playing than making.",
+            "gameNotes": "Yes, I like Baldur’s Gate III. No, I haven’t played GTA VI yet."
+        },
+        "reading": {
+            "title": "Literature",
+            "description": "I always have something on the go. I read everything from philosophy to politics. From Don Quixote to The Hitchhiker’s Guide to the Galaxy.",
+            "current": "Right now I’m reading Dostoevsky. That Raskolnikov is a wild one, huh?"
+        },
+        "dogs": {
+            "title": "Mike and Luna",
+            "beforeLink": "I share my home with Mike, a Border Collie, and Luna, a Dalmatian. Neither of them can code, but since I don’t have a",
+            "link": "rubber duck",
+            "afterLink": ", they’ve picked up a bit of debugging too."
+        }
+    },
+    "webWindow": {
+        "wikipedia": "Wikipedia",
+        "address": "Address",
+        "openTab": "Open in new tab"
     },
     "contactWindow": {
         "label": "Contact Me 📧",
