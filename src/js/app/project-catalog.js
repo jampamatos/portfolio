@@ -16,6 +16,9 @@ function optionalId(value) {
         throw new Error('Invalid project metadata ID.');
     return value;
 }
+function isDimension(value) {
+    return typeof value === 'number' && Number.isSafeInteger(value) && value > 0;
+}
 export function validateProjectCatalog(value) {
     if (!Array.isArray(value))
         throw new Error('Invalid project catalog.');
@@ -23,7 +26,7 @@ export function validateProjectCatalog(value) {
     return value.map((entry) => {
         if (!isRecord(entry))
             throw new Error('Invalid project entry.');
-        const { id, order, image, github, live, category, status, technologies } = entry;
+        const { id, order, image, imageWidth, imageHeight, github, live, category, status, technologies } = entry;
         if (typeof id !== 'string' || !/^[\w-]+$/.test(id) || ids.has(id)
             || typeof image !== 'string' || !/^src\/assets\/(?:[\w-]+\/)*[\w-]+\.[\w-]+$/.test(image)
             || (order !== undefined && (typeof order !== 'number' || !Number.isSafeInteger(order) || order < 0))) {
@@ -35,7 +38,10 @@ export function validateProjectCatalog(value) {
         }
         ids.add(id);
         return {
-            id, order, image, github: optionalLink(github), live: optionalLink(live),
+            id, order, image,
+            imageWidth: isDimension(imageWidth) ? imageWidth : undefined,
+            imageHeight: isDimension(imageHeight) ? imageHeight : undefined,
+            github: optionalLink(github), live: optionalLink(live),
             category: optionalId(category), status: optionalId(status),
             technologies: technologies?.map(technology => technology.trim()),
         };

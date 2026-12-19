@@ -43,6 +43,8 @@ function milestoneIcon(milestone) {
     const image = document.createElement('img');
     image.src = milestone.logo;
     image.alt = '';
+    image.width = 21;
+    image.height = 21;
     image.className = 'career-organization-logo';
     return image;
 }

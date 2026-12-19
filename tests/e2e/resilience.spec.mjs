@@ -109,6 +109,13 @@ test('SDK unavailable keeps the entered fields on the page without submitting to
     await expect(managed(page, 'contact').locator('a[href^="mailto:"]')).toBeVisible();
     expect(navigations).toBe(0);
     expect(new URL(page.url()).search).toBe('');
+    expect(site.options.sdkRequests).toBe(1);
+
+    site.options.sdkAvailable = true;
+    await form.locator('button[type=submit]').click();
+    await expect(page.locator('#status-message')).toHaveText('Message sent successfully!');
+    await expect(form.locator('[name=message]')).toHaveValue('');
+    expect(site.options.sdkRequests).toBe(2);
 });
 
 test('contact sends once while in progress and updates its status language', async ({ page, site }) => {
@@ -123,7 +130,7 @@ test('contact sends once while in progress and updates its status language', asy
     await form.locator('[name=name]').fill('Example');
     await form.locator('[name=email]').fill('example@example.invalid');
     await form.locator('[name=message]').fill('Local test');
-    await page.evaluate(() => { globalThis.emailMock.delay = 5000; });
+    site.options.emailDelay = 5000;
     await form.evaluate(element => { element.requestSubmit(); element.requestSubmit(); });
     await expect(form.locator('button[type=submit]')).toBeDisabled();
     const status = page.locator('#status-message');
@@ -131,7 +138,7 @@ test('contact sends once while in progress and updates its status language', asy
     await mainControls(page).locator('.localization-button').click();
     await page.locator('#localization-popup [data-lang=es]').click();
     await expect(status).toHaveText('Enviando…');
-    expect(await page.evaluate(() => globalThis.emailMock.attempts)).toBe(1);
+    await expect.poll(() => page.evaluate(() => globalThis.emailMock?.attempts ?? 0)).toBe(1);
     await expect(status).toHaveText('¡Mensaje enviado!', { timeout: 8000 });
     await expect(form.locator('[name=message]')).toHaveValue('');
 });

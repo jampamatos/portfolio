@@ -67,6 +67,14 @@ test('desktop windows move, resize on eight edges, minimize, maximize and restor
     await expect(about).toHaveCount(1);
     await about.locator('.close').click();
     await expect(about).toHaveCount(0);
+
+    await icon(page, 'projects').click();
+    const projects = window(page, 'projects');
+    await projects.getByRole('button', { name: 'Minimize' }).click();
+    await expect(projects).toHaveClass(/\bminimized\b/);
+    await icon(page, 'projects').click();
+    await expect(projects).not.toHaveClass(/\bminimized\b/);
+    await expect(projects.locator('.grid-item').first()).toBeVisible();
 });
 
 test('catalog details and titles update with windows open in three languages', async ({ page, site }) => {
@@ -157,11 +165,11 @@ test('contact validates, preserves input on an error and resets after a mocked s
     await name.fill('Example');
     await email.fill('example@example.invalid');
     await submit.click();
-    expect(await page.evaluate(() => globalThis.emailMock.attempts)).toBe(0);
+    expect(site.options.sdkRequests).toBe(0);
     await message.fill('A mocked request');
     await switchLanguage(page, 'pt');
     await expect(message).toHaveValue('A mocked request');
-    await page.evaluate(() => { globalThis.emailMock.fail = true; });
+    site.options.emailFailure = true;
     await submit.click();
     await expect(status).not.toBeEmpty();
     await expect.poll(() => page.evaluate(() => globalThis.emailMock.attempts)).toBe(1);
@@ -171,6 +179,7 @@ test('contact validates, preserves input on an error and resets after a mocked s
     await submit.click();
     await expect(message).toHaveValue('');
     expect(await page.evaluate(() => globalThis.emailMock.attempts)).toBe(2);
+    expect(site.options.sdkRequests).toBe(1);
 });
 
 test('exit cancels and confirmation reaches only the intercepted destination', async ({ page, site }) => {
@@ -206,7 +215,9 @@ for (const [layout, viewport, compact] of [
             await window(page, 'about').locator('.close').click();
             await icon(page, 'projects').click();
             await expect(page.locator('.grid-item')).toHaveCount(10);
-            await page.locator('.grid-item img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
+            const thumbnails = page.locator('.grid-item img');
+            await expect(thumbnails.first()).toHaveAttribute('loading', 'lazy');
+            await thumbnails.first().evaluate(image => image.decode());
             await shot('projects');
             await page.locator('[data-project-id="jampaPortfolio"]').click();
             await window(page, 'project:jampaPortfolio').locator('img').evaluate(image => image.decode());
@@ -216,7 +227,7 @@ for (const [layout, viewport, compact] of [
             await expect(page.locator('.grid-item')).toHaveCount(10);
             await window(page, 'projects').locator('.close').click();
             await icon(page, 'contact').click();
-            await window(page, 'contact').locator('.social-links img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
+            await expect(window(page, 'contact').locator('.social-links a')).toHaveCount(5);
             await shot('contact');
         });
     });

@@ -26,6 +26,7 @@
     color: var(--color-text);
     cursor: pointer;
     padding: 2px 5px;
+    min-height: 24px;
     border: none;
     background-color: transparent;
 }
@@ -63,9 +64,7 @@
 .content::-webkit-resizer,
 .content::-webkit-scrollbar-corner,
 .projects-window::-webkit-resizer,
-.projects-window::-webkit-scrollbar-corner,
-.contact-content::-webkit-resizer,
-.contact-content::-webkit-scrollbar-corner {
+.projects-window::-webkit-scrollbar-corner {
     background-color: var(--color-secondary);
     background-image: none;
 }
@@ -95,19 +94,23 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: var(--title-bar-height);
-    line-height: var(--title-bar-height);
+    flex-shrink: 0;
+    gap: 6px;
+    min-height: var(--title-bar-height);
+    line-height: 1.25;
     padding: 2px 5px;
     cursor: move;
 }
 
 .title-bar .title {
-    text-align: center;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 /* Controls (minimize, maximize, close) */
 .controls {
     display: flex;
+    flex: 0 0 auto;
     gap: 2px;
 }
 
@@ -118,13 +121,18 @@
     font-size: 14px;
     font-weight: bold;
     cursor: pointer;
-    width: 20px;
-    height: 20px;
+    width: var(--title-bar-height);
+    height: var(--title-bar-height);
     display: flex;
     align-items: center;
     justify-content: center;
     box-shadow: inset 1px 1px var(--color-text-inverse), inset -1px -1px var(--color-shadow);
     border: none;
+}
+
+.controls button:focus-visible {
+    outline: 2px dotted var(--color-accent);
+    outline-offset: -4px;
 }
 
 .controls button:hover {

@@ -42,6 +42,7 @@ test('the original projects all have images, English, Portuguese and Spanish con
         assert.ok(existsSync(new URL(item.image, root)), item.image);
         assert.ok(item.category, item.id);
         assert.ok(item.technologies?.length, item.id);
+        assert.ok(item.imageWidth > 0 && item.imageHeight > 0, item.id);
     }
 
     const expected = keysOf(json('src/locales/en.json'));

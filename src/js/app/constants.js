@@ -33,5 +33,6 @@ export const SPLASH_MESSAGES = [
     ['nostalgia', 'Syncing Nostalgia Levels...'],
     ['ready', 'Ready to Explore!'],
 ];
-export const SPLASH_MESSAGE_INTERVAL_MS = 1000;
-export const SPLASH_HIDE_DELAY_MS = 6000;
+export const SPLASH_MESSAGE_INTERVAL_MS = 450;
+export const SPLASH_HIDE_DELAY_MS = 3000;
+export const SPLASH_FADE_MS = 200;

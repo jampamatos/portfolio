@@ -12,7 +12,7 @@
     --window-min-height: 200px;
     --main-window-width: 500px;
     --main-window-height: 300px;
-    --title-bar-height: 20px;
+    --title-bar-height: 24px;
     --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
@@ -26,6 +26,13 @@ body {
     background-color: var(--color-primary);
     font-family: var(--font-family);
     color: var(--color-text);
+}
+
+.portfolio-fallback {
+    max-width: 36rem;
+    margin: 2rem auto;
+    padding: 1.5rem;
+    background: var(--color-secondary);
 }
 
 button:focus-visible, a:focus-visible {

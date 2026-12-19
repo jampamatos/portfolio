@@ -128,6 +128,7 @@ export function createWindowManager(
     function open(options: WindowOptions): HTMLElement {
         const existing = records.get(options.key);
         if (existing) {
+            if (existing.mode === 'minimized') setMode(existing, 'normal');
             activeKey = options.key;
             bringToFront(existing.element);
             return existing.element;
@@ -138,6 +139,10 @@ export function createWindowManager(
         element.dataset.managedWindow = 'true';
         element.dataset.windowKey = options.key;
         if (options.className) element.classList.add(options.className);
+        const title = queryWithin<HTMLElement>(element, '.title');
+        title.id = 'window-title-' + options.key;
+        element.setAttribute('role', 'region');
+        element.setAttribute('aria-labelledby', title.id);
         updateWindowTitle(element, options.title);
 
         const menu = queryWithin<HTMLElement>(element, '.menu-bar');

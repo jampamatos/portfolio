@@ -51,7 +51,7 @@ async function setLanguage(language: Language): Promise<boolean | undefined> {
 }
 
 setupShell(root, windows, setLanguage);
-startSplashScreen(locale.t);
+startSplashScreen(root, locale.t);
 void setLanguage(detectUserLanguage(navigator.language));
 void projects.load();
 routes.start();

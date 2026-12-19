@@ -7,10 +7,18 @@ function projectLink(label, url) {
     link.textContent = label;
     return link;
 }
+function setProjectImage(image, project, alt) {
+    image.alt = alt;
+    image.decoding = 'async';
+    if (project.imageWidth && project.imageHeight) {
+        image.width = project.imageWidth;
+        image.height = project.imageHeight;
+    }
+    image.src = project.image;
+}
 export function renderProjectDetails(element, project, t) {
     const image = queryWithin(element, '.project-image');
-    image.src = project.image;
-    image.alt = project.title;
+    setProjectImage(image, project, project.title);
     queryWithin(element, '.project-title').textContent = project.title;
     queryWithin(element, '.project-description').textContent = project.details;
     const facts = [
@@ -50,8 +58,8 @@ function buildProjectCard(project, onOpen) {
     card.className = 'grid-item';
     card.dataset.projectId = project.id;
     const image = document.createElement('img');
-    image.src = project.image;
-    image.alt = '';
+    image.loading = 'lazy';
+    setProjectImage(image, project, '');
     const title = document.createElement('h4');
     const button = document.createElement('button');
     button.type = 'button';

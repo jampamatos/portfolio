@@ -1,4 +1,7 @@
 {
+    "site": {
+        "title": "Jampa Matos | Atención al cliente y proyectos"
+    },
     "mainWindow": {
       "titleBar": "Portafolio de Jampa",
       "exitConfirmation": "Confirmación de salida",

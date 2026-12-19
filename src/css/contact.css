@@ -5,10 +5,10 @@
     align-items: center;
     gap: 20px;
     padding: 20px;
-    width: 90%;
-    height: 100%;
+    width: 100%;
     max-width: 600px;
-    overflow-y: auto;
+    margin-inline: auto;
+    box-sizing: border-box;
 }
 
 .contact-content h2 {
@@ -25,16 +25,32 @@
 
 .social-links {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 15px;
+    gap: 8px;
+    width: 100%;
 }
 
-.social-links a img {
-    transition: transform 0.2s ease;
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 3px 9px;
+    border: 2px outset var(--color-secondary);
+    background: #e5e7e9;
+    color: var(--color-accent);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
 }
 
-.social-links a img:hover {
-    transform: scale(1.1);
+.social-links a:hover {
+    background: var(--color-accent);
+    color: var(--color-text-inverse);
+}
+
+.social-links a:active {
+    border-style: inset;
 }
 
 #contact-form {
@@ -49,6 +65,7 @@
 #contact-form input,
 #contact-form textarea {
     width: 100%;
+    box-sizing: border-box;
     padding: 10px;
     border: 1px solid var(--color-shadow);
     font-size: 14px;
@@ -72,6 +89,6 @@
 
 #status-message {
     font-size: 14px;
-    color: var(--color-primary);
+    color: #15534f;
     text-align: center;
 }

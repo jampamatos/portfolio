@@ -5,21 +5,41 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="src/css/styles.css" />
     <link rel="icon" href="src/assets/portico.png" type="image/png">
-    <meta property="og:title" content="Jampa Matos | Meu Portfólio e Projetos" />
-    <meta property="og:description" content="Este portfólio é um projeto web exclusivo, projetado para se assemelhar a um ambiente clássico do Windows 98. Ele inclui um Gerenciador de Programas e ícones interativos da área de trabalho que abrem janelas arrastáveis e redimensionáveis. Os usuários podem explorar projetos, ler sobre o desenvolvedor e enviar mensagens por meio de um formulário de contato incorporado. O site é totalmente responsivo, adaptando-se a telas de dispositivos móveis com um único sistema de janela ativa. Mais pequenas coisas por vir!" />
+    <link rel="canonical" href="https://www.jampamatos.jampa.br/" />
+    <meta name="description" content="Meet João Paulo Matos, a customer support professional with a technical background. Explore his career and software projects in Jampindows, a retro web desktop." />
+    <meta name="author" content="Jampa Matos" />
+    <meta property="og:site_name" content="Jampindows" />
+    <meta property="og:title" content="Jampa Matos | Customer Support &amp; Projects" />
+    <meta property="og:description" content="Meet João Paulo Matos, a customer support professional with a technical background. Explore his career and software projects in Jampindows, a retro web desktop." />
     <meta property="og:url" content="https://www.jampamatos.jampa.br/" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:image" content="https://www.jampamatos.jampa.br/src/assets/projects/jampa_portfolio.png" />
-    <meta property="og:image:alt" content="Jampamatos Portfolio" />
-    <meta name="author" content="Jampa Matos">
-    <title>Jampa Matos' Portfolio</title>
+    <meta property="og:image:width" content="614" />
+    <meta property="og:image:height" content="438" />
+    <meta property="og:image:alt" content="The Jampindows desktop with its retro program manager and app icons" />
+    <title data-i18n="site.title">Jampa Matos | Customer Support &amp; Projects</title>
+    <noscript><style>html, body { overflow: auto; } #program-manager, #splash-screen { display: none; }</style></noscript>
 </head>
 <body>
+    <noscript>
+        <main class="portfolio-fallback">
+            <h1>João Paulo Matos</h1>
+            <p>I'm Jampa, a customer support professional who builds software and games in my spare time.</p>
+            <p>Enable JavaScript to explore the Jampindows desktop, or visit my projects and professional profile directly.</p>
+            <ul>
+                <li><a href="resume.pdf">Résumé (PDF)</a></li>
+                <li><a href="https://github.com/jampamatos">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/jampamatos/">LinkedIn</a></li>
+                <li><a href="mailto:jp.coutm@gmail.com">Email</a></li>
+            </ul>
+        </main>
+    </noscript>
     <!-- Main Program Manager Container -->
     <!-- This acts as the main "desktop" area for the Windows 98 style UI -->
     <div id="program-manager">
         <!-- Primary (Main) Window representing the desktop environment -->
-        <div class="window main-window">
+        <div class="window main-window" role="region" aria-labelledby="program-manager-title">
             <!-- Resize Handles for the main window -->
             <div class="resize-handle top"></div>
             <div class="resize-handle right"></div>
@@ -32,7 +52,7 @@
         
             <!-- Title Bar with window controls -->
             <div class="title-bar">
-                <span class="title" data-i18n="mainWindow.titleBar">Jampa's Portfolio</span>
+                <span class="title" id="program-manager-title" data-i18n="mainWindow.titleBar">Jampa's Portfolio</span>
                 <div class="controls">
                     <button type="button" class="localization-button" aria-haspopup="dialog" title="Change Language" aria-label="Change Language" data-i18n-title="windowControls.language" data-i18n-label="windowControls.language">🌍</button>
                     <button type="button" class="minimize" aria-label="Minimize" data-i18n-label="windowControls.minimize">_</button>
@@ -44,19 +64,19 @@
             <!-- Main desktop icons (About, Projects, Contact) -->
             <div class="content">
                 <button type="button" id="icon-about" class="icon" data-window-action="about">
-                    <img src="src/assets/computer_user_pencil-0.png" alt="" />
+                    <img src="src/assets/computer_user_pencil-0.png" alt="" width="48" height="48" />
                     <span data-i18n="labels.aboutMe">About Me</span>
                 </button>
                 <button type="button" id="icon-career" class="icon" data-window-action="career">
-                    <img src="src/assets/career.png" alt="" />
+                    <img src="src/assets/career.png" alt="" width="48" height="48" />
                     <span data-i18n="labels.career">Career</span>
                 </button>
                 <button type="button" id="icon-projects" class="icon" data-window-action="projects">
-                    <img src="src/assets/directory_explorer-0.png" alt="" />
+                    <img src="src/assets/directory_explorer-0.png" alt="" width="48" height="48" />
                     <span data-i18n="labels.projects">Projects</span>
                 </button>
                 <button type="button" id="icon-contact" class="icon" data-window-action="contact">
-                    <img src="src/assets/mailbox_world-2.png" alt="" />
+                    <img src="src/assets/mailbox_world-2.png" alt="" width="48" height="48" />
                     <span data-i18n="labels.contact">Contact</span>
                 </button>
             </div>
@@ -65,7 +85,7 @@
 
     <!-- Exit Confirmation Popup -->
     <!-- Appears when user attempts to close the main window, asking for confirmation -->
-    <div id="exit-popup" class="window hidden" role="dialog" aria-modal="true" aria-labelledby="exit-title">
+    <div id="exit-popup" class="window hidden" role="dialog" aria-modal="true" aria-labelledby="exit-title" aria-describedby="exit-description">
         <div class="title-bar">
             <span id="exit-title" class="title" data-i18n="mainWindow.exitConfirmation">Exit Confirmation</span>
             <div class="controls">
@@ -74,8 +94,8 @@
         </div>
         <div class="content">
             <div class="dialog-message">
-                <img src="src/assets/msg_warning-0.png" alt="Warning" class="dialog-icon" />
-                <p data-i18n="mainWindow.exitMessage">Are you sure you want to leave the site?</p>
+                <img src="src/assets/msg_warning-0.png" alt="" class="dialog-icon" width="32" height="32" />
+                <p id="exit-description" data-i18n="mainWindow.exitMessage">Are you sure you want to leave the site?</p>
             </div>
             <div class="dialog-actions">
                 <button id="exit-yes" class="popup-button" data-i18n="mainWindow.exitYes">Yes</button>
@@ -144,7 +164,7 @@
         <article class="about-me-content">
             <div class="about-intro">
                 <figure class="about-portrait">
-                    <img src="src/assets/barbayoculo.jpg" alt="Portrait of Jampa" data-i18n-alt="aboutMeWindow.photoAlt" width="1500" height="2000" />
+                    <img src="src/assets/barbayoculo.jpg" alt="Portrait of Jampa" data-i18n-alt="aboutMeWindow.photoAlt" width="900" height="1200" decoding="async" />
                     <figcaption><strong>Jampa</strong><span data-i18n="aboutMeWindow.location">Cataguases, Minas Gerais, Brazil</span></figcaption>
                 </figure>
                 <div class="about-bio">
@@ -295,38 +315,11 @@
             <h2 data-i18n="contactWindow.label">Contact Me 📧</h2>
             <p data-i18n="contactWindow.p">You can find me on:</p>
             <div class="social-links">
-                <a href="https://www.linkedin.com/in/jampamatos/" target="_blank" rel="noopener noreferrer">
-                    <img
-                        src="https://img.shields.io/badge/LinkedIn-blue?style=for-the-badge&logo=INSPIRE&logoColor=white"
-                        alt="LinkedIn Badge"
-                    />
-                </a>
-                <a href="mailto:jp.coutm@gmail.com">
-                    <img
-                        src="https://img.shields.io/badge/Email-red?style=for-the-badge&logo=gmail&logoColor=white"
-                        alt="Email Badge"
-                    />
-                </a>
-                <a href="https://github.com/jampamatos" target="_blank" rel="noopener noreferrer">
-                    <img
-                        src="https://img.shields.io/badge/Github-black?style=for-the-badge&logo=github&logoColor=white"
-                        alt="Github Badge"
-                    />
-                </a>
-            </div>
-            <div class="social-links">
-                <a href="https://www.instagram.com/jampamatos/" target="_blank" rel="noopener noreferrer">
-                    <img
-                        src="https://img.shields.io/badge/-Instagram-%23E4405F?style=for-the-badge&logo=instagram&logoColor=white"
-                        alt="Instagram Badge"
-                    />
-                </a>
-                <a href="https://bsky.app/profile/jampamatos.jampa.br" target="_blank" rel="noopener noreferrer">
-                    <img
-                        src="https://img.shields.io/badge/Bluesky-blue?style=for-the-badge&logo=bluesky&logoColor=white"
-                        alt="Bluesky Badge"
-                    />
-                </a>
+                <a href="https://www.linkedin.com/in/jampamatos/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="mailto:jp.coutm@gmail.com" data-i18n="contactWindow.emailPlaceholder">Email</a>
+                <a href="https://github.com/jampamatos" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.instagram.com/jampamatos/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://bsky.app/profile/jampamatos.jampa.br" target="_blank" rel="noopener noreferrer">Bluesky</a>
             </div>
 
             <form id="contact-form" method="post">
@@ -386,10 +379,10 @@
     </template>
 
     <!-- Windows 98 Loading Splash Screen-->
-    <div id="splash-screen">
+    <div id="splash-screen" hidden>
         <div class="splash-content">
             <div class="logo-container">
-                <img src="src/assets/windows98-logo.png" alt="Windows 98 Logo" />
+                <img data-src="src/assets/windows98-logo.png" alt="" width="816" height="600" />
             </div>
             <div class="loading-message-container">
                 <p id="loading-message" data-i18n="splashWindow.initial">Loading Jampa Matos' Very Complex Portfolio...</p>
@@ -397,8 +390,6 @@
         </div>
     </div>
     
-    <!-- Main Script and EmailJS -->
     <script src="src/js/main.js" type="module"></script>
-    <script async src="https://cdn.emailjs.com/dist/email.min.js"></script>
 </body>
 </html>

@@ -7,7 +7,9 @@
         "live": "https://jampamatos.github.io/dnd-cards/",
         "category": "rpgTool",
         "status": "inDevelopment",
-        "technologies": ["React", "TypeScript", "Vite", "IndexedDB"]
+        "technologies": ["React", "TypeScript", "Vite", "IndexedDB"],
+        "imageWidth": 1572,
+        "imageHeight": 953
     },
     {
         "id": "chaveXlsLp",
@@ -17,7 +19,9 @@
         "live": "https://chavexls.netlify.app/",
         "category": "productValidation",
         "status": "published",
-        "technologies": ["React", "TypeScript", "Tailwind CSS", "ExcelJS"]
+        "technologies": ["React", "TypeScript", "Tailwind CSS", "ExcelJS"],
+        "imageWidth": 1922,
+        "imageHeight": 959
     },
     {
         "id": "jampaPortfolio",
@@ -27,7 +31,9 @@
         "live": "https://www.jampamatos.jampa.br/",
         "category": "webPortfolio",
         "status": "published",
-        "technologies": ["HTML", "CSS", "TypeScript"]
+        "technologies": ["HTML", "CSS", "TypeScript"],
+        "imageWidth": 614,
+        "imageHeight": 438
     },
     {
         "id": "waveOfTheFist",
@@ -36,16 +42,20 @@
         "github": "https://github.com/jampamatos/wave_of_the_fist",
         "category": "game",
         "status": "incomplete",
-        "technologies": ["Unity", "C#"]
+        "technologies": ["Unity", "C#"],
+        "imageWidth": 1916,
+        "imageHeight": 963
     },
     {
         "id": "catsVsDogs",
         "order": 5,
-        "image": "src/assets/projects/cats_vs_dogs_tl.png",
+        "image": "src/assets/projects/cats_vs_dogs_tl.webp",
         "github": "https://github.com/jampamatos/cats_vs_dogs_tl",
         "category": "computerVision",
         "status": "study",
-        "technologies": ["Python", "TensorFlow", "Keras", "MobileNetV2"]
+        "technologies": ["Python", "TensorFlow", "Keras", "MobileNetV2"],
+        "imageWidth": 700,
+        "imageHeight": 700
     },
     {
         "id": "flaskInvoice",
@@ -53,7 +63,9 @@
         "image": "src/assets/projects/flask_invoice_parser.png",
         "github": "https://github.com/jampamatos/CauzinPrecos",
         "category": "invoiceAutomation",
-        "technologies": ["Python", "Flask", "Jinja2"]
+        "technologies": ["Python", "Flask", "Jinja2"],
+        "imageWidth": 601,
+        "imageHeight": 534
     },
     {
         "id": "rubyNotification",
@@ -62,7 +74,9 @@
         "github": "https://github.com/jampamatos/beezen_alert_system",
         "category": "webApi",
         "status": "codingChallenge",
-        "technologies": ["Ruby on Rails", "SQLite", "Devise Token Auth"]
+        "technologies": ["Ruby on Rails", "SQLite", "Devise Token Auth"],
+        "imageWidth": 1245,
+        "imageHeight": 637
     },
     {
         "id": "dataEngineeringPortfolio",
@@ -71,7 +85,9 @@
         "github": "https://github.com/jampamatos/codecademy_stuff/tree/main/Data",
         "category": "dataEngineering",
         "status": "study",
-        "technologies": ["Python", "Pandas", "PySpark", "SQL", "Bash"]
+        "technologies": ["Python", "Pandas", "PySpark", "SQL", "Bash"],
+        "imageWidth": 1529,
+        "imageHeight": 811
     },
     {
         "id": "jampong",
@@ -80,7 +96,9 @@
         "github": "https://github.com/jampamatos/pong",
         "category": "game",
         "status": "study",
-        "technologies": ["Lua", "LÖVE2D"]
+        "technologies": ["Lua", "LÖVE2D"],
+        "imageWidth": 1307,
+        "imageHeight": 680
     },
     {
         "id": "fiftyBird",
@@ -89,6 +107,8 @@
         "github": "https://github.com/jampamatos/flappy",
         "category": "game",
         "status": "study",
-        "technologies": ["Lua", "LÖVE2D"]
+        "technologies": ["Lua", "LÖVE2D"],
+        "imageWidth": 1050,
+        "imageHeight": 583
     }
 ]
