@@ -1,74 +1,107 @@
 import { SUPPORTED_LANGUAGES } from './constants.js';
-import { getCurrentTranslations } from './state.js';
-import type { TranslationDictionary } from './types.js';
+import { isRecord, readJson } from './read-json.js';
 
-export async function fetchTranslations(language: string): Promise<TranslationDictionary> {
-    const response = await fetch(`src/locales/${language}.json`);
+export type Language = (typeof SUPPORTED_LANGUAGES)[number];
+export type TranslationDictionary = { [key: string]: string | TranslationDictionary };
+export type Translate = (key: string) => string | undefined;
 
-    if (!response.ok) {
-        throw new Error(`Could not load ${language} translations.`);
-    }
-
-    return response.json() as Promise<TranslationDictionary>;
+export function detectUserLanguage(locale: string): Language {
+    const prefix = locale.toLowerCase().split('-')[0];
+    return SUPPORTED_LANGUAGES.find(language => language === prefix) ?? 'en';
 }
 
-export function getNestedValue(obj: TranslationDictionary, path: string): string | undefined {
-    let result: unknown = obj;
+export function getNestedValue(dictionary: TranslationDictionary, path: string): string | undefined {
+    let entry: string | TranslationDictionary = dictionary;
+    for (const segment of path.split('.')) {
+        if (typeof entry === 'string' || !Object.prototype.hasOwnProperty.call(entry, segment)) return undefined;
+        entry = entry[segment];
+    }
+    return typeof entry === 'string' && entry.trim() ? entry : undefined;
+}
 
-    for (const key of path.split('.')) {
-        if (!result || typeof result !== 'object' || !(key in result)) {
+export function validateTranslations(value: unknown): TranslationDictionary {
+    function valid(entry: unknown): entry is TranslationDictionary {
+        return isRecord(entry) && Object.keys(entry).length > 0 &&
+            Object.values(entry).every(item => typeof item === 'string' ? Boolean(item.trim()) : valid(item));
+    }
+    if (!valid(value)) throw new Error('Invalid translation dictionary.');
+    return value;
+}
+
+export function withFallback(primary: TranslationDictionary | undefined, english: TranslationDictionary | undefined): Translate {
+    return key => (primary && getNestedValue(primary, key)) ?? (english && getNestedValue(english, key));
+}
+
+function setRichText(element: HTMLElement, text: string): void {
+    const fragment = document.createDocumentFragment();
+    const formatting = /<strong>([^<>]*)<\/strong>|<a href=['"]resume\.pdf['"] download>([^<>]*)<\/a>/g;
+    let cursor = 0;
+    for (const match of text.matchAll(formatting)) {
+        fragment.append(text.slice(cursor, match.index));
+        if (match[1] !== undefined) {
+            const strong = document.createElement('strong');
+            strong.textContent = match[1];
+            fragment.append(strong);
+        } else {
+            const link = document.createElement('a');
+            link.href = 'resume.pdf';
+            link.download = '';
+            link.textContent = match[2];
+            fragment.append(link);
+        }
+        cursor = match.index + match[0].length;
+    }
+    fragment.append(text.slice(cursor));
+    element.replaceChildren(fragment);
+}
+
+function applyLocalization(root: ParentNode, t: Translate): void {
+    root.querySelectorAll<HTMLElement>('[data-i18n]').forEach(element => {
+        const text = t(element.dataset.i18n ?? '');
+        if (text === undefined) return;
+        if (element.hasAttribute('data-i18n-rich')) setRichText(element, text);
+        else element.textContent = text;
+    });
+
+    for (const [suffix, name] of [['placeholder', 'placeholder'], ['label', 'aria-label'], ['title', 'title'], ['alt', 'alt']] as const) {
+        root.querySelectorAll(`[data-i18n-${suffix}]`).forEach(element => {
+            const text = t(element.getAttribute(`data-i18n-${suffix}`) ?? '');
+            if (text !== undefined) element.setAttribute(name, text);
+        });
+    }
+}
+
+export function createLocalization() {
+    const cache = new Map<Language, Promise<TranslationDictionary | undefined>>();
+    let translate: Translate = () => undefined;
+    let generation = 0;
+    let applied: Language = 'en';
+
+    function load(language: Language): Promise<TranslationDictionary | undefined> {
+        const existing = cache.get(language);
+        if (existing) return existing;
+        const request = readJson(`src/locales/${language}.json`).then(validateTranslations).catch(() => {
+            cache.delete(language);
             return undefined;
-        }
-
-        result = (result as Record<string, unknown>)[key];
+        });
+        cache.set(language, request);
+        return request;
     }
 
-    return typeof result === 'string' ? result : undefined;
-}
-
-export function applyLocalization(root: ParentNode, translations: TranslationDictionary): void {
-    root.querySelectorAll<HTMLElement>('[data-i18n]').forEach((element) => {
-        const keyPath = element.getAttribute('data-i18n');
-        if (!keyPath) {
-            return;
+    async function select(language: Language): Promise<{ language: Language; available: boolean } | undefined> {
+        const current = ++generation;
+        const [primary, english] = await Promise.all([load(language), load('en')]);
+        if (current !== generation) return undefined;
+        if (primary || english) {
+            translate = withFallback(primary, english);
+            applied = primary ? language : 'en';
         }
-
-        const textValue = getNestedValue(translations, keyPath);
-        if (textValue) {
-            element.innerHTML = textValue;
-        }
-    });
-
-    root.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-i18n-placeholder]').forEach((element) => {
-        const keyPath = element.getAttribute('data-i18n-placeholder');
-        if (!keyPath) {
-            return;
-        }
-
-        const textValue = getNestedValue(translations, keyPath);
-        if (textValue) {
-            element.placeholder = textValue;
-        }
-    });
-}
-
-export function applyCurrentLocalization(root: ParentNode): void {
-    const translations = getCurrentTranslations();
-    if (translations) {
-        applyLocalization(root, translations);
-    }
-}
-
-export function getCurrentText(keyPath: string, fallback: string): string {
-    const translations = getCurrentTranslations();
-    if (!translations) {
-        return fallback;
+        return { language: applied, available: Boolean(primary) };
     }
 
-    return getNestedValue(translations, keyPath) ?? fallback;
-}
-
-export function detectUserLanguage(): string {
-    const userLanguage = navigator.language.split('-')[0];
-    return SUPPORTED_LANGUAGES.includes(userLanguage as (typeof SUPPORTED_LANGUAGES)[number]) ? userLanguage : 'en';
+    return {
+        select,
+        t: ((key: string) => translate(key)) satisfies Translate,
+        apply: (root: ParentNode) => applyLocalization(root, translate),
+    };
 }

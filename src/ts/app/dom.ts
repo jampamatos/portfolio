@@ -21,16 +21,3 @@ export function queryWithin<T extends Element>(root: ParentNode, selector: strin
 
     return element as T;
 }
-
-export function maybeQueryWithin<T extends Element>(root: ParentNode, selector: string): T | null {
-    return root.querySelector(selector) as T | null;
-}
-
-export function replaceNodeContent(container: HTMLElement, content: string | Node): void {
-    if (typeof content === 'string') {
-        container.innerHTML = content;
-        return;
-    }
-
-    container.replaceChildren(content);
-}

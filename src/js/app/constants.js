@@ -7,12 +7,16 @@ export const INITIAL_WINDOW_OFFSET_Y = 20;
 export const MOBILE_BREAKPOINT = 1024;
 export const WINDOW_KEYS = {
     about: 'about',
+    career: 'career',
     contact: 'contact',
     projects: 'projects',
+    terminal: 'terminal',
     projectDetailsPrefix: 'project',
+    webPagePrefix: 'web',
 };
 export const TITLE_KEYS = {
     about: 'labels.aboutMe',
+    career: 'labels.career',
     contact: 'labels.contact',
     projects: 'labels.projects',
 };
@@ -22,12 +26,13 @@ export const EMAILJS_TEMPLATE_ID = 'template_ebyt5cb';
 export const EXIT_REDIRECT_URL = 'https://watchbutdonotlearn.github.io/';
 export const SUPPORTED_LANGUAGES = ['en', 'pt', 'es'];
 export const SPLASH_MESSAGES = [
-    'Initializing Jampindows 98 Environment...',
-    'Starting Very Modern UI...',
-    'Loading Icons and Shortcuts...',
-    'Connecting to the Webs...',
-    'Syncing Nostalgia Levels...',
-    'Ready to Explore!',
+    ['initializing', 'Initializing Jampindows 98 Environment...'],
+    ['starting', 'Starting Very Modern UI...'],
+    ['icons', 'Loading Icons and Shortcuts...'],
+    ['connecting', 'Connecting to the Webs...'],
+    ['nostalgia', 'Syncing Nostalgia Levels...'],
+    ['ready', 'Ready to Explore!'],
 ];
-export const SPLASH_MESSAGE_INTERVAL_MS = 1000;
-export const SPLASH_HIDE_DELAY_MS = 6000;
+export const SPLASH_MESSAGE_INTERVAL_MS = 450;
+export const SPLASH_HIDE_DELAY_MS = 3000;
+export const SPLASH_FADE_MS = 200;

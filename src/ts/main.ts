@@ -1,55 +1,57 @@
-import { bindDesktopTriggers } from './app/menus.js';
-import {
-    applyLocalization,
-    detectUserLanguage,
-    fetchTranslations,
-    getNestedValue,
-} from './app/localization.js';
-import { buildProjects, fetchProjectCatalog, refreshProjectWindows } from './app/projects.js';
-import { setupLocalizationControls, setupProgramManagerControls } from './app/shell.js';
+import { openAboutWindow } from './app/about.js';
+import { createCareerFeature } from './app/career.js';
+import { createContactFeature } from './app/contact.js';
+import { getById } from './app/dom.js';
+import { createEmailService } from './app/email.js';
+import { createLocalization, detectUserLanguage } from './app/localization.js';
+import type { Language } from './app/localization.js';
+import { apps, createNavigation } from './app/menus.js';
+import { createProjectsFeature } from './app/projects.js';
+import { createRoutes } from './app/routes.js';
+import { setupShell } from './app/shell.js';
 import { startSplashScreen } from './app/splash.js';
-import { getProjectCatalog, setCurrentTranslations, setProjectCatalog, setProjects } from './app/state.js';
-import { syncManagedWindowTitles } from './app/windows.js';
+import { openTerminalWindow } from './app/terminal.js';
+import { openWebPage } from './app/web-page.js';
+import { createWindowManager } from './app/windows.js';
 
-async function ensureProjectCatalogLoaded(): Promise<void> {
-    if (getProjectCatalog().length > 0) {
-        return;
-    }
-
-    setProjectCatalog(await fetchProjectCatalog());
-}
-
-async function applyLocalizedContent(language: string): Promise<void> {
-    await ensureProjectCatalogLoaded();
-
-    const translations = await fetchTranslations(language);
-    const projectCatalog = getProjectCatalog();
-
-    setCurrentTranslations(translations);
-    setProjects(buildProjects(projectCatalog, translations));
-    applyLocalization(document, translations);
-    syncManagedWindowTitles((titleKey) => getNestedValue(translations, titleKey));
-    refreshProjectWindows();
-    document.documentElement.lang = language;
-
-    console.log(`Localization applied: ${language}`);
-}
-
-async function initializeApplication(): Promise<void> {
-    try {
-        await ensureProjectCatalogLoaded();
-        await applyLocalizedContent(detectUserLanguage());
-    } catch (error) {
-        console.error('Error applying localization:', error);
-    }
-
-    startSplashScreen();
-}
-
-setupProgramManagerControls();
-bindDesktopTriggers();
-setupLocalizationControls(applyLocalizedContent);
-
-window.addEventListener('load', () => {
-    void initializeApplication();
+const root = getById('program-manager');
+const locale = createLocalization();
+const navigation = createNavigation(root, app => routes.navigate({ app }), locale.t);
+const windows = createWindowManager(root, navigation.renderMenu, locale.apply, key => routes.windowClosed(key));
+const projects = createProjectsFeature(windows, locale.t, apps.projects, projectId => {
+    routes.navigate({ app: 'projects', projectId });
 });
+const career = createCareerFeature(windows, locale.t, apps.career);
+const openContact = createContactFeature(windows, locale.t, apps.contact, createEmailService());
+const appActions = {
+    about: () => openAboutWindow(windows, apps.about, locale.t, aboutDetail => routes.navigate({ app: 'about', aboutDetail })),
+    career: career.open,
+    projects: projects.open,
+    contact: openContact,
+};
+const routes = createRoutes(windows, {
+    openApp: app => appActions[app](),
+    loadCatalog: projects.load,
+    openProject: projects.openDetails,
+    openAboutDetail: detail => {
+        if (detail === 'terminal') openTerminalWindow(windows);
+        else openWebPage(windows, detail, locale.t);
+    },
+});
+
+async function setLanguage(language: Language): Promise<boolean | undefined> {
+    const applied = await locale.select(language);
+    if (!applied) return;
+    document.documentElement.lang = applied.language;
+    locale.apply(document);
+    windows.syncTitles(locale.t);
+    projects.refresh();
+    career.refresh();
+    return applied.available;
+}
+
+setupShell(root, windows, setLanguage);
+startSplashScreen(root, locale.t);
+void setLanguage(detectUserLanguage(navigator.language));
+void projects.load();
+routes.start();

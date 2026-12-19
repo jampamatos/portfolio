@@ -1,0 +1,185 @@
+/* Projects window specifics */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.projects-window {
+    width: 100%;
+    min-height: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.grid-item {
+    position: relative;
+    border: 1px solid var(--color-text);
+    padding: 10px;
+    background-color: #fff;
+    text-align: center;
+    cursor: pointer;
+}
+
+.grid-item:hover {
+    background-color: var(--color-secondary);
+}
+
+.grid-item img {
+    width: auto;
+    max-width: 100%;
+    height: 150px;
+    margin-bottom: 10px;
+    object-fit: cover;
+}
+
+.grid-item h4 {
+    margin: 0;
+    font-size: 1.2em;
+    color: var(--color-text);
+}
+
+.grid-item p {
+    margin: 5px 0;
+    font-size: 0.9em;
+    color: #42494d;
+}
+
+.project-details-window > .content {
+    container: project-detail / inline-size;
+}
+
+.project-details-content {
+    display: grid;
+    grid-template:
+        "intro image" auto
+        "links image" auto
+        "workflow facts" auto / minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 12px 18px;
+    padding: 10px 8px 16px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.project-details-content .project-intro { grid-area: intro; }
+
+.project-details-content .project-title {
+    margin: 0 0 6px;
+    color: var(--color-accent);
+    font-size: 1.55em;
+    line-height: 1.2;
+}
+
+.project-details-content .project-image {
+    grid-area: image;
+    width: 100%;
+    height: auto;
+    max-height: 235px;
+    object-fit: contain;
+    background: #e5e7e9;
+    box-sizing: border-box;
+    margin: 0;
+    border: 2px inset var(--color-secondary);
+}
+
+.project-details-content .project-link {
+    grid-area: links;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.project-details-content .project-link:empty { display: none; }
+
+.project-details-content .project-link a {
+    padding: 6px 12px;
+    border: 2px outset var(--color-secondary);
+    background: #e5e7e9;
+    color: var(--color-accent);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.project-details-content .project-link a:hover { background: #f2f2f2; }
+
+.project-details-content .project-link .live-badge {
+    background: var(--color-accent);
+    color: var(--color-text-inverse);
+}
+
+.project-details-content .project-link .live-badge:hover { background: #20209b; }
+
+.project-details-content .project-link a:active {
+    border-style: inset;
+}
+
+.project-details-content .project-overview,
+.project-details-content .project-facts {
+    min-width: 0;
+    padding: 10px 12px;
+    background: #f2f2f2;
+    border: 1px solid var(--color-shadow);
+    box-shadow: inset 1px 1px var(--color-text-inverse);
+}
+
+.project-details-content .project-overview { grid-area: workflow; }
+
+.project-details-content:has(.project-facts[hidden]) .project-overview { grid-column: 1 / -1; }
+
+.project-details-content .project-workflow-title {
+    margin: 0 0 4px;
+    color: var(--color-accent);
+}
+
+.project-details-content p,
+.project-details-content .project-facts,
+.project-details-content .project-facts dd {
+    margin: 0;
+}
+
+.project-details-content .project-facts {
+    grid-area: facts;
+    font-size: .9em;
+}
+
+.project-facts dt { font-weight: 600; }
+.project-facts > div + div { margin-block-start: 5px; }
+
+@container project-detail (max-width: 550px) {
+    .project-details-content {
+        grid-template:
+            "intro"
+            "links"
+            "image"
+            "workflow"
+            "facts" / minmax(0, 1fr);
+    }
+
+    .project-details-content .project-image { max-height: 260px; }
+}
+
+/* A native button makes the entire card operable by mouse or keyboard. */
+.project-card-button {
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    padding: 0;
+}
+
+.project-card-button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.grid-item:focus-within {
+    outline: 2px dotted var(--color-accent);
+    outline-offset: 2px;
+}

@@ -1,0 +1,84 @@
+.terminal-window > .content {
+    padding: clamp(12px, 3vw, 20px);
+    background: #10190f;
+    color: #e7efd9;
+}
+
+.terminal-screen {
+    min-height: 100%;
+    font: 14px/1.55 Consolas, 'Courier New', monospace;
+    overflow-wrap: anywhere;
+}
+
+.terminal-transcript {
+    margin: 0;
+    font: inherit;
+    white-space: pre-wrap;
+}
+
+.terminal-confirmation {
+    margin-block-start: 12px;
+}
+
+.terminal-confirmation label {
+    color: #b3f599;
+    cursor: text;
+}
+
+.terminal-answer {
+    position: relative;
+    display: inline-flex;
+    vertical-align: baseline;
+}
+
+.terminal-answer input {
+    width: 2ch;
+    min-height: 24px;
+    box-sizing: content-box;
+    padding: 0 2px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    caret-color: transparent;
+    font: inherit;
+}
+
+.terminal-answer input:focus-visible,
+.terminal-result a:focus-visible {
+    outline: 1px dashed #b3f599;
+    outline-offset: 2px;
+}
+
+.terminal-cursor {
+    position: absolute;
+    inset: 4px auto 4px 2px;
+    width: .65ch;
+    background: #b3f599;
+    pointer-events: none;
+    animation: terminal-blink 1s steps(1, end) infinite;
+}
+
+@keyframes terminal-blink {
+    50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .terminal-cursor { animation: none; }
+}
+
+.terminal-retry {
+    margin: 4px 0 0;
+    color: #f5b18c;
+}
+
+.terminal-retry:empty { display: none; }
+
+.terminal-result {
+    margin-block-start: 12px;
+}
+
+.terminal-result a {
+    display: inline-block;
+    padding-block: 3px;
+    color: #b3f599;
+}

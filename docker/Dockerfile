@@ -1,23 +1,13 @@
-# Use uma imagem base com Node.js
-FROM node:18-alpine
-
-# Defina o diretório de trabalho no container
+FROM node:22-alpine
 WORKDIR /app
 
-# Copie apenas os arquivos de configuração inicialmente
-COPY package*.json tsconfig.json ./
-
-# Instale as dependências
-RUN npm install
-
-# Copie o restante dos arquivos do projeto para o container
-COPY . .
-
-# Compile o TypeScript para JavaScript
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY index.html resume.pdf tsconfig.json ./
+COPY src/ ./src/
+COPY scripts/serve.mjs scripts/static-site.mjs ./scripts/
 RUN npm run build
 
-# Exponha a porta para o servidor
+ENV JAMPINDOWS_HOST=0.0.0.0
 EXPOSE 3000
-
-# Comando padrão para rodar o servidor
 CMD ["npm", "start"]

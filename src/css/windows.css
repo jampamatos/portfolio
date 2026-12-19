@@ -1,0 +1,228 @@
+/* Menu Bar styling */
+.menu-bar {
+    background-color: var(--color-secondary);
+    border-bottom: 1px solid var(--color-shadow);
+    box-shadow: inset -1px -1px var(--color-secondary);
+    padding: 3px 5px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.menu-bar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1px 15px;
+}
+
+.menu-bar button {
+    display: block;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--color-text);
+    cursor: pointer;
+    padding: 2px 5px;
+    min-height: 24px;
+    border: none;
+    background-color: transparent;
+}
+
+.menu-bar button:hover {
+    background-color: var(--color-accent);
+    color: var(--color-text-inverse);
+}
+
+/* Generic window styling */
+.window {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    border: var(--border-size) solid var(--color-text);
+    box-shadow: 2px 2px var(--color-shadow), -2px -2px var(--color-text-inverse);
+    background-color: var(--color-secondary);
+    overflow: hidden;
+    width: 500px;
+    height: 300px;
+    min-width: var(--window-min-width);
+    min-height: var(--window-min-height);
+}
+
+/* Generic content area */
+.content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.content::-webkit-resizer,
+.content::-webkit-scrollbar-corner,
+.projects-window::-webkit-resizer,
+.projects-window::-webkit-scrollbar-corner {
+    background-color: var(--color-secondary);
+    background-image: none;
+}
+
+/* Minimized state inside the window */
+.window.minimized {
+    min-width: 0 !important;
+    min-height: 0 !important;
+    width: auto;
+    height: auto;
+    overflow: hidden;
+    border: var(--border-size) solid var(--color-text);
+    box-shadow: none;
+}
+
+.window.minimized .menu-bar,
+.window.minimized .content,
+.window.minimized .resize-handle {
+    display: none;
+}
+
+/* Title Bar styling */
+.title-bar {
+    background-color: var(--color-accent);
+    color: var(--color-text-inverse);
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 6px;
+    min-height: var(--title-bar-height);
+    line-height: 1.25;
+    padding: 2px 5px;
+    cursor: move;
+}
+
+.title-bar .title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Controls (minimize, maximize, close) */
+.controls {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 2px;
+}
+
+.controls button {
+    all: unset;
+    background-color: var(--color-secondary);
+    color: var(--color-text);
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    width: var(--title-bar-height);
+    height: var(--title-bar-height);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 1px 1px var(--color-text-inverse), inset -1px -1px var(--color-shadow);
+    border: none;
+}
+
+.controls button:focus-visible {
+    outline: 2px dotted var(--color-accent);
+    outline-offset: -4px;
+}
+
+.controls button:hover {
+    background-color: var(--color-shadow);
+    box-shadow: inset 1px 1px var(--color-text-inverse), inset -1px -1px var(--color-shadow);
+}
+
+.controls button:active {
+    box-shadow: inset -1px -1px var(--color-text-inverse), inset 1px 1px var(--color-shadow);
+    background-color: var(--color-shadow);
+    color: var(--color-text);
+}
+
+/* Resize handles */
+.resize-handle {
+    position: absolute;
+    background: transparent;
+    z-index: 10;
+    pointer-events: auto;
+}
+
+.resize-handle.top,
+.resize-handle.bottom {
+    height: 8px;
+    width: 100%;
+    cursor: ns-resize;
+    left: 0;
+}
+
+.resize-handle.top {
+    top: 0;
+}
+
+.resize-handle.bottom {
+    bottom: 0;
+}
+
+.resize-handle.left,
+.resize-handle.right {
+    width: 8px;
+    height: 100%;
+    cursor: ew-resize;
+    top: 0;
+}
+
+.resize-handle.left {
+    left: 0;
+}
+
+.resize-handle.right {
+    right: 0;
+}
+
+.resize-handle.top-left,
+.resize-handle.top-right,
+.resize-handle.bottom-left,
+.resize-handle.bottom-right {
+    width: 12px;
+    height: 12px;
+    background: transparent;
+}
+
+.resize-handle.top-left {
+    top: 0;
+    left: 0;
+    cursor: nwse-resize;
+}
+
+.resize-handle.top-right {
+    top: 0;
+    right: 0;
+    cursor: nesw-resize;
+}
+
+.resize-handle.bottom-left {
+    bottom: 0;
+    left: 0;
+    cursor: nesw-resize;
+}
+
+.resize-handle.bottom-right {
+    bottom: 0;
+    right: 0;
+    cursor: nwse-resize;
+}
+
+.window.hidden {
+    display: none;
+}
+
+.title-bar, .resize-handle {
+    touch-action: none;
+}

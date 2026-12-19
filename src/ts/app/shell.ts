@@ -1,122 +1,75 @@
-import { EXIT_REDIRECT_URL } from './constants.js';
-import { getById, maybeQueryWithin, queryWithin } from './dom.js';
-import type { WindowState } from './types.js';
-import { applyDrag, applyResize, bringToFront, isMobileView, maximizeWindow, minimizeWindow } from './windows.js';
+import { EXIT_REDIRECT_URL, SUPPORTED_LANGUAGES } from './constants.js';
+import { getById, queryWithin } from './dom.js';
+import type { Language } from './localization.js';
+import type { WindowManager } from './windows.js';
 
-function initializeMainWindowGeometry(mainWindow: HTMLElement): void {
-    const computedStyle = window.getComputedStyle(mainWindow);
+export function setupShell(root: HTMLElement, windows: WindowManager, selectLanguage: (language: Language) => Promise<boolean | undefined>): void {
+    const exit = getById('exit-popup');
+    const locales = getById('localization-popup');
+    const languageStatus = queryWithin<HTMLElement>(locales, '.language-status');
+    const exitCancel = getById<HTMLButtonElement>('exit-no');
+    const languageButton = queryWithin<HTMLButtonElement>(root, '.localization-button');
+    const exitButton = queryWithin<HTMLButtonElement>(root, '.main-window .controls .close');
+    let openDialog: HTMLElement | undefined;
+    let opener: HTMLElement | undefined;
 
-    if (!mainWindow.style.width) {
-        mainWindow.style.width = computedStyle.width;
+    function closeDialog(): void {
+        if (!openDialog) return;
+        openDialog.classList.add('hidden');
+        openDialog = undefined;
+        root.inert = false;
+        opener?.focus({ preventScroll: true });
+        opener = undefined;
     }
 
-    if (!mainWindow.style.height) {
-        mainWindow.style.height = computedStyle.height;
+    function show(dialog: HTMLElement, trigger: HTMLElement, initialFocus: HTMLElement): void {
+        closeDialog();
+        openDialog = dialog;
+        opener = trigger;
+        root.inert = true;
+        dialog.classList.remove('hidden');
+        windows.bringToFront(dialog, false);
+        initialFocus.focus({ preventScroll: true });
     }
 
-    if (!mainWindow.style.left || !mainWindow.style.top) {
-        if (isMobileView()) {
-            mainWindow.style.left = computedStyle.left;
-            mainWindow.style.top = computedStyle.top;
-            return;
-        }
+    window.addEventListener('hashchange', closeDialog);
+    windows.setupMain(() => show(exit, exitButton, exitCancel));
+    languageButton.addEventListener('click', () => {
+        languageStatus.hidden = true;
+        show(locales, languageButton, queryWithin(locales, '.localization-option'));
+    });
+    exitCancel.addEventListener('click', closeDialog);
+    getById('exit-yes').addEventListener('click', () => { window.location.href = EXIT_REDIRECT_URL; });
 
-        const windowWidth = parseFloat(computedStyle.width);
-        const windowHeight = parseFloat(computedStyle.height);
-        const centeredLeft = Math.max((window.innerWidth - windowWidth) / 2, 0);
-        const centeredTop = Math.max((window.innerHeight - windowHeight) / 2, 0);
-
-        mainWindow.style.left = `${centeredLeft}px`;
-        mainWindow.style.top = `${centeredTop}px`;
+    for (const dialog of [exit, locales]) {
+        queryWithin(dialog, '.controls .close').addEventListener('click', closeDialog);
+        dialog.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                closeDialog();
+            } else if (event.key === 'Tab') {
+                const buttons = [...dialog.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')];
+                const first = buttons[0];
+                const last = buttons[buttons.length - 1];
+                if (event.shiftKey && document.activeElement === first && last) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && document.activeElement === last && first) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            }
+        });
     }
-}
 
-export function setupProgramManagerControls(): void {
-    const programManager = getById<HTMLElement>('program-manager');
-    const mainWindow = queryWithin<HTMLElement>(programManager, '.window.main-window');
-    const minimizeButton = queryWithin<HTMLButtonElement>(mainWindow, '.controls .minimize');
-    const maximizeButton = queryWithin<HTMLButtonElement>(mainWindow, '.controls .maximize');
-    const closeButton = queryWithin<HTMLButtonElement>(mainWindow, '.controls .close');
-    const exitPopup = getById<HTMLElement>('exit-popup');
-    const exitPopupClose = maybeQueryWithin<HTMLButtonElement>(exitPopup, '.controls .close');
-    const exitYes = getById<HTMLButtonElement>('exit-yes');
-    const exitNo = getById<HTMLButtonElement>('exit-no');
-
-    let windowState: WindowState = {
-        isMinimized: false,
-        isMaximized: false,
-    };
-
-    initializeMainWindowGeometry(mainWindow);
-    applyDrag(mainWindow);
-    applyResize(mainWindow);
-
-    mainWindow.addEventListener('mousedown', () => {
-        bringToFront(mainWindow);
-    });
-
-    minimizeButton.addEventListener('click', () => {
-        windowState = minimizeWindow(mainWindow, windowState.isMinimized, windowState.isMaximized);
-    });
-
-    maximizeButton.addEventListener('click', () => {
-        windowState = maximizeWindow(mainWindow, windowState.isMinimized, windowState.isMaximized);
-    });
-
-    closeButton.addEventListener('click', () => {
-        exitPopup.classList.remove('hidden');
-        bringToFront(exitPopup);
-    });
-
-    exitNo.addEventListener('click', () => {
-        exitPopup.classList.add('hidden');
-    });
-
-    exitPopupClose?.addEventListener('click', () => {
-        exitPopup.classList.add('hidden');
-    });
-
-    exitYes.addEventListener('click', () => {
-        window.location.href = EXIT_REDIRECT_URL;
-    });
-
-    if (isMobileView()) {
-        minimizeButton.remove();
-        maximizeButton.remove();
-    }
-}
-
-export function setupLocalizationControls(onLanguageSelect: (language: string) => Promise<void>): void {
-    const localizationButton = queryWithin<HTMLButtonElement>(
-        document,
-        '.window.main-window .localization-button'
-    );
-    const localizationPopup = getById<HTMLElement>('localization-popup');
-    const popupCloseButton = maybeQueryWithin<HTMLButtonElement>(localizationPopup, '.controls .close');
-    const languageButtons = localizationPopup.querySelectorAll<HTMLButtonElement>('.localization-option');
-
-    localizationButton.addEventListener('click', () => {
-        localizationPopup.classList.remove('hidden');
-        bringToFront(localizationPopup);
-    });
-
-    popupCloseButton?.addEventListener('click', () => {
-        localizationPopup.classList.add('hidden');
-    });
-
-    languageButtons.forEach((button) => {
+    locales.querySelectorAll<HTMLButtonElement>('.localization-option').forEach(button => {
         button.addEventListener('click', async () => {
-            const language = button.dataset.lang;
-            if (!language) {
-                return;
-            }
-
-            try {
-                await onLanguageSelect(language);
-                localizationPopup.classList.add('hidden');
-            } catch (error) {
-                console.error('Error fetching translations:', error);
-            }
+            const language = SUPPORTED_LANGUAGES.find(item => item === button.dataset.lang);
+            if (!language) return;
+            const available = await selectLanguage(language);
+            if (openDialog !== locales || available === undefined) return;
+            if (available) closeDialog();
+            else languageStatus.hidden = false;
         });
     });
 }

@@ -1,0 +1,74 @@
+{
+    "timeline": [
+        {
+            "id": "customerUmbrella",
+            "kind": "experience",
+            "organization": "CustomerUmbrella",
+            "start": "2026-10",
+            "current": true,
+            "modality": "remote",
+            "logo": "src/assets/customer-umbrella.png"
+        },
+        {
+            "id": "statsPerform",
+            "kind": "experience",
+            "organization": "StatsPerform",
+            "start": "2026-08",
+            "current": true,
+            "engagement": "freelance",
+            "logo": "src/assets/stats-perform.png"
+        },
+        {
+            "id": "biology",
+            "kind": "education",
+            "organization": "UniAcademia, Juiz de Fora",
+            "start": "2015",
+            "end": "2018"
+        }
+    ],
+    "competencies": [
+        {
+            "id": "troubleshooting",
+            "evidence": [
+                {
+                    "project": "flaskInvoice"
+                }
+            ]
+        },
+        {
+            "id": "softwareDevelopment",
+            "evidence": [
+                {
+                    "project": "dndCards"
+                },
+                {
+                    "project": "jampaPortfolio"
+                }
+            ]
+        },
+        {
+            "id": "customerSupport",
+            "evidence": [
+                {
+                    "milestone": "customerUmbrella"
+                }
+            ]
+        }
+    ],
+    "studyAreas": [
+        "linuxInfrastructure",
+        "customerSuccess"
+    ],
+    "languages": [
+        "portuguese",
+        "english",
+        "spanish"
+    ],
+    "profile": {
+        "area": "customerSupport",
+        "interests": [
+            "customerSuccess",
+            "technicalSupport"
+        ]
+    }
+}

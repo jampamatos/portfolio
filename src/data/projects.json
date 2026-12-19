@@ -4,62 +4,111 @@
         "order": 1,
         "image": "src/assets/projects/dndcards.png",
         "github": "https://github.com/jampamatos/dnd-cards",
-        "live": "https://jampamatos.github.io/dnd-cards/"
+        "live": "https://jampamatos.github.io/dnd-cards/",
+        "category": "rpgTool",
+        "status": "inDevelopment",
+        "technologies": ["React", "TypeScript", "Vite", "IndexedDB"],
+        "imageWidth": 1572,
+        "imageHeight": 953
     },
     {
         "id": "chaveXlsLp",
         "order": 2,
         "image": "src/assets/projects/chaveXlsLp.png",
         "github": "https://github.com/jampamatos/chavexls",
-        "live": "https://chavexls.netlify.app/"
+        "live": "https://chavexls.netlify.app/",
+        "category": "productValidation",
+        "status": "published",
+        "technologies": ["React", "TypeScript", "Tailwind CSS", "ExcelJS"],
+        "imageWidth": 1922,
+        "imageHeight": 959
     },
     {
         "id": "jampaPortfolio",
         "order": 3,
         "image": "src/assets/projects/jampa_portfolio.png",
         "github": "https://github.com/jampamatos/portfolio",
-        "live": "https://www.jampamatos.jampa.br/"
+        "live": "https://www.jampamatos.jampa.br/",
+        "category": "webPortfolio",
+        "status": "published",
+        "technologies": ["HTML", "CSS", "TypeScript"],
+        "imageWidth": 614,
+        "imageHeight": 438
     },
     {
         "id": "waveOfTheFist",
         "order": 4,
         "image": "src/assets/projects/wave-of-the-fist.png",
-        "github": "https://github.com/jampamatos/wave_of_the_fist"
+        "github": "https://github.com/jampamatos/wave_of_the_fist",
+        "category": "game",
+        "status": "incomplete",
+        "technologies": ["Unity", "C#"],
+        "imageWidth": 1916,
+        "imageHeight": 963
     },
     {
         "id": "catsVsDogs",
         "order": 5,
-        "image": "src/assets/projects/cats_vs_dogs_tl.png",
-        "github": "https://github.com/jampamatos/cats_vs_dogs_tl"
+        "image": "src/assets/projects/cats_vs_dogs_tl.webp",
+        "github": "https://github.com/jampamatos/cats_vs_dogs_tl",
+        "category": "computerVision",
+        "status": "study",
+        "technologies": ["Python", "TensorFlow", "Keras", "MobileNetV2"],
+        "imageWidth": 700,
+        "imageHeight": 700
     },
     {
         "id": "flaskInvoice",
         "order": 6,
         "image": "src/assets/projects/flask_invoice_parser.png",
-        "github": "https://github.com/jampamatos/CauzinPrecos"
+        "github": "https://github.com/jampamatos/CauzinPrecos",
+        "category": "invoiceAutomation",
+        "technologies": ["Python", "Flask", "Jinja2"],
+        "imageWidth": 601,
+        "imageHeight": 534
     },
     {
         "id": "rubyNotification",
         "order": 7,
         "image": "src/assets/projects/rails_notification_system.png",
-        "github": "https://github.com/jampamatos/beezen_alert_system"
+        "github": "https://github.com/jampamatos/beezen_alert_system",
+        "category": "webApi",
+        "status": "codingChallenge",
+        "technologies": ["Ruby on Rails", "SQLite", "Devise Token Auth"],
+        "imageWidth": 1245,
+        "imageHeight": 637
     },
     {
         "id": "dataEngineeringPortfolio",
         "order": 8,
         "image": "src/assets/projects/data_engineering_portfolio.png",
-        "github": "https://github.com/jampamatos/codecademy_stuff/tree/main/Data"
+        "github": "https://github.com/jampamatos/codecademy_stuff/tree/main/Data",
+        "category": "dataEngineering",
+        "status": "study",
+        "technologies": ["Python", "Pandas", "PySpark", "SQL", "Bash"],
+        "imageWidth": 1529,
+        "imageHeight": 811
     },
     {
         "id": "jampong",
         "order": 9,
         "image": "src/assets/projects/jampong.png",
-        "github": "https://github.com/jampamatos/pong"
+        "github": "https://github.com/jampamatos/pong",
+        "category": "game",
+        "status": "study",
+        "technologies": ["Lua", "LÖVE2D"],
+        "imageWidth": 1307,
+        "imageHeight": 680
     },
     {
         "id": "fiftyBird",
         "order": 10,
         "image": "src/assets/projects/fifty_bird.png",
-        "github": "https://github.com/jampamatos/flappy"
+        "github": "https://github.com/jampamatos/flappy",
+        "category": "game",
+        "status": "study",
+        "technologies": ["Lua", "LÖVE2D"],
+        "imageWidth": 1050,
+        "imageHeight": 583
     }
 ]

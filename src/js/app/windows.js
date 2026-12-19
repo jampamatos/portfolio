@@ -1,285 +1,214 @@
-import { MAXIMIZE_OFFSET, MIN_WINDOW_HEIGHT, MIN_WINDOW_WIDTH, MOBILE_BREAKPOINT, } from './constants.js';
-import { getById, maybeQueryWithin, queryWithin, replaceNodeContent } from './dom.js';
-import { getManagedWindow, getNextWindowPosition, listManagedWindows, registerManagedWindow, unregisterManagedWindow, } from './state.js';
-export function isMobileView() {
-    return window.innerWidth < MOBILE_BREAKPOINT;
+import { MOBILE_BREAKPOINT } from './constants.js';
+import { queryWithin } from './dom.js';
+import { getTemplateElement } from './templates.js';
+import { bindWindowInteractions } from './window-manager/interactions.js';
+import { nextMode, readBounds, readInlineBounds, viewportSize, writeBounds } from './window-manager/controls.js';
+import { clampPosition, fitWindow, initialOffset, maximizedBounds, nextOffset } from './window-manager/geometry.js';
+export function updateWindowTitle(element, title) {
+    queryWithin(element, '.title').textContent = title;
 }
-function startResizing(event, windowElement, handleClass, initialWidth, initialHeight, initialX, initialY, initialLeft, initialTop) {
-    const resize = (moveEvent) => {
-        const deltaX = moveEvent.clientX - initialX;
-        const deltaY = moveEvent.clientY - initialY;
-        let newWidth = initialWidth;
-        let newHeight = initialHeight;
-        let newLeft = initialLeft;
-        let newTop = initialTop;
-        if (handleClass.contains('right') || handleClass.contains('top-right') || handleClass.contains('bottom-right')) {
-            newWidth = Math.max(initialWidth + deltaX, MIN_WINDOW_WIDTH);
+export function createWindowManager(root, renderMenu, localize, onUserClose) {
+    const records = new Map();
+    const compact = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`);
+    let offset = initialOffset();
+    let activeKey;
+    let wasCompact = compact.matches;
+    const main = queryWithin(root, '.main-window');
+    function bringToFront(element, focus = true) {
+        const highest = [...document.querySelectorAll('.window')].reduce((index, other) => {
+            return other === element || other.classList.contains('hidden')
+                ? index
+                : Math.max(index, Number.parseInt(getComputedStyle(other).zIndex, 10) || 1);
+        }, 1);
+        element.style.zIndex = String(highest + 1);
+        if (focus && !element.contains(document.activeElement))
+            element.focus({ preventScroll: true });
+    }
+    function setMode(record, mode) {
+        const { element } = record;
+        if (record.mode === 'normal' && !compact.matches)
+            record.normal = readBounds(element);
+        record.stopInteraction();
+        record.mode = mode;
+        element.classList.toggle('minimized', mode === 'minimized');
+        if (mode === 'minimized') {
+            element.style.width = '';
+            element.style.height = '';
         }
-        if (handleClass.contains('left') || handleClass.contains('top-left') || handleClass.contains('bottom-left')) {
-            const potentialWidth = initialWidth - deltaX;
-            if (potentialWidth >= MIN_WINDOW_WIDTH) {
-                newWidth = potentialWidth;
-                newLeft = initialLeft + deltaX;
-            }
-            else {
-                newWidth = MIN_WINDOW_WIDTH;
-                newLeft = initialLeft + (initialWidth - MIN_WINDOW_WIDTH);
-            }
+        else if (mode === 'maximized') {
+            writeBounds(element, maximizedBounds(viewportSize()));
         }
-        if (handleClass.contains('bottom') || handleClass.contains('bottom-left') || handleClass.contains('bottom-right')) {
-            newHeight = Math.max(initialHeight + deltaY, MIN_WINDOW_HEIGHT);
+        else {
+            writeBounds(element, fitWindow(record.normal, viewportSize()));
         }
-        if (handleClass.contains('top') || handleClass.contains('top-left') || handleClass.contains('top-right')) {
-            const potentialHeight = initialHeight - deltaY;
-            if (potentialHeight >= MIN_WINDOW_HEIGHT) {
-                newHeight = potentialHeight;
-                newTop = initialTop + deltaY;
-            }
-            else {
-                newHeight = MIN_WINDOW_HEIGHT;
-                newTop = initialTop + (initialHeight - MIN_WINDOW_HEIGHT);
-            }
-        }
-        windowElement.style.width = `${newWidth}px`;
-        windowElement.style.height = `${newHeight}px`;
-        windowElement.style.left = `${newLeft}px`;
-        windowElement.style.top = `${newTop}px`;
-    };
-    const stopResize = () => {
-        document.removeEventListener('mousemove', resize);
-        document.removeEventListener('mouseup', stopResize);
-    };
-    document.addEventListener('mousemove', resize);
-    document.addEventListener('mouseup', stopResize);
-    event.preventDefault();
-}
-function startDragging(event, windowElement, initialX, initialY, initialLeft, initialTop) {
-    const viewportWidth = window.innerWidth;
-    const viewportHeight = window.innerHeight;
-    const windowWidth = windowElement.offsetWidth;
-    const windowHeight = windowElement.offsetHeight;
-    const moveWindow = (moveEvent) => {
-        const deltaX = moveEvent.clientX - initialX;
-        const deltaY = moveEvent.clientY - initialY;
-        const newLeft = Math.min(Math.max(0, initialLeft + deltaX), viewportWidth - windowWidth);
-        const newTop = Math.min(Math.max(0, initialTop + deltaY), viewportHeight - windowHeight);
-        windowElement.style.left = `${newLeft}px`;
-        windowElement.style.top = `${newTop}px`;
-    };
-    const stopMoving = () => {
-        document.removeEventListener('mousemove', moveWindow);
-        document.removeEventListener('mouseup', stopMoving);
-    };
-    document.addEventListener('mousemove', moveWindow);
-    document.addEventListener('mouseup', stopMoving);
-    event.preventDefault();
-}
-function restoreFromMinimized(windowElement) {
-    windowElement.style.width = windowElement.dataset.originalWidth || '';
-    windowElement.style.height = windowElement.dataset.originalHeight || '';
-    windowElement.style.left = windowElement.dataset.originalLeft || '';
-    windowElement.style.top = windowElement.dataset.originalTop || '';
-    windowElement.classList.remove('minimized');
-}
-function restoreFromMaximized(windowElement) {
-    windowElement.style.width = windowElement.dataset.originalWidth || '';
-    windowElement.style.height = windowElement.dataset.originalHeight || '';
-    windowElement.style.left = windowElement.dataset.originalLeft || '';
-    windowElement.style.top = windowElement.dataset.originalTop || '';
-}
-export function minimizeWindow(windowElement, isMinimized, isMaximized) {
-    if (!isMinimized && !isMaximized) {
-        windowElement.dataset.originalWidth = windowElement.style.width;
-        windowElement.dataset.originalHeight = windowElement.style.height;
-        windowElement.dataset.originalLeft = windowElement.style.left;
-        windowElement.dataset.originalTop = windowElement.style.top;
-        windowElement.style.width = '';
-        windowElement.style.height = '';
-        windowElement.classList.add('minimized');
-        return { isMinimized: true, isMaximized: false };
     }
-    if (isMinimized) {
-        restoreFromMinimized(windowElement);
-        return { isMinimized: false, isMaximized };
-    }
-    restoreFromMaximized(windowElement);
-    windowElement.dataset.originalWidth = windowElement.style.width;
-    windowElement.dataset.originalHeight = windowElement.style.height;
-    windowElement.dataset.originalLeft = windowElement.style.left;
-    windowElement.dataset.originalTop = windowElement.style.top;
-    windowElement.style.width = '';
-    windowElement.style.height = '';
-    windowElement.classList.add('minimized');
-    return { isMinimized: true, isMaximized: false };
-}
-export function maximizeWindow(windowElement, isMinimized, isMaximized) {
-    if (!isMaximized && !isMinimized) {
-        windowElement.dataset.originalWidth = windowElement.style.width;
-        windowElement.dataset.originalHeight = windowElement.style.height;
-        windowElement.dataset.originalLeft = windowElement.style.left;
-        windowElement.dataset.originalTop = windowElement.style.top;
-        windowElement.style.left = '0px';
-        windowElement.style.top = '0px';
-        windowElement.style.width = `${window.innerWidth - MAXIMIZE_OFFSET}px`;
-        windowElement.style.height = `${window.innerHeight - MAXIMIZE_OFFSET}px`;
-        return { isMinimized: false, isMaximized: true };
-    }
-    if (isMaximized) {
-        restoreFromMaximized(windowElement);
-        return { isMinimized, isMaximized: false };
-    }
-    restoreFromMinimized(windowElement);
-    windowElement.dataset.originalWidth = windowElement.style.width;
-    windowElement.dataset.originalHeight = windowElement.style.height;
-    windowElement.dataset.originalLeft = windowElement.style.left;
-    windowElement.dataset.originalTop = windowElement.style.top;
-    windowElement.style.left = '0px';
-    windowElement.style.top = '0px';
-    windowElement.style.width = `${window.innerWidth - MAXIMIZE_OFFSET}px`;
-    windowElement.style.height = `${window.innerHeight - MAXIMIZE_OFFSET}px`;
-    return { isMinimized: false, isMaximized: true };
-}
-export function applyDrag(windowElement) {
-    if (isMobileView()) {
-        return;
-    }
-    const titleBar = maybeQueryWithin(windowElement, '.title-bar');
-    titleBar?.addEventListener('mousedown', (event) => {
-        const target = event.target;
-        if (target.closest('.controls')) {
-            return;
-        }
-        startDragging(event, windowElement, event.clientX, event.clientY, windowElement.offsetLeft, windowElement.offsetTop);
-    });
-}
-export function applyResize(windowElement) {
-    if (isMobileView()) {
-        return;
-    }
-    const resizeHandles = windowElement.querySelectorAll('.resize-handle');
-    resizeHandles.forEach((handle) => {
-        handle.addEventListener('mousedown', (event) => {
-            const handleClass = event.currentTarget.classList;
-            startResizing(event, windowElement, handleClass, windowElement.offsetWidth, windowElement.offsetHeight, event.clientX, event.clientY, windowElement.offsetLeft, windowElement.offsetTop);
+    function attach(element, key, normal, onClose, titleKey) {
+        const lifetime = new AbortController();
+        const options = { signal: lifetime.signal };
+        const record = {
+            element, mode: 'normal', normal, lifetime, stopInteraction: () => { },
+            opener: document.activeElement instanceof HTMLElement ? document.activeElement : null, titleKey,
+        };
+        element.tabIndex = -1;
+        const raise = () => {
+            activeKey = key;
+            bringToFront(element, false);
+        };
+        element.addEventListener('pointerdown', raise, options);
+        element.addEventListener('focusin', raise, options);
+        record.stopInteraction = bindWindowInteractions(element, {
+            canDrag: () => !compact.matches && record.mode !== 'maximized',
+            canResize: () => !compact.matches && record.mode === 'normal',
+            signal: lifetime.signal,
         });
-    });
-}
-export function bringToFront(windowElement) {
-    const highestZIndex = Array.from(document.querySelectorAll('.window')).reduce((highest, element) => {
-        if (element === windowElement || element.classList.contains('hidden')) {
-            return highest;
+        for (const [button, action] of [['minimize', 'minimized'], ['maximize', 'maximized']]) {
+            element.querySelector(`.controls .${button}`)?.addEventListener('click', () => {
+                if (!compact.matches)
+                    setMode(record, nextMode(record.mode, action));
+            }, options);
         }
-        const zIndex = parseInt(getComputedStyle(element).zIndex || '1', 10) || 1;
-        return Math.max(highest, zIndex);
-    }, 1);
-    windowElement.style.zIndex = String(highestZIndex + 1);
-    windowElement.focus();
-}
-export function updateWindowTitle(windowElement, title) {
-    queryWithin(windowElement, '.title').textContent = title;
-}
-function enableWindowFocus(windowElement) {
-    windowElement.addEventListener('mousedown', () => {
-        bringToFront(windowElement);
-    });
-}
-export function closeWindow(windowElement) {
-    const key = windowElement.dataset.windowKey;
-    if (key) {
-        unregisterManagedWindow(key);
+        element.querySelector('.controls .close')?.addEventListener('click', onClose, options);
+        return record;
     }
-    windowElement.remove();
-}
-function closeManagedWindowsForMobile() {
-    listManagedWindows().forEach((windowElement) => {
-        closeWindow(windowElement);
-    });
-}
-function initializeWindowControls(windowElement, onClose) {
-    let windowState = {
-        isMinimized: false,
-        isMaximized: false,
-    };
-    const minimizeButton = maybeQueryWithin(windowElement, '.controls .minimize');
-    const maximizeButton = maybeQueryWithin(windowElement, '.controls .maximize');
-    const closeButton = maybeQueryWithin(windowElement, '.controls .close');
-    minimizeButton?.addEventListener('click', () => {
-        windowState = minimizeWindow(windowElement, windowState.isMinimized, windowState.isMaximized);
-    });
-    maximizeButton?.addEventListener('click', () => {
-        windowState = maximizeWindow(windowElement, windowState.isMinimized, windowState.isMaximized);
-    });
-    closeButton?.addEventListener('click', () => {
-        closeWindow(windowElement);
-        onClose?.(windowElement);
-    });
-}
-export function createWindow({ key, title, titleKey, content, initialWidth = 600, initialHeight = 400, showMenuBar = true, showMinMax = true, className = '', onClose, }) {
-    if (key) {
-        const existingWindow = getManagedWindow(key);
-        if (existingWindow) {
-            bringToFront(existingWindow);
-            return existingWindow;
-        }
-    }
-    if (isMobileView()) {
-        closeManagedWindowsForMobile();
-    }
-    const windowTemplate = getById('window-template');
-    const windowFragment = windowTemplate.content.cloneNode(true);
-    const windowElement = queryWithin(windowFragment, '.window');
-    const contentContainer = queryWithin(windowElement, '.content');
-    const menuBar = maybeQueryWithin(windowElement, '.menu-bar');
-    const minimizeButton = maybeQueryWithin(windowElement, '.controls .minimize');
-    const maximizeButton = maybeQueryWithin(windowElement, '.controls .maximize');
-    windowElement.dataset.managedWindow = 'true';
-    windowElement.tabIndex = -1;
-    if (key) {
-        windowElement.dataset.windowKey = key;
-    }
-    if (titleKey) {
-        windowElement.dataset.titleKey = titleKey;
-    }
-    if (className) {
-        windowElement.classList.add(...className.split(/\s+/).filter(Boolean));
-    }
-    if (isMobileView()) {
-        windowElement.classList.add('mobile-fullscreen-window');
-    }
-    updateWindowTitle(windowElement, title);
-    replaceNodeContent(contentContainer, content);
-    if (!showMenuBar) {
-        menuBar?.remove();
-    }
-    if (!showMinMax || isMobileView()) {
-        minimizeButton?.remove();
-        maximizeButton?.remove();
-    }
-    windowElement.style.width = `${initialWidth}px`;
-    windowElement.style.height = `${initialHeight}px`;
-    const { left, top } = getNextWindowPosition(window.innerWidth, window.innerHeight);
-    windowElement.style.left = `${left}px`;
-    windowElement.style.top = `${top}px`;
-    getById('program-manager').appendChild(windowElement);
-    if (key) {
-        registerManagedWindow(key, windowElement);
-    }
-    initializeWindowControls(windowElement, onClose);
-    enableWindowFocus(windowElement);
-    applyDrag(windowElement);
-    applyResize(windowElement);
-    bringToFront(windowElement);
-    return windowElement;
-}
-export function syncManagedWindowTitles(resolveTitle) {
-    document.querySelectorAll('.window[data-title-key]').forEach((windowElement) => {
-        const titleKey = windowElement.dataset.titleKey;
-        if (!titleKey) {
+    function close(key, returnFocus = false) {
+        const record = records.get(key);
+        if (!record)
             return;
+        records.delete(key);
+        record.lifetime.abort();
+        record.element.remove();
+        if (key === activeKey)
+            activeKey = undefined;
+        if (returnFocus) {
+            const target = record.opener?.isConnected ? record.opener : main;
+            target.focus({ preventScroll: true });
         }
-        const title = resolveTitle(titleKey);
-        if (title) {
-            updateWindowTitle(windowElement, title);
+    }
+    function showDesktop() {
+        for (const key of records.keys())
+            close(key);
+        bringToFront(main);
+    }
+    function topManagedKey() {
+        if (activeKey && records.has(activeKey))
+            return activeKey;
+        return [...records.entries()].sort((a, b) => Number(b[1].element.style.zIndex) - Number(a[1].element.style.zIndex))[0]?.[0];
+    }
+    function open(options) {
+        const existing = records.get(options.key);
+        if (existing) {
+            if (existing.mode === 'minimized')
+                setMode(existing, 'normal');
+            activeKey = options.key;
+            bringToFront(existing.element);
+            return existing.element;
         }
-    });
+        if (compact.matches)
+            for (const key of records.keys())
+                close(key);
+        const element = getTemplateElement('window-template', '.window');
+        element.dataset.managedWindow = 'true';
+        element.dataset.windowKey = options.key;
+        if (options.className)
+            element.classList.add(options.className);
+        const title = queryWithin(element, '.title');
+        title.id = 'window-title-' + options.key;
+        element.setAttribute('role', 'region');
+        element.setAttribute('aria-labelledby', title.id);
+        updateWindowTitle(element, options.title);
+        const menu = queryWithin(element, '.menu-bar');
+        if (options.menu === false)
+            menu.remove();
+        else
+            renderMenu(queryWithin(menu, 'ul'));
+        if (options.minMax === false) {
+            element.querySelectorAll('.controls .minimize, .controls .maximize').forEach(button => button.remove());
+        }
+        const viewport = viewportSize();
+        const initial = { ...offset, width: options.width, height: options.height };
+        const normal = compact.matches ? initial : fitWindow(initial, viewport);
+        offset = nextOffset(offset, viewport);
+        writeBounds(element, normal);
+        const record = attach(element, options.key, normal, () => {
+            close(options.key, true);
+            onUserClose(options.key);
+        }, options.titleKey);
+        queryWithin(element, '.content').replaceChildren(options.content(record.lifetime.signal));
+        records.set(options.key, record);
+        root.append(element);
+        localize(element);
+        activeKey = options.key;
+        bringToFront(element);
+        return element;
+    }
+    function setupMain(onClose) {
+        const viewport = viewportSize();
+        const style = getComputedStyle(main);
+        const width = parseFloat(style.getPropertyValue('--main-window-width'));
+        const height = parseFloat(style.getPropertyValue('--main-window-height'));
+        const centered = (screen) => ({
+            left: Math.max(0, (screen.width - width) / 2),
+            top: Math.max(0, (screen.height - height) / 2),
+            width, height,
+        });
+        let needsDesktopPosition = compact.matches;
+        const normal = needsDesktopPosition ? centered(viewport) : fitWindow(centered(viewport), viewport);
+        writeBounds(main, normal);
+        const primary = attach(main, 'main', normal, onClose);
+        window.addEventListener('resize', () => {
+            const viewport = viewportSize();
+            const enteringCompact = compact.matches && !wasCompact;
+            const leavingCompact = !compact.matches && wasCompact;
+            if (enteringCompact) {
+                const keep = topManagedKey();
+                for (const key of records.keys())
+                    if (key !== keep)
+                        close(key);
+            }
+            for (const record of [primary, ...records.values()]) {
+                record.stopInteraction();
+                if (compact.matches) {
+                    if (enteringCompact && record.mode === 'normal')
+                        record.normal = readInlineBounds(record.element);
+                    if (enteringCompact && record.mode !== 'normal') {
+                        record.mode = 'normal';
+                        record.element.classList.remove('minimized');
+                        writeBounds(record.element, record.normal);
+                    }
+                    continue;
+                }
+                if (record.mode === 'maximized') {
+                    writeBounds(record.element, maximizedBounds(viewport));
+                }
+                else if (record.mode === 'normal') {
+                    const initial = record === primary && needsDesktopPosition
+                        ? centered(viewport) : leavingCompact ? record.normal : readBounds(record.element);
+                    record.normal = fitWindow(initial, viewport);
+                    writeBounds(record.element, record.normal);
+                }
+                else {
+                    const position = clampPosition(readBounds(record.element), record.element.getBoundingClientRect(), viewport);
+                    record.element.style.left = `${position.left}px`;
+                    record.element.style.top = `${position.top}px`;
+                }
+            }
+            if (!compact.matches)
+                needsDesktopPosition = false;
+            wasCompact = compact.matches;
+        });
+    }
+    function syncTitles(translate) {
+        for (const record of records.values()) {
+            if (!record.titleKey)
+                continue;
+            const title = translate(record.titleKey);
+            if (title)
+                updateWindowTitle(record.element, title);
+        }
+    }
+    return {
+        setupMain, open, close, bringToFront, showDesktop, topManagedKey, syncTitles,
+        get: (key) => records.get(key)?.element,
+        isCompact: () => compact.matches,
+    };
 }

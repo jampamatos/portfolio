@@ -1,165 +1,55 @@
-# Jampa Matos Win98 Portfolio
+# Jampindows
 
-Personal portfolio with a Windows 98-inspired interface. The site is a static frontend built with HTML, CSS, and TypeScript, featuring draggable and resizable windows, a localized project catalog in PT/EN/ES, and a contact form powered by EmailJS.
+Jampa Matos' personal portfolio with a Windows 98-inspired desktop. About Me, Career, Projects and Contact run in a static HTML, CSS and TypeScript application. The site supports English, Brazilian Portuguese and Spanish.
 
-## Overview
+## Run locally
 
-- Main window starts centered and is draggable/resizable on desktop
-- Secondary windows support focus, drag, resize, minimize, and maximize
-- Project catalog is loaded from `src/data/projects.json`
-- Localized copy lives in `src/locales/en.json`, `src/locales/pt.json`, and `src/locales/es.json`
-- Splash screen includes rotating loading messages
-- Responsive layout adapts behavior for mobile and tablet
+Use Node.js 22 or later and npm.
 
-## Stack
-
-- HTML5
-- CSS3
-- TypeScript
-- `http-server` for local serving
-- EmailJS for the contact form
-- Optional Docker setup
-
-## Project structure
-
-```text
-.
-├── index.html
-├── src/
-│   ├── assets/          # images, icons, and project thumbnails
-│   ├── css/             # global styles
-│   ├── data/            # structured catalog data
-│   ├── js/              # JavaScript generated from TypeScript
-│   ├── locales/         # localized copy
-│   └── ts/
-│       ├── app/
-│       │   ├── about.ts
-│       │   ├── contact.ts
-│       │   ├── localization.ts
-│       │   ├── menus.ts
-│       │   ├── projects.ts
-│       │   ├── shell.ts
-│       │   ├── splash.ts
-│       │   ├── state.ts
-│       │   ├── templates.ts
-│       │   ├── types.ts
-│       │   └── windows.ts
-│       └── main.ts      # application bootstrap
-├── docker/
-├── package.json
-└── tsconfig.json
+```sh
+npm ci
+npm run dev
 ```
 
-## Running locally
+Open [localhost on port 3000](http://127.0.0.1:3000/). The dev command compiles TypeScript and starts the static server. Run `npm run build` again after changing TypeScript. Use `npm start` to serve the current generated files directly.
 
-### Prerequisites
+For the optional Docker setup, run `docker compose -f docker/docker-compose.yaml up --build` and open the same address.
 
-- Node.js
-- npm
-- A modern browser
+## Share a window
 
-### Setup
+Open the window or project and copy the URL from your browser. The portfolio supports `#about`, `#career`, `#projects`, `#contact` and `#projects/<id>`. An unknown link lands on the desktop.
 
-1. Clone the repository:
+## Validate changes
 
-```bash
-git clone https://github.com/jampamatos/portfolio.git
-cd portfolio
+```sh
+npm run typecheck
+npm test
+npm run check:generated
+npx playwright install chromium
+npm run test:e2e
 ```
 
-2. Install dependencies:
+The unit suite uses Node's built-in test runner. The browser suite starts its own loopback server and simulates EmailJS, external navigation and the embedded Wikipedia article. It saves screenshots in `test-results/`. To use an already installed Chrome, set the `JAMPINDOWS_TEST_CHANNEL` environment variable to `chrome` before running `npm run test:e2e`.
 
-```bash
-npm install
-```
+## Edit content
 
-3. Compile TypeScript:
+- Add a project image in `src/assets/projects/` and register its stable `id`, `order`, image path, dimensions and available links in `src/data/projects.json`. Each project uses the same detail view. Add `category`, `technologies` and a verified `status` when available. Localize category and status names under `projectWindow`.
+- Add the matching `projects.<id>.title`, `summary` and `details` entries in `src/locales/en.json`, `pt.json` and `es.json`. Keep the existing project IDs and relative order.
+- Edit the career timeline, language levels, and skill evidence in `src/data/career.json` and their copy under `careerWindow` in each locale. Keep the timeline in reverse chronological order and use existing project or milestone IDs for evidence. Certificate documents appear when the timeline has a certificate with a document link.
+- Edit UI copy in the same locale files. Update the English fallback text in the HTML alongside the English locale. The tab title uses `site.title`. Search metadata, the canonical URL and the sharing preview live in `index.html`.
+- Prepare future Knowledge Base articles with a title, slug, language, type and sources. For real cases, include the context, diagnosis, supporting evidence and confirmed outcome. Review drafts before adding them to the planned Knowledge Base.
+- Keep `src/js/` in sync through `npm run build`. GitHub Pages serves the generated JavaScript from the repository with the current custom domain.
 
-```bash
-npm run build
-```
+[Architecture and verification](docs/architecture.md)
 
-4. Start a local server:
+## Publish and roll back
 
-```bash
-npm run start
-```
+GitHub Pages serves the repository root from `main` at the domain in `CNAME`. Build and verify the generated JavaScript, then open a pull request with the browser test results and the changes that affect the public site. After approval, merge into `main` and follow the Pages deployment for that commit in GitHub Actions. [GitHub Pages publishing sources](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
-5. Open:
+After deployment, check HTTPS on the custom domain, the favicon and sharing image, and the résumé. Open and reload the shared Career and project URLs, switch languages and check the project images. Verify the form with the mocked browser tests before release.
 
-```text
-http://localhost:3000
-```
+If a release fails, record the failing URL and deployed commit. With approval, revert the release through a pull request, wait for the rollback deployment and repeat the production checks. Keep the existing DNS configuration while diagnosing a code release. [Reverting a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/reverting-a-pull-request)
 
-Note: the current browser workflow is `npm run build` + `npm run start`. TypeScript source lives in `src/ts`, and compiled JavaScript is emitted into `src/js`.
+Icons are inspired by classic Windows 98 resources. The contact form loads EmailJS when someone submits a valid form. Its browser key is a public identifier. Store private credentials in the provider dashboard or server-side settings. [EmailJS public key guidance](https://www.emailjs.com/docs/faq/is-it-okay-to-expose-my-public-key/)
 
-## Docker
-
-If you prefer running the project in a container:
-
-```bash
-docker compose -f docker/docker-compose.yaml up --build
-```
-
-Then open the URL exposed by the container.
-
-## Content management
-
-### Adding a new project
-
-You no longer need to edit TypeScript constants to add a project.
-
-1. Add the image to `src/assets/projects/`
-2. Register the project in `src/data/projects.json`
-3. Add `title`, `summary`, and `details` in:
-   - `src/locales/pt.json`
-   - `src/locales/en.json`
-   - `src/locales/es.json`
-
-Example entry for `src/data/projects.json`:
-
-```json
-{
-  "id": "newProject",
-  "order": 11,
-  "image": "src/assets/projects/new_project.png",
-  "github": "https://github.com/user/new-project",
-  "live": "https://example.com"
-}
-```
-
-The `id` must match the key inside `projects` in the locale files.
-
-### Updating existing text
-
-If the project already exists and you only want to change copy, just edit the files in `src/locales/`.
-
-## Internal organization
-
-- `main.ts`: application initialization
-- `shell.ts`: main window controls and language/exit popups
-- `windows.ts`: drag, resize, focus, minimize, maximize, and window creation
-- `projects.ts`: catalog loading, project grid, and project details
-- `localization.ts`: translation loading and application
-- `state.ts`: shared application state
-
-## Current features
-
-- Main window with navigation icons
-- About window
-- Projects window
-- Project details window
-- Contact window with social badges and form
-- Real-time language switching
-- Proper window focus behavior
-- Correct reopen behavior for already-created windows
-
-## Credits
-
-- Icons inspired by classic Windows 98 resources
-- Badges generated with Shields.io
-- Contact form powered by EmailJS
-
-## License
-
-MIT. See [LICENSE](./LICENSE).
+[MIT License](LICENSE)

@@ -1,0 +1,41 @@
+:root {
+    /* Primary Colors and Common Values */
+    --color-primary: #008080;        /* Main background color */
+    --color-secondary: #c3c7cb;      /* Secondary background (window bg) */
+    --color-accent: #000080;         /* Accent color (title bars, hovers) */
+    --color-shadow: #808080;         /* Shadow and border color */
+    --color-text: black;             /* Main text color */
+    --color-text-inverse: white;     /* Inverse text color for dark backgrounds */
+
+    --border-size: 2px;
+    --window-min-width: 230px;
+    --window-min-height: 200px;
+    --main-window-width: 500px;
+    --main-window-height: 300px;
+    --title-bar-height: 24px;
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+body {
+    background-color: var(--color-primary);
+    font-family: var(--font-family);
+    color: var(--color-text);
+}
+
+.portfolio-fallback {
+    max-width: 36rem;
+    margin: 2rem auto;
+    padding: 1.5rem;
+    background: var(--color-secondary);
+}
+
+button:focus-visible, a:focus-visible {
+    outline: 2px dotted var(--color-accent);
+    outline-offset: 2px;
+}

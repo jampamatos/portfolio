@@ -1,4 +1,7 @@
 {
+    "site": {
+        "title": "Jampa Matos | Customer Support & Projects"
+    },
     "mainWindow": {
       "titleBar": "Jampa's Portfolio",
       "exitConfirmation": "Exit Confirmation",
@@ -8,28 +11,51 @@
     },
     "labels": {
       "aboutMe": "About Me",
+      "career": "Career",
       "projects": "Projects",
       "contact": "Contact"
     },
     "popupLocalization": {
       "title": "Select Language",
-      "chooseLanguage": "Choose your language:"
+      "chooseLanguage": "Choose your language:",
+      "unavailable": "The requested language is unavailable."
     },
     "aboutMeWindow": {
-        "abotMeHeader": "About Me 🕹️💻🐾",
-        "firstParagraph": "Hi there! I'm <strong>João Paulo Coutinho de Matos</strong> – or just <strong>Jampa</strong>, for short. I’m a tech enthusiast, gamer, and problem-solver from Cataguases, Brazil. Whether I’m building backend systems, crafting data pipelines, or designing games, I love exploring creative and technical challenges that keep me learning and growing.",
-        "skillsAndTools": "Skills & Tools 🔧",
-        "backend": "<strong>Backend Development:</strong> Ruby on Rails, Flask",
-        "dataEngineering": "<strong>Data Engineering:</strong> Python, SQL, Pandas, PySpark",
-        "gameDevelopment": "<strong>Game Development:</strong> Unity, LöVE2D",
-        "frontEnd": "<strong>Frontend Fun:</strong> HTML, CSS, JavaScript",
-        "bonus": "<strong>Bonus:</strong> I’m learning React, TypeScript and deep diving into AI & ML!",
-        "funFact": "Fun Facts About Me 🎮🐕🍕",
-        "li1": "I’ve built games like <strong>Flappy Bird</strong> and <strong>JamPong!</strong>, and I dream of creating unforgettable multiplayer experiences.",
-        "li2": "I live with two huge, lovable dogs -- <strong>Mike the Border Collie</strong>, and <strong>Luna the Dalmatian</strong> -- who keep life interesting!",
-        "li3": "I’m fluent in Portuguese, advanced in English, and know a little Spanish – so feel free to reach out in any of these!",
-        "li4": "When I’m not coding, you can catch me enjoying retro games, tinkering with new tech, or perfecting my cooking skills.",
-        "resume": "You can <a href='resume.pdf' download>download my résumé</a> here for more details!"
+        "greeting": "Hi, I'm Jampa!",
+        "location": "Cataguases, Minas Gerais, Brazil",
+        "photoAlt": "Portrait of Jampa",
+        "firstParagraph": "Hi! My name is <strong>João Paulo Coutinho de Matos</strong>, but even my mom doesn't call me that. Almost everyone calls me Jampa. I'm from Cataguases, a small town in Minas Gerais, Brazil.",
+        "secondParagraph": "I studied biology, and these days I work in customer support. In my spare time, I like making things. That's partly how I got into programming. I was curious, and it stuck.",
+        "siteTitle": "About this site",
+        "siteDescription": "Some of the things I make solve real problems. Some exist because I thought they were cool. And some just because I felt like it.",
+        "interestsTitle": "When I’m not working, I still do stuff",
+        "roleplaying": {
+            "title": "RPGs and worldbuilding",
+            "description": "Lately, I’ve spent a lot of my free time building a D&D world, including its history, its peoples, and even the geography of the planet. I might end up making my own system for it, too. We’ll see."
+        },
+        "videogames": {
+            "title": "Video games",
+            "description": "Playing games and trying my hand at making my own. Lately, more playing than making.",
+            "gameNotes": "Yes, I like Baldur’s Gate III. No, I haven’t played GTA VI yet."
+        },
+        "reading": {
+            "title": "Literature",
+            "description": "I always have something on the go. I read everything from philosophy to politics. From Don Quixote to The Hitchhiker’s Guide to the Galaxy.",
+            "current": "Right now I’m reading Dostoevsky. That Raskolnikov is a wild one, huh?"
+        },
+        "terminalFooter": "Built with TypeScript. Inspired by the 90s. Secretly hoping to run on",
+        "terminalHint": "For curious Linux users.",
+        "dogs": {
+            "title": "Mike and Luna",
+            "beforeLink": "I share my home with Mike, a Border Collie, and Luna, a Dalmatian. Neither of them can code, but since I don’t have a",
+            "link": "rubber duck",
+            "afterLink": ", they’ve picked up a bit of debugging too."
+        }
+    },
+    "webWindow": {
+        "wikipedia": "Wikipedia",
+        "address": "Address",
+        "openTab": "Open in new tab"
     },
     "contactWindow": {
         "label": "Contact Me 📧",
@@ -37,59 +63,181 @@
         "namePlaceholder": "Name",
         "emailPlaceholder": "Email",
         "messagePlaceholder": "Message",
-        "sendButton": "Send"
+        "sendButton": "Send",
+        "sending": "Sending…",
+        "success": "Message sent successfully!",
+        "error": "Failed to send message. Try again later.",
+        "unavailable": "The form is unavailable. Use the email link or try again later."
+    },
+    "windowControls": {
+        "language": "Change Language",
+        "minimize": "Minimize",
+        "maximize": "Maximize",
+        "close": "Close"
+    },
+    "projectWindow": {
+        "loading": "Loading projects…",
+        "error": "Projects could not be loaded. Try again later.",
+        "empty": "No projects available.",
+        "github": "Check it on GitHub",
+        "live": "Check it Live",
+        "workflow": "How it works",
+        "category": "Category",
+        "status": "Status",
+        "technologies": "Technologies",
+        "categories": {
+            "rpgTool": "RPG tool",
+            "productValidation": "Product validation",
+            "webPortfolio": "Web portfolio",
+            "game": "Game",
+            "computerVision": "Computer vision",
+            "invoiceAutomation": "Spreadsheet automation",
+            "webApi": "Web API",
+            "dataEngineering": "Data engineering"
+        },
+        "statuses": {
+            "inDevelopment": "In development",
+            "published": "Published",
+            "incomplete": "Incomplete",
+            "study": "Learning project",
+            "codingChallenge": "Coding challenge"
+        }
+    },
+    "splashWindow": {
+        "initial": "Loading Jampa Matos' Very Complex Portfolio...",
+        "initializing": "Initializing Jampindows 98 Environment...",
+        "starting": "Starting Very Modern UI...",
+        "icons": "Loading Icons and Shortcuts...",
+        "connecting": "Connecting to the Webs...",
+        "nostalgia": "Syncing Nostalgia Levels...",
+        "ready": "Ready to Explore!"
+    },
+    "careerWindow": {
+        "location": "Cataguases, MG, Brazil · Remote",
+        "resume": "Download résumé",
+        "linkedin": "LinkedIn",
+        "loading": "Loading career information…",
+        "loadError": "Career information could not be loaded. You can still open the résumé and LinkedIn.",
+        "present": "Present",
+        "viewExperience": "View experience",
+        "sections": {
+            "timeline": "Career timeline",
+            "languages": "Languages",
+            "documents": "Documents and links",
+            "certifications": "Certifications",
+            "competencies": "Skills and evidence",
+            "studyAreas": "Professional development",
+            "profile": "Professional profile"
+        },
+        "timeline": {
+            "customerUmbrella": "Customer Support Agent",
+            "statsPerform": "Live Support Agent",
+            "biology": "Teaching degree in Biology"
+        },
+        "engagements": {
+            "freelance": "Freelance"
+        },
+        "competencies": {
+            "troubleshooting": {
+                "title": "Technical problem-solving",
+                "description": "Automated cost and price calculations from XML invoices."
+            },
+            "softwareDevelopment": {
+                "title": "Software development",
+                "description": "Built an offline RPG card library and this interactive desktop."
+            },
+            "customerSupport": {
+                "title": "Communication and customer support",
+                "description": "Customer support experience at CustomerUmbrella."
+            }
+        },
+        "studyAreas": {
+            "linuxInfrastructure": "Linux and infrastructure · Labs and documentation",
+            "customerSuccess": "Customer Success · Onboarding, adoption and product feedback"
+        },
+        "languages": {
+            "portuguese": {
+                "name": "Portuguese",
+                "level": "Native"
+            },
+            "english": {
+                "name": "English",
+                "level": "Advanced"
+            },
+            "spanish": {
+                "name": "Spanish",
+                "level": "Basic"
+            }
+        },
+        "current": "Current",
+        "expected": "expected",
+        "inProgress": "In progress",
+        "profile": {
+            "modality": "Work arrangement",
+            "area": "Focus",
+            "interests": "Professional interests",
+            "modalities": {
+                "remote": "Remote"
+            },
+            "areaNames": {
+                "customerSupport": "Customer support and problem solving"
+            },
+            "interestNames": {
+                "customerSuccess": "Customer Success",
+                "technicalSupport": "technical support"
+            }
+        }
     },
     "projects": {
         "dndCards": {
             "title": "D&D Cards",
-            "summary": "A bilingual React application that catalogs D&D 5e spells and features.",
-            "details": "A bilingual React application that catalogs D&D 5e spells and features. Users can search by level, class, or tags, build persisted packages in IndexedDB, and generate print-ready pages with controlled density, columns, and a mirrored back. It works offline as a PWA and maintains language and theme preferences."
+            "summary": "Find D&D 5e spells and abilities, put together a deck, and print your cards for the table. The catalog works offline after the first visit.",
+            "details": "Search in English or Brazilian Portuguese and filter by class, level, or tag. Save your selection in the browser, choose the paper size and how many cards fit on each sheet, and add mirrored backs for double-sided printing."
         },
         "chaveXlsLp": {
             "title": "ChaveXLS Landing Page",
-            "summary": "A landing page for the upcoming ChaveXLS micro SaaS.",
-            "details": "A landing page for the upcoming ChaveXLS micro SaaS, featuring two variants that are lazily loaded and served 50/50 at random to visitors to preserve the A/B test. Both showcase the promise of converting Brazilian NF-e XML into verifiable tax spreadsheets, with a hero section, flow, LGPD-compliant privacy/security, and a beta CTA. Analytics consent triggers GA4 only after opt-in and queues events until then. Lead nurturing already uses Make pipeline automations, documented in the operational notes."
+            "summary": "A landing page that tests interest in turning Brazilian electronic invoice XML files into spreadsheets.",
+            "details": "Two versions of the page help compare how the idea is presented, and a form collects beta sign-ups. The demo generates a sample XLSX file in the browser."
         },
         "jampaPortfolio": {
             "title": "Jampa Matos' Portfolio (This site!)",
-            "summary": "A Windows 98-inspired personal website and portfolio.",
-            "details": "This portfolio is a unique web project designed to resemble a classic Windows 98 environment. It includes a Program Manager and interactive desktop icons that open draggable and resizable windows. Users can explore projects, read about the developer, and send messages through an embedded contact form. The site is fully responsive, adapting to mobile screens with a single active window system. More little stuff to come!"
+            "summary": "Explore my work and background in a retro desktop inspired by computers from the ’90s.",
+            "details": "Icons and menus open windows with shareable URLs. Desktop windows can be moved and resized, while Jampindows shows one window at a time on mobile."
         },
         "waveOfTheFist": {
-            "title": "Wave of the Fist (Incomplete)",
-            "summary": "A 16-bit style beat 'em up game with multiplayer support for 1-4 players.",
-            "details": "This project focuses on creating a retro-inspired beat 'em up game in Unity. Features include cooperative and versus modes, progressive difficulty, and stage hazards."
+            "title": "Wave of the Fist",
+            "summary": "A 2D beat ’em up prototype inspired by 16-bit games.",
+            "details": "The prototype explores character movement and animation in Unity. The game concept calls for cooperative and competitive modes for up to four players."
         },
         "catsVsDogs": {
             "title": "Cats vs Dogs Transfer Learning",
-            "summary": "A deep learning project classifying images of cats and dogs using transfer learning.",
-            "details": "This project implements transfer learning to classify images of cats and dogs. It showcases skills in TensorFlow and deep learning, leveraging pre-trained models for efficient training and high accuracy."
+            "summary": "A computer vision study that trains a model to tell photos of cats and dogs apart.",
+            "details": "The images are cleaned, resized, and normalized. A pre-trained MobileNetV2 model is used as the starting point for the two-class classifier."
         },
         "flaskInvoice": {
             "title": "Flask XML Invoice Parser",
-            "summary": "A Flask app for calculating costs and selling prices based on XML invoice data.",
-            "details": "This application parses XML invoices, calculates costs, and determines selling prices. It was deployed on Heroku and uses Python for backend logic."
+            "summary": "Turn the line items in an XML invoice into a table of costs and selling prices.",
+            "details": "The app extracts the invoice items and calculates prices using settings such as freight, markup, and surcharges. You can adjust the settings and recalculate without uploading the XML again."
         },
         "rubyNotification": {
             "title": "Ruby on Rails Notification System",
-            "summary": "A notification system developed as part of a coding challenge.",
-            "details": "This project demonstrates backend skills using Ruby on Rails, implementing an efficient and scalable notification system."
+            "summary": "An API for creating and retrieving event alerts with user authentication.",
+            "details": "Devise Token Auth handles sign-up and sign-in. A signed-in user can create alerts with a type, source, and description and retrieve saved alerts."
         },
         "dataEngineeringPortfolio": {
             "title": "Data Engineering Portfolio",
-            "summary": "A collection of data engineering projects showcasing Python and PySpark skills.",
-            "details": "This portfolio includes projects like analyzing bike rental data, Stack Overflow survey insights, automated pipeline processing, and Wikipedia clickstream analysis using PySpark."
+            "summary": "A collection of data engineering exercises covering analysis and pipeline automation.",
+            "details": "The projects combine weather and bike rental data, analyze Stack Overflow survey responses, automate subscriber data updates, and use PySpark to explore Wikipedia clickstream data."
         },
         "jampong": {
             "title": "JamPong!",
-            "summary": "A fun Pong-inspired game developed in LöVE2D.",
-            "details": "This project explores procedural game design and animation in LöVE2D, building on the fundamentals of classic Pong with enhancements."
+            "summary": "A two-player paddle game played on one keyboard, built during the CS50 game development course.",
+            "details": "Each player controls a paddle. The game handles serves, collisions, and points, keeps score, and plays sound effects during the match."
         },
         "fiftyBird": {
             "title": "Fifty Bird",
-            "summary": "A Flappy Bird-inspired game focusing on procedural generation.",
-            "details": "Developed in LöVE2D, this game highlights procedural generation and sprite animation, showcasing classic arcade-style mechanics."
+            "summary": "An arcade game from the CS50 game development course where you guide a bird through obstacles.",
+            "details": "Pairs of pipes appear at varying heights as the game runs. Each gap you clear earns a point, and the game shows your score when the bird hits an obstacle."
         }
     }
 }
-  

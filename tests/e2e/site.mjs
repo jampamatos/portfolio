@@ -1,0 +1,79 @@
+import { test as base, expect } from '@playwright/test';
+import { EXIT_REDIRECT_URL } from '../../src/js/app/constants.js';
+
+const sdk = options => `
+    window.emailMock = { attempts: 0, fail: ${options.emailFailure}, delay: ${options.emailDelay} };
+    window.emailjs = {
+        init() {},
+        async sendForm() {
+            window.emailMock.attempts++;
+            await new Promise(resolve => setTimeout(resolve, window.emailMock.delay));
+            if (window.emailMock.fail) throw new Error('simulated send failure');
+        }
+    };
+`;
+
+export const test = base.extend({
+    site: async ({ context, page, baseURL }, use) => {
+        const localOrigin = new URL(baseURL).origin;
+        const pageErrors = [];
+        page.on('pageerror', error => pageErrors.push(error.name));
+        const options = {
+            catalog: undefined, career: undefined, prefix: '', locales: {},
+            sdkAvailable: true, sdkRequests: 0, emailDelay: 80, emailFailure: false,
+            exits: 0, unexpectedExternal: 0,
+        };
+        await context.route('**/*', async route => {
+            const url = new URL(route.request().url());
+            if (url.href === new URL(EXIT_REDIRECT_URL).href) {
+                options.exits++;
+                await route.fulfill({ status: 204 });
+            } else if (url.origin === localOrigin) {
+                const path = options.prefix && url.pathname.startsWith(options.prefix)
+                    ? '/' + url.pathname.slice(options.prefix.length) : url.pathname;
+                const language = path.match(/\/src\/locales\/(en|pt|es)\.json$/)?.[1];
+                const replacement = await (language ? options.locales[language]
+                    : path === '/src/data/projects.json' ? options.catalog
+                    : path === '/src/data/career.json' ? options.career : undefined);
+                if (replacement === null) {
+                    await route.fulfill({ status: 404, body: 'Simulated missing resource' });
+                } else if (replacement !== undefined) {
+                    await route.fulfill({ json: replacement });
+                } else {
+                    url.pathname = path;
+                    await route.continue({ url: url.href });
+                }
+            } else if (url.hostname === 'cdn.emailjs.com') {
+                options.sdkRequests++;
+                await route.fulfill({
+                    status: options.sdkAvailable ? 200 : 503,
+                    contentType: 'application/javascript',
+                    body: options.sdkAvailable ? sdk(options) : '',
+                });
+            } else {
+                options.unexpectedExternal++;
+                await route.abort();
+            }
+        });
+        await use({
+            options,
+            async boot(path = '/') {
+                await page.clock.install();
+                const files = ['/src/data/projects.json', '/src/locales/en.json'];
+                const language = await page.evaluate(() => navigator.language.split('-')[0].toLowerCase());
+                if (language === 'pt' || language === 'es') files.push('/src/locales/' + language + '.json');
+                if (new URL(path, baseURL).hash === '#career') files.push('/src/data/career.json');
+                const resources = files.map(path => page.waitForResponse(response => new URL(response.url()).pathname.endsWith(path)));
+                await page.goto(path);
+                await Promise.all((await Promise.all(resources)).map(response => response.finished()));
+                await expect(page.locator('.main-window')).toHaveAttribute('tabindex', '-1');
+                if (await page.locator('#splash-screen').count()) await page.clock.runFor(3400);
+                await expect(page.locator('#splash-screen')).toHaveCount(0);
+            },
+        });
+        expect(options.unexpectedExternal).toBe(0);
+        expect(pageErrors).toEqual([]);
+    },
+});
+
+export { expect };

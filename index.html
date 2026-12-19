@@ -5,21 +5,41 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="src/css/styles.css" />
     <link rel="icon" href="src/assets/portico.png" type="image/png">
-    <meta property="og:title" content="Jampa Matos | Meu Portfólio e Projetos" />
-    <meta property="og:description" content="Este portfólio é um projeto web exclusivo, projetado para se assemelhar a um ambiente clássico do Windows 98. Ele inclui um Gerenciador de Programas e ícones interativos da área de trabalho que abrem janelas arrastáveis e redimensionáveis. Os usuários podem explorar projetos, ler sobre o desenvolvedor e enviar mensagens por meio de um formulário de contato incorporado. O site é totalmente responsivo, adaptando-se a telas de dispositivos móveis com um único sistema de janela ativa. Mais pequenas coisas por vir!" />
+    <link rel="canonical" href="https://www.jampamatos.jampa.br/" />
+    <meta name="description" content="Meet João Paulo Matos, a customer support professional with a technical background. Explore his career and software projects in Jampindows, a retro web desktop." />
+    <meta name="author" content="Jampa Matos" />
+    <meta property="og:site_name" content="Jampindows" />
+    <meta property="og:title" content="Jampa Matos | Customer Support &amp; Projects" />
+    <meta property="og:description" content="Meet João Paulo Matos, a customer support professional with a technical background. Explore his career and software projects in Jampindows, a retro web desktop." />
     <meta property="og:url" content="https://www.jampamatos.jampa.br/" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:image" content="https://www.jampamatos.jampa.br/src/assets/projects/jampa_portfolio.png" />
-    <meta property="og:image:alt" content="Jampamatos Portfolio" />
-    <meta name="author" content="Jampa Matos">
-    <title>Jampa Matos' Portfolio</title>
+    <meta property="og:image:width" content="614" />
+    <meta property="og:image:height" content="438" />
+    <meta property="og:image:alt" content="The Jampindows desktop with its retro program manager and app icons" />
+    <title data-i18n="site.title">Jampa Matos | Customer Support &amp; Projects</title>
+    <noscript><style>html, body { overflow: auto; } #program-manager, #splash-screen { display: none; }</style></noscript>
 </head>
 <body>
+    <noscript>
+        <main class="portfolio-fallback">
+            <h1>João Paulo Matos</h1>
+            <p>I'm Jampa, a customer support professional who builds software and games in my spare time.</p>
+            <p>Enable JavaScript to explore the Jampindows desktop, or visit my projects and professional profile directly.</p>
+            <ul>
+                <li><a href="resume.pdf">Résumé (PDF)</a></li>
+                <li><a href="https://github.com/jampamatos">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/jampamatos/">LinkedIn</a></li>
+                <li><a href="mailto:jp.coutm@gmail.com">Email</a></li>
+            </ul>
+        </main>
+    </noscript>
     <!-- Main Program Manager Container -->
     <!-- This acts as the main "desktop" area for the Windows 98 style UI -->
     <div id="program-manager">
         <!-- Primary (Main) Window representing the desktop environment -->
-        <div class="window main-window">
+        <div class="window main-window" role="region" aria-labelledby="program-manager-title">
             <!-- Resize Handles for the main window -->
             <div class="resize-handle top"></div>
             <div class="resize-handle right"></div>
@@ -32,46 +52,50 @@
         
             <!-- Title Bar with window controls -->
             <div class="title-bar">
-                <span class="title" data-i18n="mainWindow.titleBar">Jampa's Portfolio</span>
+                <span class="title" id="program-manager-title" data-i18n="mainWindow.titleBar">Jampa's Portfolio</span>
                 <div class="controls">
-                    <button class="localization-button" title="Change Language">🌍</button>
-                    <button class="minimize">_</button>
-                    <button class="maximize">□</button>
-                    <button class="close">×</button>
+                    <button type="button" class="localization-button" aria-haspopup="dialog" title="Change Language" aria-label="Change Language" data-i18n-title="windowControls.language" data-i18n-label="windowControls.language">🌍</button>
+                    <button type="button" class="minimize" aria-label="Minimize" data-i18n-label="windowControls.minimize">_</button>
+                    <button type="button" class="maximize" aria-label="Maximize" data-i18n-label="windowControls.maximize">□</button>
+                    <button type="button" class="close" aria-label="Close" data-i18n-label="windowControls.close">×</button>
                 </div>
             </div>
             
             <!-- Main desktop icons (About, Projects, Contact) -->
             <div class="content">
-                <div id="icon-about" class="icon">
-                    <img src="src/assets/computer_user_pencil-0.png" alt="About" />
+                <button type="button" id="icon-about" class="icon" data-window-action="about">
+                    <img src="src/assets/computer_user_pencil-0.png" alt="" width="48" height="48" />
                     <span data-i18n="labels.aboutMe">About Me</span>
-                </div>
-                <div id="icon-projects" class="icon">
-                    <img src="src/assets/directory_explorer-0.png" alt="Projects" />
+                </button>
+                <button type="button" id="icon-career" class="icon" data-window-action="career">
+                    <img src="src/assets/career.png" alt="" width="48" height="48" />
+                    <span data-i18n="labels.career">Career</span>
+                </button>
+                <button type="button" id="icon-projects" class="icon" data-window-action="projects">
+                    <img src="src/assets/directory_explorer-0.png" alt="" width="48" height="48" />
                     <span data-i18n="labels.projects">Projects</span>
-                </div>
-                <div id="icon-contact" class="icon">
-                    <img src="src/assets/mailbox_world-2.png" alt="Contact" />
+                </button>
+                <button type="button" id="icon-contact" class="icon" data-window-action="contact">
+                    <img src="src/assets/mailbox_world-2.png" alt="" width="48" height="48" />
                     <span data-i18n="labels.contact">Contact</span>
-                </div>
+                </button>
             </div>
         </div>
     </div>
 
     <!-- Exit Confirmation Popup -->
     <!-- Appears when user attempts to close the main window, asking for confirmation -->
-    <div id="exit-popup" class="window hidden">
+    <div id="exit-popup" class="window hidden" role="dialog" aria-modal="true" aria-labelledby="exit-title" aria-describedby="exit-description">
         <div class="title-bar">
-            <span class="title" data-i18n="mainWindow.exitConfirmation">Exit Confirmation</span>
+            <span id="exit-title" class="title" data-i18n="mainWindow.exitConfirmation">Exit Confirmation</span>
             <div class="controls">
-                <button class="close">×</button>
+                <button type="button" class="close" aria-label="Close" data-i18n-label="windowControls.close">×</button>
             </div>
         </div>
         <div class="content">
             <div class="dialog-message">
-                <img src="src/assets/msg_warning-0.png" alt="Warning" class="dialog-icon" />
-                <p data-i18n="mainWindow.exitMessage">Are you sure you want to leave the site?</p>
+                <img src="src/assets/msg_warning-0.png" alt="" class="dialog-icon" width="32" height="32" />
+                <p id="exit-description" data-i18n="mainWindow.exitMessage">Are you sure you want to leave the site?</p>
             </div>
             <div class="dialog-actions">
                 <button id="exit-yes" class="popup-button" data-i18n="mainWindow.exitYes">Yes</button>
@@ -82,16 +106,17 @@
 
     <!-- Language Selection Popup -->
     <!-- Appears when user clicks on the language change button -->
-     <div id="localization-popup" class="window hidden localization-popup">
+     <div id="localization-popup" class="window hidden localization-popup" role="dialog" aria-modal="true" aria-labelledby="language-title">
         <div class="title-bar">
-            <span class="title" data-i18n="popupLocalization.title">Select Language</span>
+            <span id="language-title" class="title" data-i18n="popupLocalization.title">Select Language</span>
             <div class="controls">
-                <button class="close">×</button>
+                <button type="button" class="close" aria-label="Close" data-i18n-label="windowControls.close">×</button>
             </div>
         </div>
 
         <div class="content language-popup-content">
             <p data-i18n="popupLocalization.chooseLanguage">Choose your language:</p>
+            <p class="language-status" data-i18n="popupLocalization.unavailable" role="status" hidden>The requested language is unavailable.</p>
             <div class="language-options">
                 <button class="localization-option popup-button" data-lang="en">English</button>
                 <button class="localization-option popup-button" data-lang="pt">Português</button>
@@ -117,19 +142,15 @@
             <div class="title-bar">
                 <span class="title">New Window</span>
                 <div class="controls">
-                    <button class="minimize">_</button>
-                    <button class="maximize">□</button>
-                    <button class="close">×</button>
+                    <button type="button" class="minimize" aria-label="Minimize" data-i18n-label="windowControls.minimize">_</button>
+                    <button type="button" class="maximize" aria-label="Maximize" data-i18n-label="windowControls.maximize">□</button>
+                    <button type="button" class="close" aria-label="Close" data-i18n-label="windowControls.close">×</button>
                 </div>
             </div>
             
             <!-- Menu Bar with default menu items -->
             <div class="menu-bar">
-                <ul>
-                    <li data-window-action="about" data-i18n="labels.aboutMe">About Me</li>
-                    <li data-window-action="projects" data-i18n="labels.projects">Projects</li>
-                    <li data-window-action="contact" data-i18n="labels.contact">Contact</li>
-                </ul>
+                <ul></ul>
             </div>
             
             <!-- Default content area -->
@@ -139,58 +160,152 @@
         </div>
     </template>
 
-    <!-- About Me Window Template -->
-    <!-- Provides structure and content for the About Me window -->
     <template id="about-me-template">
-        <div class="about-me-content">
-            <div class="text-and-image">
-                <h2 data-i18n="aboutMeWindow.abotMeHeader">About Me 🕹️💻🐾</h2>
-                <div class="image-content">
-                    <img src="src/assets/barbayoculo.jpg" alt="Jampa's photo" />
+        <article class="about-me-content">
+            <div class="about-intro">
+                <figure class="about-portrait">
+                    <img src="src/assets/barbayoculo.jpg" alt="Portrait of Jampa" data-i18n-alt="aboutMeWindow.photoAlt" width="900" height="1200" decoding="async" />
+                    <figcaption><strong>Jampa</strong><span data-i18n="aboutMeWindow.location">Cataguases, Minas Gerais, Brazil</span></figcaption>
+                </figure>
+                <div class="about-bio">
+                    <h2 data-i18n="aboutMeWindow.greeting">Hi, I'm Jampa!</h2>
+                    <p data-i18n="aboutMeWindow.firstParagraph" data-i18n-rich>Hi! My name is <strong>João Paulo Coutinho de Matos</strong>, but even my mom doesn't call me that. Almost everyone calls me Jampa. I'm from Cataguases, a small town in Minas Gerais, Brazil.</p>
+                    <p data-i18n="aboutMeWindow.secondParagraph">I studied biology, and these days I work in customer support. In my spare time, I like making things. That's partly how I got into programming. I was curious, and it stuck.</p>
+                    <section class="about-site">
+                        <h3 data-i18n="aboutMeWindow.siteTitle">About this site</h3>
+                        <p data-i18n="aboutMeWindow.siteDescription">Some of the things I make solve real problems. Some exist because I thought they were cool. And some just because I felt like it.</p>
+                    </section>
                 </div>
             </div>
-            <div class="text-content">
-                <p data-i18n="aboutMeWindow.firstParagraph">
-                    Hi there! I'm <strong>João Paulo Coutinho de Matos</strong> – or just <strong>Jampa</strong>, for short.
-                    I’m a tech enthusiast, gamer, and problem-solver from Cataguases, Brazil. Whether I’m building backend
-                    systems, crafting data pipelines, or designing games, I love exploring creative and technical challenges
-                    that keep me learning and growing.
-                </p>
-
-                <h3 data-i18n="aboutMeWindow.skillsAndTools">Skills & Tools 🔧</h3>
+            <section class="about-interests">
+                <h3 data-i18n="aboutMeWindow.interestsTitle">When I’m not working, I still do stuff</h3>
                 <ul>
-                    <li data-i18n="aboutMeWindow.backend"><strong>Backend Development:</strong> Ruby on Rails, Flask</li>
-                    <li data-i18n="aboutMeWindow.dataEngineering"><strong>Data Engineering:</strong> Python, SQL, Pandas, PySpark</li>
-                    <li data-i18n="aboutMeWindow.gameDevelopment"><strong>Game Development:</strong> Unity, LöVE2D</li>
-                    <li data-i18n="aboutMeWindow.frontEnd"><strong>Frontend Fun:</strong> HTML, CSS, JavaScript</li>
-                    <li data-i18n="aboutMeWindow.bonus"><strong>Bonus:</strong> I’m learning TypeScript and deep diving into AI & ML!</li>
+                    <li>
+                        <span class="about-icon about-icon--roleplaying" aria-hidden="true"></span>
+                        <div>
+                            <h4 data-i18n="aboutMeWindow.roleplaying.title">RPGs and worldbuilding</h4>
+                            <p data-i18n="aboutMeWindow.roleplaying.description">Lately, I’ve spent a lot of my free time building a D&amp;D world, including its history, its peoples, and even the geography of the planet. I might end up making my own system for it, too. We’ll see.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="about-icon about-icon--videogames" aria-hidden="true"></span>
+                        <div>
+                            <h4 data-i18n="aboutMeWindow.videogames.title">Video games</h4>
+                            <p data-i18n="aboutMeWindow.videogames.description">Playing games and trying my hand at making my own. Lately, more playing than making.</p>
+                            <p data-i18n="aboutMeWindow.videogames.gameNotes">Yes, I like Baldur’s Gate III. No, I haven’t played GTA VI yet.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="about-icon about-icon--reading" aria-hidden="true"></span>
+                        <div>
+                            <h4 data-i18n="aboutMeWindow.reading.title">Literature</h4>
+                            <p data-i18n="aboutMeWindow.reading.description">I always have something on the go. I read everything from philosophy to politics. From Don Quixote to The Hitchhiker’s Guide to the Galaxy.</p>
+                            <p data-i18n="aboutMeWindow.reading.current">Right now I’m reading Dostoevsky. That Raskolnikov is a wild one, huh?</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="about-icon about-icon--dogs" aria-hidden="true"></span>
+                        <div>
+                            <h4 data-i18n="aboutMeWindow.dogs.title">Mike and Luna</h4>
+                            <p>
+                                <span data-i18n="aboutMeWindow.dogs.beforeLink">I share my home with Mike, a Border Collie, and Luna, a Dalmatian. Neither of them can code, but since I don’t have a</span>
+                                <a href="https://en.wikipedia.org/wiki/Rubber_duck_debugging" target="_blank" rel="noopener noreferrer" data-web-page="wikipedia" data-i18n="aboutMeWindow.dogs.link">rubber duck</a><span data-i18n="aboutMeWindow.dogs.afterLink">, they’ve picked up a bit of debugging too.</span>
+                            </p>
+                        </div>
+                    </li>
                 </ul>
+            </section>
+            <footer class="about-footer">
+                <span data-i18n="aboutMeWindow.terminalFooter">Built with TypeScript. Inspired by the 90s. Secretly hoping to run on</span>
+                <button type="button" class="about-terminal-trigger" title="For curious Linux users." data-i18n-title="aboutMeWindow.terminalHint">
+                    <span class="about-terminal-icon" aria-hidden="true">&gt;_</span>Ubuntu
+                </button>.
+            </footer>
+        </article>
+    </template>
 
-                <h3 data-i18n="aboutMeWindow.funFact">Fun Facts About Me 🎮🐕🍕</h3>
-                <ul>
-                    <li data-i18n="aboutMeWindow.li1">
-                        I’ve built games like <strong>Flappy Bird</strong> and <strong>JamPong!</strong>,
-                        and I dream of creating unforgettable multiplayer experiences.
-                    </li>
-                    <li data-i18n="aboutMeWindow.li2">
-                        I live with two huge, lovable dogs -- <strong>Mike the Border Collie</strong>,
-                        and <strong>Luna the Dalmatian</strong> -- who keep life interesting!
-                    </li>
-                    <li data-i18n="aboutMeWindow.li3">
-                        I’m fluent in Portuguese, advanced in English, and know a little Spanish –
-                        so feel free to reach out in any of these!
-                    </li>
-                    <li data-i18n="aboutMeWindow.li4">
-                        When I’m not coding, you can catch me enjoying retro games, tinkering with new tech,
-                        or perfecting my cooking skills.
-                    </li>
-                    <br>
-                </ul>
-                <p data-i18n="aboutMeWindow.resume">
-                    You can <a href="resume.pdf" download>download my résumé</a> here for more details!
-                </p>
+    <template id="terminal-template">
+        <div class="terminal-screen" lang="en">
+            <pre class="terminal-transcript"></pre>
+            <form class="terminal-confirmation" hidden>
+                <label>
+                    <span class="terminal-question">Would you like to invite Jampa for an interview? [Y/Absolutely yes]</span>
+                    <span class="terminal-answer">
+                        <input type="text" aria-label="Interview reply. Type Y or A." autocomplete="off" autocapitalize="off" spellcheck="false" />
+                        <span class="terminal-cursor" aria-hidden="true"></span>
+                    </span>
+                </label>
+                <p class="terminal-retry" role="status"></p>
+            </form>
+            <div class="terminal-result" hidden>
+                <p role="status">Excellent choice.</p>
+                <p>No root privileges required.<br />Let's talk!</p>
+                <a href="https://www.linkedin.com/in/jampamatos/" target="_blank" rel="noopener noreferrer">Contact package maintainer</a>
             </div>
         </div>
+    </template>
+
+    <template id="web-page-template">
+        <div class="web-page">
+            <div class="web-toolbar">
+                <div class="web-address">
+                    <span class="career-icon career-icon--languages" aria-hidden="true"></span>
+                    <span data-i18n="webWindow.address">Address</span>
+                    <span class="web-url"></span>
+                </div>
+                <a class="web-open-tab" target="_blank" rel="noopener noreferrer" data-i18n="webWindow.openTab">Open in new tab</a>
+            </div>
+            <iframe class="web-frame" sandbox="" referrerpolicy="no-referrer"></iframe>
+        </div>
+    </template>
+
+    <template id="career-template">
+        <article class="career-content">
+            <header class="career-header">
+                <div class="career-portrait" aria-hidden="true"><span class="career-icon"></span></div>
+                <div>
+                    <h2>João Paulo Coutinho de Matos</h2>
+                    <p class="career-headline" hidden></p>
+                    <p class="career-location" data-i18n="careerWindow.location">Cataguases, MG, Brazil · Remote</p>
+                </div>
+            </header>
+            <p class="career-status" role="status" hidden></p>
+            <div class="career-layout">
+                <section class="career-panel career-timeline-panel" hidden>
+                    <h3><span class="career-icon career-icon--timeline" aria-hidden="true"></span><span data-i18n="careerWindow.sections.timeline">Career timeline</span></h3>
+                    <ol class="career-timeline"></ol>
+                </section>
+                <aside class="career-side">
+                    <section class="career-panel career-profile-panel" hidden>
+                        <h3><span class="career-icon" aria-hidden="true"></span><span data-i18n="careerWindow.sections.profile">Professional profile</span></h3>
+                        <dl class="career-facts"></dl>
+                    </section>
+                    <section class="career-panel career-languages-panel" hidden>
+                        <h3><span class="career-icon career-icon--languages" aria-hidden="true"></span><span data-i18n="careerWindow.sections.languages">Languages</span></h3>
+                        <dl class="career-languages"></dl>
+                    </section>
+                    <section class="career-panel">
+                        <h3><span class="career-icon career-icon--document" aria-hidden="true"></span><span data-i18n="careerWindow.sections.documents">Documents and links</span></h3>
+                        <div class="career-document-links">
+                            <a href="resume.pdf" download class="career-button"><span class="career-icon career-icon--document" aria-hidden="true"></span><span data-i18n="careerWindow.resume">Download résumé</span></a>
+                            <a href="https://www.linkedin.com/in/jampamatos/" target="_blank" rel="noopener noreferrer" class="career-button"><span class="career-icon career-icon--external" aria-hidden="true"></span><span data-i18n="careerWindow.linkedin">LinkedIn</span></a>
+                        </div>
+                    </section>
+                    <section class="career-panel career-certificates-panel" hidden>
+                        <h3><span class="career-icon career-icon--certificate" aria-hidden="true"></span><span data-i18n="careerWindow.sections.certifications">Certifications</span></h3>
+                        <ul class="career-certificates"></ul>
+                    </section>
+                </aside>
+                <section class="career-panel career-competencies-panel" hidden>
+                    <h3><span class="career-icon career-icon--tools" aria-hidden="true"></span><span data-i18n="careerWindow.sections.competencies">Skills and evidence</span></h3>
+                    <ul class="career-competencies"></ul>
+                    <div class="career-studies-panel" hidden>
+                        <h4 data-i18n="careerWindow.sections.studyAreas">Professional development</h4>
+                        <ul class="career-studies"></ul>
+                    </div>
+                </section>
+            </div>
+        </article>
     </template>
 
     <!-- Contact Window Template -->
@@ -200,64 +315,37 @@
             <h2 data-i18n="contactWindow.label">Contact Me 📧</h2>
             <p data-i18n="contactWindow.p">You can find me on:</p>
             <div class="social-links">
-                <a href="https://www.linkedin.com/in/jampamatos/" target="_blank">
-                    <img
-                        src="https://img.shields.io/badge/LinkedIn-blue?style=for-the-badge&logo=INSPIRE&logoColor=white"
-                        alt="LinkedIn Badge"
-                    />
-                </a>
-                <a href="mailto:jp.coutm@gmail.com">
-                    <img
-                        src="https://img.shields.io/badge/Email-red?style=for-the-badge&logo=gmail&logoColor=white"
-                        alt="Email Badge"
-                    />
-                </a>
-                <a href="https://github.com/jampamatos" target="_blank">
-                    <img
-                        src="https://img.shields.io/badge/Github-black?style=for-the-badge&logo=github&logoColor=white"
-                        alt="Github Badge"
-                    />
-                </a>
-            </div>
-            <div class="social-links">
-                <a href="https://www.instagram.com/jampamatos/" target="_blank">
-                    <img
-                        src="https://img.shields.io/badge/-Instagram-%23E4405F?style=for-the-badge&logo=instagram&logoColor=white"
-                        alt="Instagram Badge"
-                    />
-                </a>
-                <a href="https://bsky.app/profile/jampamatos.jampa.br" target="_blank">
-                    <img
-                        src="https://img.shields.io/badge/Bluesky-blue?style=for-the-badge&logo=bluesky&logoColor=white"
-                        alt="Bluesky Badge"
-                    />
-                </a>
+                <a href="https://www.linkedin.com/in/jampamatos/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="mailto:jp.coutm@gmail.com" data-i18n="contactWindow.emailPlaceholder">Email</a>
+                <a href="https://github.com/jampamatos" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.instagram.com/jampamatos/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://bsky.app/profile/jampamatos.jampa.br" target="_blank" rel="noopener noreferrer">Bluesky</a>
             </div>
 
-            <form id="contact-form">
+            <form id="contact-form" method="post">
                 <input
                     type="text"
                     name="name"
                     required
-                    data-i18n-placeholder="contactWindow.namePlaceholder"
+                    placeholder="Name" aria-label="Name" data-i18n-label="contactWindow.namePlaceholder" data-i18n-placeholder="contactWindow.namePlaceholder"
                 />
                 <input
                     type="email"
                     name="email"
                     required
-                    data-i18n-placeholder="contactWindow.emailPlaceholder"
+                    placeholder="Email" aria-label="Email" data-i18n-label="contactWindow.emailPlaceholder" data-i18n-placeholder="contactWindow.emailPlaceholder"
                 />
                 <textarea
                     name="message"
                     required
-                    data-i18n-placeholder="contactWindow.messagePlaceholder"></textarea>
+                    placeholder="Message" aria-label="Message" data-i18n-label="contactWindow.messagePlaceholder" data-i18n-placeholder="contactWindow.messagePlaceholder"></textarea>
                 <button
                     type="submit"
                     data-i18n="contactWindow.sendButton">
                     Send
                 </button>
             </form>
-            <p id="status-message"></p>
+            <p id="status-message" role="status"></p>
         </div>
     </template>
 
@@ -265,6 +353,7 @@
     <!-- Structure for the Projects window which dynamically loads project items -->
     <template id="projects-template">
         <div class="projects-window">
+            <p class="project-status" role="status" hidden></p>
             <div class="project-grid">
                 <!-- Projects will be appended here dynamically -->
             </div>
@@ -275,27 +364,32 @@
     <!-- Structure for a single project's detailed view -->
     <template id="project-details-template">
         <div class="project-details-content">
-            <img src="placeholder.jpg" alt="Project Image" class="project-image" />
-            <h3 class="project-title">Project Title</h3>
-            <p class="project-description">Detailed description of the project goes here.</p>
+            <img alt="" class="project-image" />
+            <header class="project-intro">
+                <h3 class="project-title">Project Title</h3>
+                <p class="project-lead" hidden></p>
+            </header>
+            <div class="project-overview" hidden>
+                <h4 class="project-workflow-title" data-i18n="projectWindow.workflow">How it works</h4>
+                <p class="project-description">Detailed description of the project goes here.</p>
+            </div>
+            <dl class="project-facts" hidden></dl>
             <div class="project-link"></div>
         </div>
     </template>
 
     <!-- Windows 98 Loading Splash Screen-->
-    <div id="splash-screen">
+    <div id="splash-screen" hidden>
         <div class="splash-content">
             <div class="logo-container">
-                <img src="src/assets/windows98-logo.png" alt="Windows 98 Logo" />
+                <img data-src="src/assets/windows98-logo.png" alt="" width="816" height="600" />
             </div>
             <div class="loading-message-container">
-                <p id="loading-message">Loading Jampa Matos' Very Complex Portfolio...</p>
+                <p id="loading-message" data-i18n="splashWindow.initial">Loading Jampa Matos' Very Complex Portfolio...</p>
             </div>
         </div>
     </div>
     
-    <!-- Main Script and EmailJS -->
     <script src="src/js/main.js" type="module"></script>
-    <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
 </body>
 </html>

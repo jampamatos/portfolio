@@ -1,0 +1,94 @@
+/* Contact window specifics */
+.contact-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    width: 100%;
+    max-width: 600px;
+    margin-inline: auto;
+    box-sizing: border-box;
+}
+
+.contact-content h2 {
+    margin: 0;
+    font-size: 24px;
+    text-align: center;
+}
+
+.contact-content p {
+    margin: 0;
+    font-size: 14px;
+    text-align: center;
+}
+
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 3px 9px;
+    border: 2px outset var(--color-secondary);
+    background: #e5e7e9;
+    color: var(--color-accent);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.social-links a:hover {
+    background: var(--color-accent);
+    color: var(--color-text-inverse);
+}
+
+.social-links a:active {
+    border-style: inset;
+}
+
+#contact-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    max-width: 400px;
+}
+
+#contact-form input,
+#contact-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid var(--color-shadow);
+    font-size: 14px;
+    resize: none;
+    box-shadow: inset -1px -1px var(--color-secondary), inset 1px 1px var(--color-text-inverse);
+}
+
+#contact-form button {
+    padding: 10px 20px;
+    font-size: 14px;
+    background-color: var(--color-secondary);
+    border: 1px solid var(--color-shadow);
+    cursor: pointer;
+    box-shadow: inset -1px -1px var(--color-secondary), inset 1px 1px var(--color-text-inverse);
+}
+
+#contact-form button:hover {
+    background-color: var(--color-accent);
+    color: var(--color-text-inverse);
+}
+
+#status-message {
+    font-size: 14px;
+    color: #15534f;
+    text-align: center;
+}
