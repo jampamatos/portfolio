@@ -1,4 +1,5 @@
 import { openAboutWindow } from './app/about.js';
+import { createCareerFeature } from './app/career.js';
 import { createContactFeature } from './app/contact.js';
 import { getById } from './app/dom.js';
 import { createEmailService } from './app/email.js';
@@ -16,9 +17,11 @@ const windows = createWindowManager(root, navigation.renderMenu, locale.apply, k
 const projects = createProjectsFeature(windows, locale.t, apps.projects, projectId => {
     routes.navigate({ app: 'projects', projectId });
 });
+const career = createCareerFeature(windows, locale.t, apps.career);
 const openContact = createContactFeature(windows, locale.t, apps.contact, createEmailService());
 const appActions = {
     about: () => openAboutWindow(windows, apps.about, locale.t),
+    career: career.open,
     projects: projects.open,
     contact: openContact,
 };
@@ -35,6 +38,7 @@ async function setLanguage(language) {
     locale.apply(document);
     windows.syncTitles(locale.t);
     projects.refresh();
+    career.refresh();
     return applied.available;
 }
 setupShell(root, windows, setLanguage);

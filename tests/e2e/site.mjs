@@ -19,7 +19,7 @@ export const test = base.extend({
         const localOrigin = new URL(baseURL).origin;
         const pageErrors = [];
         page.on('pageerror', error => pageErrors.push(error.name));
-        const options = { catalog: undefined, prefix: '', locales: {}, sdkAvailable: true, exits: 0, unexpectedExternal: 0 };
+        const options = { catalog: undefined, career: undefined, prefix: '', locales: {}, sdkAvailable: true, exits: 0, unexpectedExternal: 0 };
         await context.route('**/*', async route => {
             const url = new URL(route.request().url());
             if (url.href === new URL(EXIT_REDIRECT_URL).href) {
@@ -30,7 +30,8 @@ export const test = base.extend({
                     ? '/' + url.pathname.slice(options.prefix.length) : url.pathname;
                 const language = path.match(/\/src\/locales\/(en|pt|es)\.json$/)?.[1];
                 const replacement = await (language ? options.locales[language]
-                    : path === '/src/data/projects.json' ? options.catalog : undefined);
+                    : path === '/src/data/projects.json' ? options.catalog
+                    : path === '/src/data/career.json' ? options.career : undefined);
                 if (replacement === null) {
                     await route.fulfill({ status: 404, body: 'Simulated missing resource' });
                 } else if (replacement !== undefined) {
@@ -56,8 +57,11 @@ export const test = base.extend({
             options,
             async boot(path = '/') {
                 await page.clock.install();
-                const resources = ['/src/data/projects.json', '/src/locales/en.json']
-                    .map(path => page.waitForResponse(response => new URL(response.url()).pathname.endsWith(path)));
+                const files = ['/src/data/projects.json', '/src/locales/en.json'];
+                const language = await page.evaluate(() => navigator.language.split('-')[0].toLowerCase());
+                if (language === 'pt' || language === 'es') files.push('/src/locales/' + language + '.json');
+                if (new URL(path, baseURL).hash === '#career') files.push('/src/data/career.json');
+                const resources = files.map(path => page.waitForResponse(response => new URL(response.url()).pathname.endsWith(path)));
                 await page.goto(path);
                 await Promise.all((await Promise.all(resources)).map(response => response.finished()));
                 await expect(page.locator('.main-window')).toHaveAttribute('tabindex', '-1');

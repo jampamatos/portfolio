@@ -47,6 +47,10 @@
                     <img src="src/assets/computer_user_pencil-0.png" alt="" />
                     <span data-i18n="labels.aboutMe">About Me</span>
                 </button>
+                <button type="button" id="icon-career" class="icon" data-window-action="career">
+                    <img src="src/assets/career.png" alt="" />
+                    <span data-i18n="labels.career">Career</span>
+                </button>
                 <button type="button" id="icon-projects" class="icon" data-window-action="projects">
                     <img src="src/assets/directory_explorer-0.png" alt="" />
                     <span data-i18n="labels.projects">Projects</span>
@@ -187,6 +191,55 @@
                 </p>
             </div>
         </div>
+    </template>
+
+    <template id="career-template">
+        <article class="career-content">
+            <header class="career-header">
+                <div class="career-portrait" aria-hidden="true"><span class="career-icon"></span></div>
+                <div>
+                    <h2>João Paulo Coutinho de Matos</h2>
+                    <p class="career-headline" hidden></p>
+                    <p class="career-location" data-i18n="careerWindow.location">Cataguases, MG, Brazil · Remote</p>
+                </div>
+            </header>
+            <p class="career-status" role="status" hidden></p>
+            <div class="career-layout">
+                <section class="career-panel career-timeline-panel" hidden>
+                    <h3><span class="career-icon career-icon--timeline" aria-hidden="true"></span><span data-i18n="careerWindow.sections.timeline">Career timeline</span></h3>
+                    <ol class="career-timeline"></ol>
+                </section>
+                <aside class="career-side">
+                    <section class="career-panel career-profile-panel" hidden>
+                        <h3><span class="career-icon" aria-hidden="true"></span><span data-i18n="careerWindow.sections.profile">Professional profile</span></h3>
+                        <dl class="career-facts"></dl>
+                    </section>
+                    <section class="career-panel career-languages-panel" hidden>
+                        <h3><span class="career-icon career-icon--languages" aria-hidden="true"></span><span data-i18n="careerWindow.sections.languages">Languages</span></h3>
+                        <dl class="career-languages"></dl>
+                    </section>
+                    <section class="career-panel">
+                        <h3><span class="career-icon career-icon--document" aria-hidden="true"></span><span data-i18n="careerWindow.sections.documents">Documents and links</span></h3>
+                        <div class="career-document-links">
+                            <a href="resume.pdf" download class="career-button"><span class="career-icon career-icon--document" aria-hidden="true"></span><span data-i18n="careerWindow.resume">Download résumé</span></a>
+                            <a href="https://www.linkedin.com/in/jampamatos/" target="_blank" rel="noopener noreferrer" class="career-button"><span class="career-icon career-icon--external" aria-hidden="true"></span><span data-i18n="careerWindow.linkedin">LinkedIn</span></a>
+                        </div>
+                    </section>
+                    <section class="career-panel career-certificates-panel" hidden>
+                        <h3><span class="career-icon career-icon--certificate" aria-hidden="true"></span><span data-i18n="careerWindow.sections.certifications">Certifications</span></h3>
+                        <ul class="career-certificates"></ul>
+                    </section>
+                </aside>
+                <section class="career-panel career-competencies-panel" hidden>
+                    <h3><span class="career-icon career-icon--tools" aria-hidden="true"></span><span data-i18n="careerWindow.sections.competencies">Skills and evidence</span></h3>
+                    <ul class="career-competencies"></ul>
+                    <div class="career-studies-panel" hidden>
+                        <h4 data-i18n="careerWindow.sections.studyAreas">Professional development</h4>
+                        <ul class="career-studies"></ul>
+                    </div>
+                </section>
+            </div>
+        </article>
     </template>
 
     <!-- Contact Window Template -->

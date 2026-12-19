@@ -8,6 +8,7 @@
     },
     "labels": {
       "aboutMe": "About Me",
+      "career": "Career",
       "projects": "Projects",
       "contact": "Contact"
     },
@@ -66,6 +67,82 @@
         "nostalgia": "Syncing Nostalgia Levels...",
         "ready": "Ready to Explore!"
     },
+    "careerWindow": {
+        "location": "Cataguases, MG, Brazil · Remote",
+        "resume": "Download résumé",
+        "linkedin": "LinkedIn",
+        "loading": "Loading career information…",
+        "loadError": "Career information could not be loaded. You can still open the résumé and LinkedIn.",
+        "present": "Present",
+        "viewExperience": "View experience",
+        "sections": {
+            "timeline": "Career timeline",
+            "languages": "Languages",
+            "documents": "Documents and links",
+            "certifications": "Certifications",
+            "competencies": "Skills and evidence",
+            "studyAreas": "Professional development",
+            "profile": "Professional profile"
+        },
+        "timeline": {
+            "customerUmbrella": "Customer Support Agent",
+            "statsPerform": "Live Support Agent",
+            "biology": "Teaching degree in Biology"
+        },
+        "engagements": {
+            "freelance": "Freelance"
+        },
+        "competencies": {
+            "troubleshooting": {
+                "title": "Technical problem-solving",
+                "description": "Automated cost and price calculations from XML invoices."
+            },
+            "softwareDevelopment": {
+                "title": "Software development",
+                "description": "Built an offline RPG card library and this interactive desktop."
+            },
+            "customerSupport": {
+                "title": "Communication and customer support",
+                "description": "Customer support experience at CustomerUmbrella."
+            }
+        },
+        "studyAreas": {
+            "linuxInfrastructure": "Linux and infrastructure · Labs and documentation",
+            "customerSuccess": "Customer Success · Onboarding, adoption and product feedback"
+        },
+        "languages": {
+            "portuguese": {
+                "name": "Portuguese",
+                "level": "Native"
+            },
+            "english": {
+                "name": "English",
+                "level": "Advanced"
+            },
+            "spanish": {
+                "name": "Spanish",
+                "level": "Basic"
+            }
+        },
+        "current": "Current",
+        "expected": "expected",
+        "inProgress": "In progress",
+        "profile": {
+            "modality": "Work arrangement",
+            "area": "Focus",
+            "interests": "Professional interests",
+            "modalities": {
+                "remote": "Remote"
+            },
+            "areaNames": {
+                "customerSupport": "Customer support and problem solving"
+            },
+            "interestNames": {
+                "customerSuccess": "Customer Success",
+                "technicalSupport": "technical support"
+            }
+        }
+    },
     "projects": {
         "dndCards": {
             "title": "D&D Cards",
@@ -119,4 +196,3 @@
         }
     }
 }
-  

@@ -8,6 +8,7 @@
     },
     "labels": {
       "aboutMe": "Acerca de mí",
+      "career": "Trayectoria",
       "projects": "Proyectos",
       "contact": "Contacto"
     },
@@ -65,6 +66,82 @@
         "connecting": "Conectando a internet…",
         "nostalgia": "Sincronizando los niveles de nostalgia…",
         "ready": "¡Todo listo para explorar!"
+    },
+    "careerWindow": {
+        "location": "Cataguases, MG, Brasil · Trabajo remoto",
+        "resume": "Descargar currículum",
+        "linkedin": "LinkedIn",
+        "loading": "Cargando información profesional…",
+        "loadError": "No se pudo cargar la información profesional. Todavía puedes abrir el currículum y LinkedIn.",
+        "present": "Actualidad",
+        "viewExperience": "Ver experiencia",
+        "sections": {
+            "timeline": "Trayectoria profesional",
+            "languages": "Idiomas",
+            "documents": "Documentos y enlaces",
+            "certifications": "Certificaciones",
+            "competencies": "Competencias y evidencias",
+            "studyAreas": "Desarrollo profesional",
+            "profile": "Perfil profesional"
+        },
+        "timeline": {
+            "customerUmbrella": "Customer Support Agent",
+            "statsPerform": "Live Support Agent",
+            "biology": "Licenciatura en Biología"
+        },
+        "engagements": {
+            "freelance": "Freelance"
+        },
+        "competencies": {
+            "troubleshooting": {
+                "title": "Resolución de problemas técnicos",
+                "description": "Automatización del cálculo de costos y precios a partir de facturas en XML."
+            },
+            "softwareDevelopment": {
+                "title": "Desarrollo de software",
+                "description": "Un catálogo de cartas de rol sin conexión y este escritorio interactivo."
+            },
+            "customerSupport": {
+                "title": "Comunicación y atención al cliente",
+                "description": "Experiencia en atención al cliente en CustomerUmbrella."
+            }
+        },
+        "studyAreas": {
+            "linuxInfrastructure": "Linux e infraestructura · Laboratorios y documentación",
+            "customerSuccess": "Customer Success · Incorporación, adopción y comentarios sobre el producto"
+        },
+        "languages": {
+            "portuguese": {
+                "name": "Portugués",
+                "level": "Nativo"
+            },
+            "english": {
+                "name": "Inglés",
+                "level": "Avanzado"
+            },
+            "spanish": {
+                "name": "Español",
+                "level": "Básico"
+            }
+        },
+        "current": "Actual",
+        "expected": "previsto",
+        "inProgress": "En curso",
+        "profile": {
+            "modality": "Modalidad",
+            "area": "Actividad",
+            "interests": "Intereses profesionales",
+            "modalities": {
+                "remote": "Remoto"
+            },
+            "areaNames": {
+                "customerSupport": "Atención al cliente y resolución de problemas"
+            },
+            "interestNames": {
+                "customerSuccess": "Customer Success",
+                "technicalSupport": "soporte técnico"
+            }
+        }
     },
     "projects": {
         "dndCards": {

@@ -1,6 +1,7 @@
 import { TITLE_KEYS, WINDOW_KEYS } from './constants.js';
 export const apps = {
     about: { id: WINDOW_KEYS.about, titleKey: TITLE_KEYS.about, fallback: 'About Me', template: 'about-me-template' },
+    career: { id: WINDOW_KEYS.career, titleKey: TITLE_KEYS.career, fallback: 'Career', template: 'career-template' },
     projects: { id: WINDOW_KEYS.projects, titleKey: TITLE_KEYS.projects, fallback: 'Projects', template: 'projects-template' },
     contact: { id: WINDOW_KEYS.contact, titleKey: TITLE_KEYS.contact, fallback: 'Contact', template: 'contact-template' },
 };

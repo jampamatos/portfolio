@@ -17,6 +17,8 @@
 /* Main window content alignment */
 .main-window > .content {
     display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
     gap: 24px;
     align-items: flex-start;
     justify-content: flex-start;

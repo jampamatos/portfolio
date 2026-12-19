@@ -7,12 +7,14 @@ export const INITIAL_WINDOW_OFFSET_Y = 20;
 export const MOBILE_BREAKPOINT = 1024;
 export const WINDOW_KEYS = {
     about: 'about',
+    career: 'career',
     contact: 'contact',
     projects: 'projects',
     projectDetailsPrefix: 'project',
 };
 export const TITLE_KEYS = {
     about: 'labels.aboutMe',
+    career: 'labels.career',
     contact: 'labels.contact',
     projects: 'labels.projects',
 };

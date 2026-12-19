@@ -71,6 +71,8 @@ test('keyboard opens apps and project details, and Escape returns dialog focus',
     await site.boot();
     await mainControls(page).locator('.localization-button').focus();
     for (let i = 0; i < 5; i++) await page.keyboard.press('Tab');
+    await expect(page.locator('#icon-career')).toBeFocused();
+    await page.keyboard.press('Tab');
     await expect(page.locator('#icon-projects')).toBeFocused();
     await page.keyboard.press('Enter');
     const projects = managed(page, 'projects');
